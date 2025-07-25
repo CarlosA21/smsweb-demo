@@ -1,0 +1,221 @@
+<div class="container-fluid mt-5 pt-4">
+  <h2 class="text-center mb-4">Contacts</h2>
+
+  <!-- Botones de Crear Contacto & Grupo -->
+  <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+    <button class="btn btn-success px-4 mb-2" (click)="openModal()">Create New Contact</button>
+    <button class="btn btn-success px-4 mb-2" (click)="openModalGroup()">Create New Group</button>
+  </div>
+
+  <div class="row justify-content-center">
+    <!-- Tabla de Contactos -->
+    <div class="col-lg-7 col-md-10 col-sm-12">
+      <div class="card shadow p-3">
+        <h2 class="text-center mb-3" style="font-size: 18px;">Saved Contacts</h2>
+        <div class="mb-3">
+          <input 
+            type="text" 
+            class="form-control" 
+            placeholder="Search Contacts..." 
+            [(ngModel)]="searchTerm" 
+            (input)="filterContacts()" 
+          />
+        </div>
+        <table class="table table-striped table-hover text-center" style="font-size: 18px;">
+          <thead class="table-dark">
+            <tr>
+              <th style="width: 5%;"><input type="checkbox" (change)="toggleSelectAll($event)"></th>
+              <th>Name</th>
+              <th>Phone Number</th>
+              <th>Group</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let contact of filteredContacts" (click)="selectContact(contact)">
+              <td><input type="checkbox"></td>
+              <td>{{ contact.name }}</td>
+              <td>{{ contact.phoneNumber }}</td>
+              <td>{{ contact.group }}</td> 
+            </tr>
+          </tbody>
+        </table>
+        <nav>
+          <ul class="pagination pagination-sm justify-content-center">
+            <li class="page-item" [ngClass]="{'disabled': currentPage === 1}">
+              <a class="page-link" (click)="changePage(currentPage - 1)">Previous</a>
+            </li>
+            <li class="page-item" *ngFor="let page of totalPagesArray" [ngClass]="{'active': currentPage === page}">
+              <a class="page-link" (click)="changePage(page)">{{ page }}</a>
+            </li>
+            <li class="page-item" [ngClass]="{'disabled': currentPage === totalPages}">
+              <a class="page-link" (click)="changePage(currentPage + 1)">Next</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Formulario de Contacto -->
+    <div class="col-lg-4 col-md-10 col-sm-12">
+      <div class="card shadow p-4">
+        <h4 class="text-center mb-3">Manage Contact</h4>
+        <div class="mb-3">
+          <label for="contactName" class="form-label">Name</label>
+          <input type="text" id="contactName" class="form-control" [(ngModel)]="selectedContact.name">
+        </div>
+        <div class="mb-3">
+          <label for="contactPhone" class="form-label">Phone Number</label>
+          <input type="text" id="contactPhone" class="form-control" [(ngModel)]="selectedContact.phoneNumber">
+        </div>
+        <div class="mb-3">
+          <label for="contactGroup" class="form-label">Group</label>
+          <select id="contactGroup" class="form-select" [(ngModel)]="selectedContact.group">
+            <option *ngFor="let group of groups" [value]="group.group_name">{{ group.group_name }}</option>
+          </select>
+        </div>
+        <div class="d-flex justify-content-between">
+          <button class="btn btn-primary" (click)="editContact()">Edit</button>
+          <button class="btn btn-danger" (click)="removeContact(selectedContact.id ?? 0)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Form Modal -->
+<div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="contactModalLabel">Add New Contact</h5>
+        <button type="button" class="btn-close" (click)="closeModal()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="saveUser()" #contactForm="ngForm">
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" class="form-control" [(ngModel)]="newContact.name" required #name="ngModel">
+            <div *ngIf="name.invalid && (name.dirty || name.touched)" class="text-danger">
+              Name is required.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="phoneNumber" class="form-label">Phone Number</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" class="form-control" [(ngModel)]="newContact.phoneNumber" required #phoneNumber="ngModel">
+            <div *ngIf="phoneNumber.invalid && (phoneNumber.dirty || phoneNumber.touched)" class="text-danger">
+              Phone Number is required.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="group" class="form-label">Group</label>
+            <select id="group" name="group" class="form-select" [(ngModel)]="newContact.group" #group="ngModel">
+              <option *ngFor="let group of groups" [value]="group.group_name">{{ group.group_name }}</option>
+            </select>
+            <div *ngIf="group.invalid && (group.dirty || group.touched)" class="text-danger">
+              Group is required.
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="contactForm.invalid || isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            Save Contact
+          </button>
+        </form>
+        <hr>
+        <div class="mb-3">
+          <label for="fileInput" class="form-label">Import Contacts from XLSX</label>
+          <input type="file" id="fileInput" class="form-control" (change)="onFileChange($event)">
+        </div>
+        <!-- Botón para importar contactos desde Google -->
+        <button class="btn btn-outline-success w-100 mb-3" (click)="importContactsFromGoogle()">
+          <i class="bi bi-google"></i> Import Contacts from Google
+        </button>
+        <div *ngIf="importedContacts.length > 0 || importedGoogleContacts.length > 0">
+          <h5 class="text-center mb-3">Imported Contacts Preview</h5>
+          <table class="table table-striped table-hover text-center">
+            <thead class="table-dark">
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Phone Number</th>
+                <th scope="col">Group</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Contactos importados desde archivo -->
+              <tr *ngFor="let contact of paginatedImportedContacts">
+                <td>{{ contact.name }}</td>
+                <td>{{ contact.phoneNumber }}</td>
+                <td>{{ contact.group }}</td>
+              </tr>
+              <!-- Contactos importados desde Google -->
+              <tr *ngFor="let contact of importedGoogleContacts">
+                <td>{{ contact.name }}</td>
+                <td>{{ contact.phoneNumber }}</td>
+                <td>{{ contact.group }}</td>
+                <td>-</td>
+              </tr>
+            </tbody>
+          </table>
+          <nav>
+            <ul class="pagination pagination-sm justify-content-center">
+              <li class="page-item" [ngClass]="{'disabled': importedCurrentPage === 1}">
+                <a class="page-link" (click)="changeImportedPage(importedCurrentPage - 1)">Previous</a>
+              </li>
+              <li class="page-item" *ngFor="let page of importedTotalPagesArray" [ngClass]="{'active': importedCurrentPage === page}">
+                <a class="page-link" (click)="changeImportedPage(page)">{{ page }}</a>
+              </li>
+              <li class="page-item" [ngClass]="{'disabled': importedCurrentPage === importedTotalPages}">
+                <a class="page-link" (click)="changeImportedPage(importedCurrentPage + 1)">Next</a>
+              </li>
+            </ul>
+          </nav>
+          <button class="btn btn-success w-100 mt-3" (click)="saveImportedContacts()">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            Save Imported Contacts
+          </button>
+          <button class="btn btn-danger w-100 mt-3" (click)="clearImportedContacts()">Clear Imported Contacts</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Group Modal -->
+<div class="modal fade" id="groupModal" tabindex="-1" aria-labelledby="groupModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="groupModalLabel">Create New Group</h5>
+        <button type="button" class="btn-close" (click)="closeModalGroup()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form (ngSubmit)="saveGroup()" #groupForm="ngForm">
+          <div class="mb-3">
+            <label for="groupName" class="form-label">Group Name</label>
+            <input
+              type="text"
+              id="groupName"
+              name="groupName"
+              class="form-control"
+              [(ngModel)]="newGroup.name"
+              required
+              #groupName="ngModel"
+            />
+            <div *ngIf="groupName.invalid && (groupName.dirty || groupName.touched)" class="text-danger">
+              Group name is required.
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100" [disabled]="groupForm.invalid || isLoading">
+            <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            Save Group
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+

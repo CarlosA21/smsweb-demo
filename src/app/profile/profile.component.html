@@ -1,0 +1,185 @@
+<div class="container py-5">
+    <!-- Profile Header -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div>
+                <h3 class="fw-bold mb-1">My Profile</h3>
+                <span class="text-muted">Manage your personal and billing information</span>
+            </div>
+            <button class="btn btn-outline-primary mt-3 mt-md-0 px-4">
+                <i class="bi bi-key me-2"></i>Change Password
+            </button>
+        </div>
+    </div>
+
+    <!-- User ID -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body d-flex align-items-center">
+            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width:48px;height:48px;">
+                <i class="bi bi-person fs-3"></i>
+            </div>
+            <div>
+                <div class="fw-bold text-uppercase small text-muted">User ID</div>
+                <div class="fs-5">1501663</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Section -->
+    <div class="row g-4">
+        <!-- Personal Details -->
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Personal Details</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <span><strong>Name:</strong> Carlos Ariel</span>
+                            <a href="#" class="text-decoration-none text-primary" title="Edit Name"><i class="bi bi-pencil"></i></a>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <span><strong>Email:</strong> carlosariel58</span>
+                            <a href="#" class="text-decoration-none text-primary" title="Edit Email"><i class="bi bi-pencil"></i></a>
+                        </li>
+                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                            <span><strong>Mobile Number:</strong> <span class="text-muted">Not set</span></span>
+                            <a href="#" class="text-decoration-none text-primary" title="Edit Mobile"><i class="bi bi-pencil"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Billing Details -->
+        <div class="col-md-6" *ngIf="billingAddress.length > 0">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-credit-card-2-front me-2 text-primary"></i>Billing Details</h5>
+                    <form>
+                        <div *ngFor="let address of billingAddress; let i = index">
+                            <div class="row g-2 mb-2">
+                                <div class="col-12">
+                                    <label class="form-label">Address 1 <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" [(ngModel)]="billingAddress[i].addressLine1" name="address1-{{i}}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Address 2</label>
+                                    <input type="text" class="form-control" [(ngModel)]="billingAddress[i].addressLine2" name="address2-{{i}}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Town/City <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" [(ngModel)]="billingAddress[i].city" name="city-{{i}}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Postal/Zip Code</label>
+                                    <input type="text" class="form-control" [(ngModel)]="billingAddress[i].zip" name="postalCode-{{i}}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">State/Province</label>
+                                    <input type="text" class="form-control" [(ngModel)]="billingAddress[i].state" name="state-{{i}}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Country</label>
+                                    <input type="text" class="form-control" [(ngModel)]="billingAddress[i].country" name="country-{{i}}" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            <button type="button" class="btn btn-outline-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary px-4">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Empty Billing -->
+        <div class="col-md-6" *ngIf="billingAddress.length === 0">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-credit-card-2-front me-2 text-primary"></i>Billing Details</h5>
+                    <p class="text-muted">No billing address found. Please add one.</p>
+                    <form>
+                        <div class="row g-2 mb-2">
+                            <div class="col-12">
+                                <label class="form-label">Address 1 <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="address1">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Address 2</label>
+                                <input type="text" class="form-control" name="address2">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Town/City <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" name="city">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Postal/Zip Code</label>
+                                <input type="text" class="form-control" name="postalCode">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">State/Province</label>
+                                <input type="text" class="form-control" name="state">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Country</label>
+                                <input type="text" class="form-control" name="country">
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-end gap-2 mt-3">
+                            <button type="button" class="btn btn-outline-secondary">Cancel</button>
+                            <button type="submit" class="btn btn-primary px-4">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MFA Section -->
+    <div class="card shadow-sm border-0 mt-4">
+        <div class="card-body">
+            <h5 class="fw-bold mb-2"><i class="bi bi-shield-lock me-2 text-primary"></i>Multifactor Authentication</h5>
+            <p class="mb-3 text-muted">Provide the email address to use for MFA.</p>
+            <form class="row g-2 align-items-center" (ngSubmit)="enable2fa()">
+                <div class="col-md-6">
+                    <input 
+                        type="email" 
+                        class="form-control" 
+                        placeholder="Email" 
+                        [(ngModel)]="email" 
+                        name="email" 
+                        required>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading">
+                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        <span *ngIf="!isLoading">Enable 2FA</span>
+                        <span *ngIf="isLoading">Loading...</span>
+                    </button>
+                </div>
+            </form>
+            <div *ngIf="mfaMessage" class="mt-2">
+                <p [class.text-success]="mfaSuccess" [class.text-danger]="!mfaSuccess">{{ mfaMessage }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Modal -->
+    <div id="qrCodeModal" class="modal" tabindex="-1" role="dialog" style="display: none;">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Scan QR Code</h5>
+                    <button type="button" class="btn-close" aria-label="Close" (click)="closeModal()"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img [src]="qrCodeImage" alt="QR Code" class="img-fluid">
+                    <p class="mt-3">Scan this QR code with your authenticator app to enable 2FA.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" (click)="closeModal()">Close</button>
+                </div>
+            </div>
+        </div>
+</div>

@@ -1,0 +1,329 @@
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"></script>
+
+ <!-- ======= Why Us Section ======= -->
+ <header [ngClass]="{'solid': isSolid, 'transparent': !isSolid}" id="header" class="fixed-top">
+  <div class="container d-flex align-items-center justify-content-between">
+    <h1 class="logo me-auto">
+      <a routerLink="">Bulk SMS</a>
+    </h1>
+    
+    <nav id="navbar" [ngClass]="{'show': navbarVisible}" class="navbar">
+      <ul class="d-flex align-items-center">
+        <li><a class="nav-link scrollto" href="#howitworks">How It Works</a></li>
+        <li><a class="nav-link scrollto" href="#why-choose-us">Why choose us</a></li>
+
+        <li><a class="nav-link scrollto" href="#services">Subscriptions</a></li>
+        <li><a class="nav-link scrollto" href="#faqs">FAQs</a></li>
+        <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+        <li><a class="nav-link btn btn-primary text-white px-4" routerLink="/login">Log In</a></li>
+      </ul>
+    </nav>
+    
+    <button class="mobile-nav-toggle d-lg-none" (click)="toggleNavbar()">
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+</header>
+  
+  <router-outlet></router-outlet>
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center justify-content-center">
+    <div class="container">
+      <h2>Welcome to Bulk SMS</h2>
+      <a href="#about" class="btn-get-started scrollto">Get Started</a>
+    </div>
+  </section><!-- End Hero -->
+  
+ <section id="why-us" class="why-us">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 d-flex align-items-stretch">
+          <div class="content">
+            <h3>Steps for Bulk SMS</h3>
+            <div class="text-center">
+              <a href="howitworks" class="more-btn">Learn More <i class="bx bx-chevron-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8 d-flex align-items-stretch">
+          <div class="icon-boxes d-flex flex-column justify-content-center">
+            <div class="row">
+              <div class="col-xl-4 d-flex align-items-stretch">
+                <div class="icon-box mt-4 mt-xl-0">
+                  <i class="bx bx-receipt"></i>
+                  <h4>Step 1</h4>
+                  <p>Complete the registration form with your details.</p>
+                </div>
+              </div>
+              <div class="col-xl-4 d-flex align-items-stretch">
+                <div class="icon-box mt-4 mt-xl-0">
+                  <i class="bx bx-cube-alt"></i>
+                  <h4>Step 2</h4>
+                  <p>Select a credit plan that suits your needs.</p>
+                </div>
+              </div>
+              <div class="col-xl-4 d-flex align-items-stretch">
+                <div class="icon-box mt-4 mt-xl-0">
+                  <i class="bx bx-images"></i>
+                  <h4>Step 3</h4>
+                  <p>Enjoy our prepaid message service whenever you want from anywhere.</p>
+                </div>
+              </div>
+            </div>
+          </div><!-- End .content-->
+        </div>
+      </div>
+    </div>
+<!-- End Why Us Section -->
+
+
+  
+<!-- ======= Services Section ======= -->
+<section id="why-choose-us" class="why-choose-us py-5 bg-light">
+  <div class="container">
+    <div class="section-title text-center mb-5">
+      <h2 class="display-4">Why Choose Us?</h2>
+      <p class="lead">Discover the benefits of using our platform for your business communication needs.</p>
+    </div>
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <div class="icon-box text-center p-4 bg-white shadow-sm rounded">
+          <i class="bx bx-user" style="font-size: 40px; color: #007bff;"></i>
+          <h4 class="mt-3">Easy to Use</h4>
+          <p>A user-friendly platform designed for businesses of all sizes.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="icon-box text-center p-4 bg-white shadow-sm rounded">
+          <i class="bx bx-credit-card" style="font-size: 40px; color: #007bff;"></i>
+          <h4 class="mt-3">Prepaid Model</h4>
+          <p>Purchase SMS credits as needed, no hidden fees.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="icon-box text-center p-4 bg-white shadow-sm rounded">
+          <i class="bx bx-lock" style="font-size: 40px; color: #007bff;"></i>
+          <h4 class="mt-3">Fast & Secure</h4>
+          <p>Messages are delivered instantly with advanced security measures.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="icon-box text-center p-4 bg-white shadow-sm rounded">
+          <i class="bx bx-cog" style="font-size: 40px; color: #007bff;"></i>
+          <h4 class="mt-3">Advanced Features</h4>
+          <p>Personalization, scheduling, analytics, and more.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <div class="icon-box text-center p-4 bg-white shadow-sm rounded">
+          <i class="bx bx-wallet" style="font-size: 40px; color: #007bff;"></i>
+          <h4 class="mt-3">Flexible Payment Options</h4>
+          <p>Pay with credit card, PayPal, bank transfer, or cryptocurrency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Plans information -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-title">
+      <h2 style="color: black; font-size: 2rem;">Subscriptions</h2>
+    </div>
+    <div class="row">
+      <!-- Basic Plan -->
+      <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+        <div class="icon-box p-5 shadow-lg" style="width: 100%; min-height: 400px;">
+          <div class="icon" style="font-size: 3rem;"><i class="fa-light fa-tooth"></i></div>
+          <h4 style="font-size: 2rem;"><a href="">500</a></h4>
+          <p style="font-size: 1.5rem;">Basic</p>
+          <h4><p style="font-size: 1.2rem;">Small Business Plan</p></h4>
+          <ul class="text-muted" style="list-style: none; padding: 0;">
+            <li>✔ 500 SMS per month</li>
+            <li>✔ Message scheduling</li>
+            <li>✔ Basic delivery reports</li>
+          </ul>
+          <div class="d-flex justify-content-center mt-3">
+            <a href="#" class="btn btn-lg btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standard Plan -->
+      <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-md-0">
+        <div class="icon-box p-5 shadow-lg" style="width: 100%; min-height: 400px;">
+          <div class="icon" style="font-size: 3rem;"><i class="fas fa-pills"></i></div>
+          <h4 style="font-size: 2rem;"><a href="">1000</a></h4>
+          <p style="font-size: 1.5rem;">Standard</p>
+          <h4><p style="font-size: 1.2rem;">Mid-Sized Business Plan</p></h4>
+          <ul class="text-muted" style="list-style: none; padding: 0;">
+            <li>✔ 1000 SMS per month</li>
+            <li>✔ Advanced analytics</li>
+            <li>✔ Priority message delivery</li>
+          </ul>
+          <div class="d-flex justify-content-center mt-3">
+            <a href="#" class="btn btn-lg btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium Plan -->
+      <div class="col-lg-4 col-md-6 d-flex align-items-stretch mt-4 mt-lg-0">
+        <div class="icon-box p-5 shadow-lg" style="width: 100%; min-height: 400px;">
+          <div class="icon" style="font-size: 3rem;"><i class="fas fa-hospital-user"></i></div>
+          <h4 style="font-size: 2rem;"><a href="">2000</a></h4>
+          <p style="font-size: 1.5rem;">Premium</p>
+          <h4><p style="font-size: 1.2rem;">Enterprise Plan</p></h4>
+          <ul class="text-muted" style="list-style: none; padding: 0;">
+            <li>✔ 2000 SMS per month</li>
+            <li>✔ API access for automation</li>
+            <li>✔ 24/7 customer support</li>
+          </ul>
+          <div class="d-flex justify-content-center mt-3">
+            <a href="#" class="btn btn-lg btn-primary">Buy</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bulk Purchase Discount Notice -->
+    <div class="container my-4">
+      <p class="text-center text-primary font-weight-bold">
+        Save up to 20% when you choose our Standard or Premium plans!
+      </p>
+    </div>
+
+    <!-- Subscription Comparison Table -->
+    <div class="container">
+      <h3 class="text-center mb-4">Compare Plans</h3>
+      <table class="table table-bordered text-center shadow">
+        <thead class="thead-dark">
+          <tr>
+            <th>Plan</th>
+            <th>SMS Credits</th>
+            <th>Price</th>
+            <th>Features</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Basic</td>
+            <td>500</td>
+            <td>$10</td>
+            <td>Basic analytics, scheduling</td>
+          </tr>
+          <tr>
+            <td>Standard</td>
+            <td>1000</td>
+            <td>$18</td>
+            <td>Advanced analytics, priority delivery</td>
+          </tr>
+          <tr>
+            <td>Premium</td>
+            <td>2000</td>
+            <td>$32</td>
+            <td>API access, 24/7 support</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="text-center mt-4">
+      <p class="lead">Still unsure? Try our platform for free with 10 SMS credits!</p>
+      <a href="#" class="btn btn-success btn-lg">Get Started for Free</a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ======= FAQs Section ======= -->
+<section id="faqs" class="faqs py-5 bg-light">
+  <div class="container">
+    <div class="section-title text-center mb-5">
+      <h2 class="display-4">Frequently Asked Questions (FAQs)</h2>
+    </div>
+    <div class="accordion" id="faqAccordion">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            How do I purchase credits to send SMS?
+          </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            You can purchase credits through our platform by selecting the plan that best suits your needs.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+            Can I schedule message delivery?
+          </button>
+        </h2>
+        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+          <div class="accordion-body">
+            Yes, our platform allows you to schedule message delivery for a specific date and time.
+          </div>
+        </div>
+      </div>
+      <!-- Add more FAQs as needed -->
+    </div>
+  </div>
+</section>
+
+<!-- ======= Cost Explanation Section ======= -->
+<section id="cost-explanation" class="cost-explanation py-5">
+  
+</section>
+
+    
+        
+
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact">
+      <div class="container">
+          <div class="section-title">
+            <h2>Contact Us</h2>
+          </div>
+        </div>
+        
+      </section>
+      
+      
+      <!-- End Contact Section -->
+
+
+       <!-- ======= Footer ======= -->
+ <footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 footer-contact">
+          <h3>Bulk SMS</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container d-md-flex py-4">
+    <div class="me-md-auto text-center text-md-start">
+      <div class="copyright">
+        &copy; Copyright <strong><span>Bulk SMS</span></strong>. All Rights Reserved
+      </div>
+      <div class="credits">
+        love by <a href="#">Carlos Ariel</a>
+      </div>
+    </div>
+    <div class="social-links text-center text-md-right pt-3 pt-md-0">
+      <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+      <a href="https://www.instagram.com/thewhiteningspotnyc/?utm_source=ig_embed&utm_campaign=loading" class="instagram"><i class="bx bxl-instagram"></i></a>
+    </div>
+  </div>
+</footer><!-- End Footer -->
+
+

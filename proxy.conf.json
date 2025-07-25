@@ -1,0 +1,11 @@
+{
+    "/api": {
+      "target": "http://194.0.137.123:32112",
+      "secure": false,
+      "changeOrigin": true,
+      "pathRewrite": {
+        "^/api": ""
+      }
+    }
+  }
+  

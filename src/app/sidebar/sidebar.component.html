@@ -1,0 +1,59 @@
+<div class="sidebar d-flex flex-column" 
+     [class.closed]="isClosed" 
+     [class.mobile]="isMobile" 
+     [class.open]="!isClosed && isMobile">
+    <!-- Hamburger button for mobile -->
+    <button class="hamburger-btn d-md-none" (click)="toggleSidebar()">
+        <i class="fa fa-bars"></i>
+    </button>
+
+    <!-- Toggle button for desktop -->
+    <button class="toggle-btn d-none d-md-block" (click)="toggleSidebar()">
+        <i class="fa" [ngClass]="{'fa-chevron-left': !isClosed, 'fa-chevron-right': isClosed}"></i>
+    </button>
+    <!-- Sidebar content -->
+    <h4 class="text-center mb-4" *ngIf="!isClosed && !isMobile">
+        <i class="fa-brands fa-bootstrap"></i> SMs Dashboard
+    </h4>
+
+    <div class="nav-links">
+        <a routerLink="/maindash" routerLinkActive="active" [title]="isClosed ? 'Home' : ''">
+            <i class="fa fa-home"></i> <span *ngIf="!isClosed"> Home</span>
+        </a>
+        <a routerLink="/contacts" routerLinkActive="active" [title]="isClosed ? 'Contacts' : ''">
+            <i class="fa fa-chart-line"></i> <span *ngIf="!isClosed"> Contacts</span>
+        </a>
+        <a routerLink="/sms" routerLinkActive="active" [title]="isClosed ? 'Send Message' : ''">
+            <i class="fa fa-table"></i> <span *ngIf="!isClosed"> Send Message</span>
+        </a>
+        <a routerLink="/scheduled-messages" routerLinkActive="active" [title]="isClosed ? 'Send Message' : ''">
+            <i class="fa fa-table"></i> <span *ngIf="!isClosed"> Scheduled Messages</span>
+        </a>
+        <a routerLink="/credits" routerLinkActive="active" [title]="isClosed ? 'Credits' : ''">
+            <i class="fa fa-th"></i> <span *ngIf="!isClosed"> Credits</span>
+        </a>
+        <a routerLink="/reports" routerLinkActive="active" [title]="isClosed ? 'Reports' : ''">
+            <i class="fa fa-users"></i> <span *ngIf="!isClosed"> Reports</span>
+        </a>
+    </div>
+
+    <!-- User dropdown -->
+    <div class="mt-auto dropdown-container p-3" 
+         ngbDropdown 
+         class="dropdown p-3" 
+         *ngIf="!isClosed && !isMobile">
+        <a class="d-flex align-items-center text-light text-decoration-none" 
+           id="userDropdown" 
+           ngbDropdownToggle>
+            <img src="https://via.placeholder.com/30" class="rounded-circle me-2">
+            {{ username }}
+        </a>
+        <ul ngbDropdownMenu 
+            class="dropdown-menu dropdown-menu-dark text-small shadow" 
+            aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" routerLink="/profile">Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" (click)="logout()">Sign out</a></li>
+        </ul>
+    </div>
+</div>

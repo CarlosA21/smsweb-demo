@@ -1,0 +1,94 @@
+.d-flex {
+    display: flex;
+  }
+
+
+.credit-purchase-container {
+    font-family: sans-serif;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+  
+  .header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .packages {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+
+    .package {
+      border: 1px solid #eee;
+      padding: 15px;
+      border-radius: 8px;
+      width: 150px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+
+      input[type="radio"] {
+        display: none;
+      }
+
+      label {
+        display: block;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      // Highlight the selected package
+      input[type="radio"]:checked + label {
+        background-color: #e6f7ff; // Light blue background
+        border: 2px solid #007bff; // Blue border
+        box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2); // Subtle shadow
+        transform: scale(1.05); // Slightly enlarge the card
+      }
+
+      // Add hover effect for better interactivity
+      &:hover {
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transform: scale(1.03);
+      }
+    }
+  }
+  
+  .summary {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .payment-methods {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .payment-icons img {
+    width: 40px;
+    margin: 0 10px;
+  }
+  
+  .purchase-button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+  }
+  
+  @media (max-width: 480px) {
+    .package {
+      width: 100%;
+    }
+  }

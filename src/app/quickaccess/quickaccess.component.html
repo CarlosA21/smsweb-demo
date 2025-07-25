@@ -1,0 +1,48 @@
+<div class="content w-100">
+    <div class="container">
+        <div class="row">
+            <!-- Available Balance -->
+            <div class="col-md-4">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Available Balance</h5>
+                        <p class="card-text display-6">{{ creditBalance | currency }}</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Statistics -->
+            <div class="col-md-8">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title">Sending Statistics</h5>
+                        <canvas baseChart
+                                [data]="chartData"
+                                [options]="chartOptions"
+                                chartType="pie">
+                        </canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <button class="quick-access-btn minimalist" routerLink="/contacts">
+                    <i class="bi bi-person-plus"></i>
+                    <span>Contacts</span>
+                </button>
+            </div>
+            <div class="col-md-4">
+                <button class="quick-access-btn minimalist" routerLink="/sms">
+                    <i class="bi bi-send"></i>
+                    <span>Send SMS</span>
+                </button>
+            </div>
+            <div class="col-md-4">
+                <button class="quick-access-btn minimalist" routerLink="/credits">
+                    <i class="bi bi-cart-plus"></i>
+                    <span>Credits</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,109 @@
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Plans Management</h2>
+  
+    <!-- Plans Table -->
+    <div class="table-responsive">
+      <table class="table table-striped table-hover">
+        <thead class="table-dark">
+          <tr>
+            <th>#</th>
+            <th>Plan Name</th>
+            <th>Price</th>
+            <th>Credits</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let plan of plans; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ plan.name }}</td>
+            <td>{{ plan.price | currency }}</td>
+            <td>{{ plan.credits | currency }}</td>
+
+            <td>
+              <button class="btn btn-primary btn-sm" (click)="openEditModal(plan)">Edit</button>
+              <button class="btn btn-danger btn-sm" (click)="deletePlan(plan.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+    <!-- Add Plan Button -->
+    <div class="text-end mt-3">
+      <button class="btn btn-success" (click)="openAddModal()">Add New Plan</button>
+    </div>
+  </div>
+  
+  <!-- Modal -->
+  <div
+    class="modal fade"
+    id="planModal"
+    tabindex="-1"
+    aria-labelledby="planModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="planModalLabel">{{ isEditMode ? 'Edit Plan' : 'Add Plan' }}</h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form [formGroup]="planForm">
+            <div class="mb-3">
+              <label for="planName" class="form-label">Plan Name</label>
+              <input
+                type="text"
+                id="planName"
+                class="form-control"
+                formControlName="name"
+                placeholder="Enter plan name"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="credits" class="form-label">Credit Amount</label>
+              <input
+                type="text"
+                id="credits"
+                class="form-control"
+                formControlName="credits"
+                placeholder="Enter credit amount for the plan"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="planPrice" class="form-label">Price</label>
+              <input
+                type="number"
+                id="planPrice"
+                class="form-control"
+                formControlName="price"
+                placeholder="Enter price"
+              />
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-secondary"
+            data-bs-dismiss="modal"
+          >
+            Close
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            (click)="savePlan()"
+          >
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>

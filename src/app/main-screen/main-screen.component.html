@@ -1,0 +1,18 @@
+<div class="main-container" [class.closed]="isSidebarClosed" [class.mobile]="isMobile">
+  <!-- Botón Hamburger -->
+  <button class="hamburger-btn d-md-none" (click)="toggleSidebar()">
+    <i class="fa fa-bars"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <app-sidebar 
+    (toggle)="isSidebarClosed = $event" 
+    [isMobile]="isMobile" 
+    [class.open]="!isSidebarClosed && isMobile">
+  </app-sidebar>
+
+  <!-- Contenido Principal -->
+  <div class="content" [@fadeAnimation]>
+    <router-outlet></router-outlet>
+  </div>
+</div>

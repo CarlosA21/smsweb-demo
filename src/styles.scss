@@ -1,0 +1,150 @@
+.sidebar {
+  height: 100vh;
+  background-color: #012a5b;
+  color: white;
+  padding: 1rem;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: nowrap;
+  width: 250px;
+  transition: transform 0.3s ease-in-out;
+}
+.sidebar a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  display: block;
+  border-radius: 5px;
+}
+
+.sidebar a:hover, .sidebar a.active {
+  background-color: #1c3957;
+}
+
+.content {
+  margin-left: 250px;
+  padding: 2rem;
+  transition: margin-left 0.3s ease-in-out;
+  width: calc(100% - 250px);
+}
+
+.content.expanded {
+  margin-left: 0;
+  width: 100%;
+}
+
+
+
+.quick-access-btn.minimalist {
+  width: 100%;
+  padding: 15px; /* Add some padding */
+  border: 1px solid #ddd; /* Light border */
+  background: transparent; /* Transparent background */
+  display: flex; /* Use flexbox for layout */
+  flex-direction: column; /* Stack icon and text vertically */
+  align-items: center; /* Center items horizontally */
+  justify-content: center; /* Center items vertically */
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s; /* Smooth transitions */
+  font-size: 16px; /* Adjust font size */
+  color: #333; /* Darker text color */
+}
+
+.quick-access-btn.minimalist i {
+  font-size: 28px; /* Larger icon size */
+  margin-bottom: 8px; /* Space between icon and text */
+}
+
+.quick-access-btn.minimalist:hover {
+  border-color: #aaa; /* Slightly darker border on hover */
+  background-color: rgba(0, 0, 0, 0.05); /* Very subtle background on hover */
+}
+
+.quick-access-btn.minimalist span {
+  font-size: 14px;
+}
+
+.toast-top-right {
+  top: 1rem !important; /* Ajusta la distancia desde la parte superior */
+  right: 1rem !important; /* Ajusta la distancia desde la derecha */
+  bottom: auto !important; /* Asegúrate de que no esté anclado abajo */
+  left: auto !important; /* Asegúrate de que no esté anclado a la izquierda */
+  z-index: 1050; /* Asegúrate de que esté por encima de otros elementos */
+}
+
+.modern-toast {
+  background: linear-gradient(135deg, #4caf50, #66bb6a); /* Fondo degradado verde */
+  color: #ffffff; /* Texto blanco */
+  border-radius: 12px; /* Bordes más redondeados */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); /* Sombra más pronunciada */
+  padding: 20px; /* Espaciado interno */
+  font-family: 'Poppins', sans-serif; /* Fuente moderna */
+  display: flex; /* Flexbox para alinear contenido */
+  align-items: center; /* Centrar verticalmente */
+  gap: 12px; /* Espaciado entre icono y texto */
+}
+
+.modern-toast-title {
+  font-size: 18px; /* Tamaño del título más grande */
+  font-weight: 600; /* Seminegrita */
+  margin-bottom: 4px; /* Espaciado inferior */
+}
+
+.modern-toast-message {
+  font-size: 15px; /* Tamaño del mensaje */
+  line-height: 1.6; /* Altura de línea */
+}
+
+.error-toast {
+  background: linear-gradient(135deg, #e53935, #ef5350); /* Fondo degradado rojo */
+  color: #ffffff; /* Texto blanco */
+  border-radius: 12px; /* Bordes más redondeados */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); /* Sombra más pronunciada */
+  padding: 20px; /* Espaciado interno */
+  font-family: 'Poppins', sans-serif; /* Fuente moderna */
+  display: flex; /* Flexbox para alinear contenido */
+  align-items: center; /* Centrar verticalmente */
+  gap: 12px; /* Espaciado entre icono y texto */
+}
+
+.error-toast-title {
+  font-size: 18px; /* Tamaño del título más grande */
+  font-weight: 600; /* Seminegrita */
+  margin-bottom: 4px; /* Espaciado inferior */
+}
+
+.error-toast-message {
+  font-size: 15px; /* Tamaño del mensaje */
+  line-height: 1.6; /* Altura de línea */
+}
+
+/* Iconos para los toasts */
+.toast-icon {
+  font-size: 24px; /* Tamaño del icono */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast-icon.success {
+  color: #ffffff; /* Icono blanco */
+  background: #4caf50; /* Fondo verde */
+  border-radius: 50%; /* Forma circular */
+  width: 40px;
+  height: 40px;
+}
+
+.toast-icon.error {
+  color: #ffffff; /* Icono blanco */
+  background: #e53935; /* Fondo rojo */
+  border-radius: 50%; /* Forma circular */
+  width: 40px;
+  height: 40px;
+}
+

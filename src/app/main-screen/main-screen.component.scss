@@ -1,0 +1,102 @@
+.main-container {
+  display: flex;
+  flex-direction: row; // Default layout for larger screens
+  transition: margin-left 0.3s ease-in-out;
+
+  &.closed .content {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+  }
+
+  &.mobile {
+    flex-direction: column; // Stack sidebar and content vertically on mobile
+  }
+}
+
+.hamburger-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: none;
+  border: none;
+  color: #012a5b;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 1100;
+
+  @media (min-width: 768px) {
+    display: none; // Ocultar en pantallas grandes
+  }
+}
+.sidebar {
+  width: 250px;
+  background-color: #012a5b;
+  color: white;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
+  transform: translateX(-100%); // Ensure it starts hidden by default
+
+  &.open {
+    transform: translateX(0); // Show the sidebar when open
+  }
+
+  &.closed {
+    transform: translateX(-100%); // Mover fuera de la pantalla en estado cerrado
+  }
+
+  &.mobile {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 1050;
+
+    &.open {
+      transform: translateX(0); // Mostrar el sidebar
+    }
+  }
+}
+
+.content {
+  margin-left: 250px; // Default margin for when the sidebar is open
+  padding: 20px;
+  width: calc(100% - 250px);
+  transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+
+  .sidebar.closed + & {
+    margin-left: 0; // Adjust margin when the sidebar is closed
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    margin-left: 0; // Remove margin for mobile layout
+    width: 100%; // Full width for mobile
+    padding: 10px; // Reduce padding on smaller screens
+  }
+}
+
+/* Media query for mobile devices */
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column; // Stack sidebar and content vertically
+  }
+
+  .sidebar {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    transform: translateX(-100%);
+    z-index: 1050;
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  .content {
+    margin-left: 0; // No margin for mobile layout
+  }
+}

@@ -1,0 +1,19 @@
+.modern-toast {
+  background: linear-gradient(135deg, #4caf50, #81c784); /* Fondo degradado */
+  color: #ffffff; /* Texto blanco */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra moderna */
+  padding: 16px; /* Espaciado interno */
+  font-family: 'Roboto', sans-serif; /* Fuente moderna */
+}
+
+.modern-toast-title {
+  font-size: 16px; /* Tamaño del título */
+  font-weight: bold; /* Negrita */
+  margin-bottom: 8px; /* Espaciado inferior */
+}
+
+.modern-toast-message {
+  font-size: 14px; /* Tamaño del mensaje */
+  line-height: 1.5; /* Altura de línea */
+}

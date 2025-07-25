@@ -1,0 +1,65 @@
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 text-center text-lg-start">
+        <h1 class="fw-bold mb-3" style="font-size:2.2rem;">
+          The best offer <br />
+          <span class="text-primary">for your business</span>
+        </h1>
+        <p class="text-muted mb-0" style="font-size:1rem;">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet, itaque accusantium odio, soluta, corrupti aliquam quibusdam tempora at cupiditate quis eum maiores libero veritatis? Dicta facilis sint aliquid ipsum atque?
+        </p>
+      </div>
+      <div class="col-lg-6">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <form (ngSubmit)="register()">
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" placeholder="User Name" [(ngModel)]="registerData.username" name="username" required />
+              </div>
+              <div class="mb-3">
+                <input type="email" class="form-control form-control-lg" placeholder="Email address" [(ngModel)]="registerData.email" name="email" required />
+              </div>
+              <div class="mb-3">
+                <input type="password" class="form-control form-control-lg" placeholder="Password" [(ngModel)]="registerData.password" name="password" required />
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" placeholder="Driver License" [(ngModel)]="registerData.driverLicense" name="driverLicense" required />
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" placeholder="Address Line 1" [(ngModel)]="registerData.billingAddress.addressLine1" name="addressLine1" required />
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" placeholder="Address Line 2" [(ngModel)]="registerData.billingAddress.addressLine2" name="addressLine2" />
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" placeholder="City" [(ngModel)]="registerData.billingAddress.city" name="city" required />
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" placeholder="State" [(ngModel)]="registerData.billingAddress.state" name="state" required />
+              </div>
+              <div class="mb-3">
+                <input type="text" class="form-control form-control-lg" placeholder="Zip Code" [(ngModel)]="registerData.billingAddress.zipCode" name="zipCode" required />
+              </div>
+              <div class="mb-4">
+                <input type="text" class="form-control form-control-lg" placeholder="Country" [(ngModel)]="registerData.billingAddress.country" name="country" required />
+              </div>
+              <button type="submit" data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-block mb-4">
+                Sign up
+              </button>
+
+              <div class="text-center">
+                <p>or sign up with:</p>
+                <div class="mb-3 d-grid">
+                <button type="button" class="btn btn-outline-danger btn-lg w-100 mb-2">
+                  <i class="fab fa-google me-2"></i> Register with Google
+                </button>
+              </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
