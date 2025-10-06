@@ -166,7 +166,7 @@ export class ProfileComponent {
         }
 
         // Update localStorage with new validation status
-        if (typeof response.accountValidated !== 'undefined') {
+        if (typeof response.accountValidated !== 'undefined' && response.accountValidated !== null) {
           localStorage.setItem('accountValidated', response.accountValidated.toString());
         }
         if (response.validationStatus) {

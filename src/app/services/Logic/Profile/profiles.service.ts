@@ -7,6 +7,7 @@ import { environment } from 'src/environments/environment';
 })
 export class ProfilesService {
 
+  
   private apiUrl = `${environment.apiUrl}/auth`;
   private userId = localStorage.getItem('userId');
 
@@ -33,7 +34,7 @@ export class ProfilesService {
 
     // Admin KYC validation methods
     getAllPendingValidations() {
-      const url = `${this.apiUrl}/admin/pending-validations`;
+      const url = `${this.apiUrl}/pending-validations`;
       return this.http.get(url);
     }
 
@@ -42,18 +43,19 @@ export class ProfilesService {
       return this.http.get(url);
     }
 
-    validateUserAccount(userId: number, validated: boolean) {
-      const url = `${this.apiUrl}/validate-account/${userId}?validated=${validated}`;
+    validateUserAccount(userId: number) {
+      const url = `${this.apiUrl}/validate-account/${userId}`;
       return this.http.post(url, {});
     }
 
-    getValidationImage(imageName: string) {
-      const url = `${this.apiUrl}/admin/validation-image/${imageName}`;
+    denyUserAccount(userId: number, email: string) {
+      const url = `${this.apiUrl}/deny-account/${userId}`;
+      return this.http.post(url, {});
+    }
+
+    getValidationImage(userId: number) {
+      const url = `${this.apiUrl}/validation-image/${userId}`;
       return this.http.get(url, { responseType: 'blob' });
     }
 
-
 }
-
-
-

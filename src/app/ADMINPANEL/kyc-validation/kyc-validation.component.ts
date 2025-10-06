@@ -50,16 +50,37 @@ export class KycValidationComponent implements OnInit {
     this.profilesService.getAllPendingValidations().subscribe({
       next: (response: any) => {
         console.log('KYC Validations loaded:', response);
+        console.log('Type of response:', typeof response);
+        console.log('Is Array:', Array.isArray(response));
         
         if (Array.isArray(response)) {
           this.pendingValidations = response;
+          console.log('Loaded validations (array):', this.pendingValidations);
+          
+          // Log first item structure if available
+          if (this.pendingValidations.length > 0) {
+            console.log('First validation item structure:', this.pendingValidations[0]);
+            console.log('Properties:', Object.keys(this.pendingValidations[0]));
+          }
+          
           this.updateStats();
         } else if (response.validations) {
           this.pendingValidations = response.validations;
+          console.log('Loaded validations (object):', this.pendingValidations);
+          
+          // Log first item structure if available
+          if (this.pendingValidations.length > 0) {
+            console.log('First validation item structure:', this.pendingValidations[0]);
+            console.log('Properties:', Object.keys(this.pendingValidations[0]));
+          }
+          
           this.totalCount = response.totalCount || 0;
           this.pendingCount = response.pendingCount || 0;
           this.approvedCount = response.approvedCount || 0;
           this.rejectedCount = response.rejectedCount || 0;
+        } else {
+          console.error('Unexpected response format:', response);
+          this.pendingValidations = [];
         }
         
         this.isLoading = false;
@@ -67,6 +88,7 @@ export class KycValidationComponent implements OnInit {
       error: (error: any) => {
         console.error('Error loading KYC validations:', error);
         this.toastr.error('Failed to load KYC validations', 'Error');
+        this.pendingValidations = [];
         this.isLoading = false;
       }
     });
@@ -83,6 +105,13 @@ export class KycValidationComponent implements OnInit {
     this.rejectedCount = this.pendingValidations.filter(v => 
       v.validationStatus === AccountValidationStatus.REJECTED || v.validationStatus === 'REJECTED'
     ).length;
+    
+    console.log('Stats updated:', {
+      total: this.totalCount,
+      pending: this.pendingCount,
+      approved: this.approvedCount,
+      rejected: this.rejectedCount
+    });
   }
 
   selectValidation(validation: KycValidationItem): void {
@@ -90,13 +119,18 @@ export class KycValidationComponent implements OnInit {
     this.rejectionReason = '';
   }
 
-  approveValidation(userId: number): void {
+  approveValidation(userId: number | undefined): void {
+    if (!userId) {
+      this.toastr.error('Invalid user ID', 'Error');
+      return;
+    }
+    
     if (!confirm('Are you sure you want to approve this validation?')) {
       return;
     }
 
     this.isProcessing = true;
-    this.profilesService.validateUserAccount(userId, true).subscribe({
+    this.profilesService.validateUserAccount(userId).subscribe({
       next: (response: any) => {
         this.toastr.success('Validation approved successfully', 'Success');
         this.loadPendingValidations();
@@ -111,13 +145,30 @@ export class KycValidationComponent implements OnInit {
     });
   }
 
-  rejectValidation(userId: number): void {
+  rejectValidation(userId: number | undefined): void {
+    if (!userId) {
+      this.toastr.error('Invalid user ID', 'Error');
+      return;
+    }
+
+    if (!this.selectedValidation) {
+      this.toastr.error('No validation selected', 'Error');
+      return;
+    }
+
+    // Get email from selected validation
+    const email = this.selectedValidation.email || this.selectedValidation.userInfo?.email;
+    if (!email) {
+      this.toastr.error('User email not found', 'Error');
+      return;
+    }
+    
     if (!confirm('Are you sure you want to reject this validation?')) {
       return;
     }
 
     this.isProcessing = true;
-    this.profilesService.validateUserAccount(userId, false).subscribe({
+    this.profilesService.denyUserAccount(userId, email).subscribe({
       next: (response: any) => {
         this.toastr.success('Validation rejected successfully', 'Success');
         this.loadPendingValidations();
@@ -133,15 +184,33 @@ export class KycValidationComponent implements OnInit {
     });
   }
 
-  viewImage(imageName: string): void {
-    this.profilesService.getValidationImage(imageName).subscribe({
+  viewImage(imageName?: string): void {
+    if (!this.selectedValidation) {
+      this.toastr.error('No validation selected', 'Error');
+      return;
+    }
+
+    // Get userId from the selected validation
+    const userId = this.selectedValidation.userId || this.selectedValidation.userInfo?.id;
+    if (!userId) {
+      this.toastr.error('Invalid user ID', 'Error');
+      return;
+    }
+
+    console.log('Loading validation image for userId:', userId);
+    
+    this.profilesService.getValidationImage(userId).subscribe({
       next: (blob: Blob) => {
         this.currentImageUrl = URL.createObjectURL(blob);
         this.imageModalOpen = true;
       },
       error: (error: any) => {
         console.error('Error loading image:', error);
-        this.toastr.error('Failed to load validation image', 'Error');
+        if (error.status === 404) {
+          this.toastr.error('Validation image not found', 'Error');
+        } else {
+          this.toastr.error('Failed to load validation image', 'Error');
+        }
       }
     });
   }
@@ -154,7 +223,10 @@ export class KycValidationComponent implements OnInit {
     }
   }
 
-  getStatusClass(status: string): string {
+  getStatusClass(status: string | undefined): string {
+    if (!status) {
+      return 'badge bg-secondary';
+    }
     switch (status) {
       case AccountValidationStatus.PENDING:
       case 'PENDING':
@@ -170,7 +242,10 @@ export class KycValidationComponent implements OnInit {
     }
   }
 
-  getStatusIcon(status: string): string {
+  getStatusIcon(status: string | undefined): string {
+    if (!status) {
+      return 'bi-question-circle';
+    }
     switch (status) {
       case AccountValidationStatus.PENDING:
       case 'PENDING':
@@ -200,11 +275,15 @@ export class KycValidationComponent implements OnInit {
     // Apply search filter
     if (this.searchTerm.trim()) {
       const searchLower = this.searchTerm.toLowerCase();
-      filtered = filtered.filter(v => 
-        v.username.toLowerCase().includes(searchLower) ||
-        v.email.toLowerCase().includes(searchLower) ||
-        v.userId.toString().includes(searchLower)
-      );
+      filtered = filtered.filter(v => {
+        const username = v.username || v.userInfo?.username || '';
+        const email = v.email || v.userInfo?.email || '';
+        const userId = v.userId || v.userInfo?.id || 0;
+        
+        return username.toLowerCase().includes(searchLower) ||
+               email.toLowerCase().includes(searchLower) ||
+               userId.toString().includes(searchLower);
+      });
     }
 
     return filtered;

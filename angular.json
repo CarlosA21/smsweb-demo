@@ -98,7 +98,7 @@
           "defaultConfiguration": "development",
 
           "options":{
-            "proxyConfig": "../smsweb/proxy.conf.json"
+            "proxyConfig": "../smsweb---Copy/proxy.conf.json"
           }
         },
         "extract-i18n": {

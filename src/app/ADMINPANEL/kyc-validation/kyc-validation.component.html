@@ -140,13 +140,13 @@
                   <td (click)="selectValidation(validation)">
                     <div class="d-flex align-items-center">
                       <div class="avatar-circle bg-primary text-white me-3">
-                        {{ validation.username.charAt(0).toUpperCase() }}
+                        {{ (validation.username || validation.userInfo?.username || 'U').charAt(0).toUpperCase() }}
                       </div>
                       <div>
-                        <div class="fw-semibold">{{ validation.username }}</div>
-                        <small class="text-muted">{{ validation.email }}</small>
+                        <div class="fw-semibold">{{ validation.username || validation.userInfo?.username || 'Unknown User' }}</div>
+                        <small class="text-muted">{{ validation.email || validation.userInfo?.email || 'No email' }}</small>
                         <br>
-                        <small class="text-muted">ID: {{ validation.userId }}</small>
+                        <small class="text-muted">ID: {{ validation.userId || validation.userInfo?.id || 'N/A' }}</small>
                       </div>
                     </div>
                   </td>
@@ -157,9 +157,13 @@
                     </small>
                   </td>
                   <td (click)="selectValidation(validation)">
-                    <span [class]="getStatusClass(validation.validationStatus)">
+                    <span [class]="getStatusClass(validation.validationStatus)" *ngIf="validation.validationStatus">
                       <i [class]="'bi me-1 ' + getStatusIcon(validation.validationStatus)"></i>
                       {{ validation.validationStatus }}
+                    </span>
+                    <span class="badge bg-secondary" *ngIf="!validation.validationStatus">
+                      <i class="bi me-1 bi-question-circle"></i>
+                      UNKNOWN
                     </span>
                   </td>
                   <td>
@@ -233,13 +237,13 @@
               <h6 class="fw-bold mb-3">User Information</h6>
               <div class="list-group list-group-flush">
                 <div class="list-group-item px-0 py-2">
-                  <strong>Username:</strong> {{ selectedValidation.username }}
+                  <strong>Username:</strong> {{ selectedValidation.username || selectedValidation.userInfo?.username || 'Unknown User' }}
                 </div>
                 <div class="list-group-item px-0 py-2">
-                  <strong>Email:</strong> {{ selectedValidation.email }}
+                  <strong>Email:</strong> {{ selectedValidation.email || selectedValidation.userInfo?.email || 'No email' }}
                 </div>
                 <div class="list-group-item px-0 py-2">
-                  <strong>User ID:</strong> {{ selectedValidation.userId }}
+                  <strong>User ID:</strong> {{ selectedValidation.userId || selectedValidation.userInfo?.id || 'N/A' }}
                 </div>
                 <div class="list-group-item px-0 py-2" *ngIf="selectedValidation.userInfo?.dob">
                   <strong>Date of Birth:</strong> {{ selectedValidation.userInfo?.dob | date }}
@@ -256,9 +260,13 @@
               <div class="list-group list-group-flush">
                 <div class="list-group-item px-0 py-2">
                   <strong>Status:</strong>
-                  <span [class]="getStatusClass(selectedValidation.validationStatus)" class="ms-2">
+                  <span [class]="getStatusClass(selectedValidation.validationStatus)" class="ms-2" *ngIf="selectedValidation.validationStatus">
                     <i [class]="'bi me-1 ' + getStatusIcon(selectedValidation.validationStatus)"></i>
                     {{ selectedValidation.validationStatus }}
+                  </span>
+                  <span class="badge bg-secondary ms-2" *ngIf="!selectedValidation.validationStatus">
+                    <i class="bi me-1 bi-question-circle"></i>
+                    UNKNOWN
                   </span>
                 </div>
                 <div class="list-group-item px-0 py-2">
@@ -291,15 +299,15 @@
             </div>
 
             <!-- Action Buttons -->
-            <div *ngIf="selectedValidation.validationStatus === 'PENDING' || selectedValidation.validationStatus === ValidationStatus.PENDING">
+            <div >
               <h6 class="fw-bold mb-3">Actions</h6>
 
               <!-- Action Buttons -->
               <div class="d-grid gap-2">
                 <button 
                   class="btn btn-success"
-                  (click)="approveValidation(selectedValidation.userId)"
-                  [disabled]="isProcessing">
+                  (click)="approveValidation(selectedValidation.userId || selectedValidation.userInfo?.id)"
+                  >
                   <span *ngIf="!isProcessing">
                     <i class="bi bi-check-circle me-2"></i>Approve Validation
                   </span>
@@ -309,8 +317,7 @@
                 </button>
                 <button 
                   class="btn btn-danger"
-                  (click)="rejectValidation(selectedValidation.userId)"
-                  [disabled]="isProcessing">
+                  (click)="rejectValidation(selectedValidation.userId || selectedValidation.userInfo?.id)">
                   <span *ngIf="!isProcessing">
                     <i class="bi bi-x-circle me-2"></i>Reject Validation
                   </span>
@@ -321,11 +328,11 @@
               </div>
             </div>
 
-            <!-- Already Processed -->
+            <!-- Already Processed 
             <div *ngIf="selectedValidation.validationStatus !== 'PENDING' && selectedValidation.validationStatus !== ValidationStatus.PENDING" class="alert alert-info">
               <i class="bi bi-info-circle me-2"></i>
               This validation has already been processed and cannot be modified.
-            </div>
+            </div>-->
           </div>
         </div>
       </div>

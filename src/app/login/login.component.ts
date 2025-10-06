@@ -443,9 +443,9 @@ private handleLoginSuccess(response: any): void {
 private secureStoreUserData(response: any): void {
     const userData = {
         jwt: response.token?.trim(),
-        userId: response.userId?.toString(),
+        userId: response.userId ? response.userId.toString() : null,
         username: response.username?.trim(),
-        role: response.role?.trim().toUpperCase(),
+        role: response.role ? response.role.trim().toUpperCase() : 'USER',
         accountValidated: response.accountValidated,
         validationStatus: response.validationStatus
     };
@@ -460,7 +460,7 @@ private secureStoreUserData(response: any): void {
     localStorage.setItem('userRole', userData.role);
     
     // Store account validation status if present
-    if (typeof userData.accountValidated !== 'undefined') {
+    if (typeof userData.accountValidated !== 'undefined' && userData.accountValidated !== null) {
         localStorage.setItem('accountValidated', userData.accountValidated.toString());
     }
     
