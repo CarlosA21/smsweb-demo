@@ -1,94 +1,468 @@
+// Modern SMS Component Styles
+
+// Main Layout
+.bg-light {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+}
+
 .container {
-    background: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 800px;
-    margin: auto;
-    font-family: Arial, sans-serif;
-  }
-  
-  h2 {
-    color: #1d3557;
-  }
-  
-  .form-group {
-    margin-bottom: 15px;
-  }
-  
-  label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-    color: #333;
-  }
-  
-  input[type="text"], textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 14px;
-  }
-  
-  textarea {
-    height: 100px;
-  }
-  
-  .button-group {
-    display: flex;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  
-  .button-group button {
-    background: #007bff;
-    color: white;
-    border: none;
-    padding: 10px 15px;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-  }
-  
-  .controls {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 20px;
-  }
-  
-  .controls button {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 14px;
-  }
-  
-  .discard {
-    background: #e63946;
-    color: white;
-  }
-  
-  .schedule {
-    background: #a8a8a8;
-    color: white;
-  }
-  
-  .send {
-    background: #007bff;
-    color: white;
-  }
-  
- 
-  .cost-estimate{
-    background: #eaf4ff;
+  max-width: 900px;
+}
 
-  }
-  .credit-available{
-    background: #33994179;
+// Card Styling
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
 
+  .card-body {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  }
+}
+
+// Recipients Section
+.recipients-container {
+  min-height: 100px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border: 2px dashed #dee2e6;
+  transition: all 0.3s ease;
+
+  &.empty {
+    border-color: #adb5bd;
+    
+    .empty-state {
+      color: #6c757d;
+    }
+  }
+
+  &:not(.empty) {
+    border-color: var(--bs-primary);
+    background: linear-gradient(135deg, #e3f2fd 0%, #f8f9fa 100%);
+  }
+}
+
+// Contact Chips
+.contact-chip {
+  .chip-content {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+    border: 1px solid var(--bs-primary);
+    border-radius: 25px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    color: var(--bs-primary);
+    transition: all 0.3s ease;
+    position: relative;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,123,255,0.2);
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #dc3545;
+      margin-left: 8px;
+      padding: 0;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: #dc3545;
+        color: white;
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+// Message Input Section
+.message-input-container {
+  position: relative;
+  
+  .message-textarea {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    resize: vertical;
+    min-height: 120px;
+
+    &:focus {
+      border-color: var(--bs-primary);
+      box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+    }
+
+    &::placeholder {
+      color: #adb5bd;
+      font-style: italic;
+    }
+  }
+
+  .character-count {
+    position: absolute;
+    bottom: 8px;
+    right: 12px;
+    background: rgba(255,255,255,0.9);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+}
+
+// Info Cards
+.info-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+  height: 100%;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+
+  .info-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-right: 15px;
+  }
+
+  .info-content {
+    flex: 1;
+    
+    .info-label {
+      display: block;
+      font-size: 0.875rem;
+      color: #6c757d;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    
+    .info-value {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+  }
+
+  &.cost-card {
+    border-left: 4px solid #ffc107;
+    
+    .info-icon {
+      background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+      color: #856404;
+    }
+    
+    .info-value {
+      color: #856404;
+    }
+  }
+
+  &.balance-card {
+    border-left: 4px solid #28a745;
+    
+    .info-icon {
+      background: linear-gradient(135deg, #d1e7dd 0%, #a3d9a4 100%);
+      color: #155724;
+    }
+    
+    .info-value {
+      color: #155724;
+    }
+  }
+}
+
+// Button Enhancements
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &.btn-primary {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #1976d2 100%);
+    border: none;
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(0,123,255,0.4);
+    }
+  }
+
+  &.btn-success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    border: none;
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(40,167,69,0.4);
+    }
+  }
+
+  &.btn-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%);
+    border: none;
+
+    &:hover {
+      box-shadow: 0 6px 20px rgba(23,162,184,0.4);
+    }
+  }
+
+  &.btn-outline-danger {
+    border: 2px solid #dc3545;
+    color: #dc3545;
+
+    &:hover {
+      background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+      border-color: #dc3545;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    transform: none !important;
+  }
+}
+
+// Alert Styling
+.alert {
+  border: none;
+  border-radius: 10px;
+  
+  &.alert-info {
+    background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+    color: #0c5460;
+    border-left: 4px solid #17a2b8;
+  }
+
+  &.alert-light {
+    background: linear-gradient(135deg, #fefefe 0%, #f8f9fa 100%);
+    border: 1px solid #e9ecef;
+  }
+}
+
+// Modal Enhancements
+.modal-content {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: none;
+  
+  &.bg-primary {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #1976d2 100%) !important;
+  }
+
+  &.bg-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #20c997 100%) !important;
+  }
+}
+
+.modal-footer {
+  border-top: none;
+  
+  &.bg-light {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%) !important;
+  }
+}
+
+// Table Improvements
+.table {
+  --bs-table-hover-bg: rgba(0,123,255,0.04);
+  
+  th {
+    font-weight: 600;
+    color: var(--bs-gray-700);
+    background-color: var(--bs-gray-50) !important;
+    border-bottom: 2px solid var(--bs-gray-200);
+  }
+
+  td {
+    vertical-align: middle;
+    border-bottom: 1px solid var(--bs-gray-200);
+  }
+
+  .table-primary {
+    background-color: rgba(0,123,255,0.1) !important;
+  }
+}
+
+// Badge Styling
+.badge {
+  font-size: 0.875rem;
+  padding: 0.5em 0.75em;
+  
+  &.bg-primary {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #1976d2 100%) !important;
   }
   
+  &.bg-secondary {
+    background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%) !important;
+  }
+}
+
+// Form Controls
+.form-control, .form-select {
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem rgba(0,123,255,0.25);
+  }
+
+  &.form-control-lg {
+    padding: 12px 16px;
+    font-size: 1.1rem;
+  }
+}
+
+.input-group-text {
+  border: 1px solid #e9ecef;
+  background: #f8f9fa;
+  color: #6c757d;
+
+  &.bg-light {
+    background: #f8f9fa !important;
+  }
+}
+
+// Search Input
+.input-group .form-control.border-start-0 {
+  border-left: none;
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .container {
+    padding: 0 15px;
+  }
   
+  .card-body {
+    padding: 2rem 1.5rem;
+  }
+  
+  .info-card {
+    padding: 15px;
+    margin-bottom: 1rem;
+  }
+  
+  .info-card .info-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+    margin-right: 12px;
+  }
+  
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .display-5 {
+    font-size: 2rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-chip .chip-content {
+    font-size: 0.8rem;
+    padding: 6px 10px;
+  }
+  
+  .message-textarea {
+    min-height: 100px;
+  }
+  
+  .info-card .info-content .info-value {
+    font-size: 1.1rem;
+  }
+}
+
+// Pagination styles for contacts modal
+.pagination-info {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+.pagination-sm .page-link {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.pagination-sm .page-item.active .page-link {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.pagination-sm .page-item.disabled .page-link {
+  color: #6c757d;
+  pointer-events: none;
+  cursor: auto;
+}
+
+// Table responsive improvements
+.table-responsive {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  background-color: var(--bs-light);
+  z-index: 10;
+}
+
+// Form select improvements
+.form-select-sm {
+  padding: 0.25rem 1.75rem 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+

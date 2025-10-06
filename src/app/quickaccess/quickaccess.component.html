@@ -1,48 +1,299 @@
-<div class="content w-100">
-    <div class="container">
-        <div class="row">
-            <!-- Available Balance -->
-            <div class="col-md-4">
-                <div class="card text-white bg-primary mb-3">
-                    <div class="card-body">
-                        <h5 class="card-title">Available Balance</h5>
-                        <p class="card-text display-6">{{ creditBalance | currency }}</p>
-                    </div>
-                </div>
-            </div>
-            <!-- Statistics -->
-            <div class="col-md-8">
-                <div class="card mb-3">
-                    <div class="card-body">
-                        <h5 class="card-title">Sending Statistics</h5>
-                        <canvas baseChart
-                                [data]="chartData"
-                                [options]="chartOptions"
-                                chartType="pie">
-                        </canvas>
-                    </div>
-                </div>
-            </div>
+<div class="quickaccess-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1 class="page-title">
+          <i class="bi bi-speedometer2 me-2"></i>
+          Quick Access Dashboard
+        </h1>
+        <p class="page-subtitle">Your SMS management center at a glance</p>
+      </div>
+      <div class="header-stats">
+        <div class="time-info">
+          <i class="bi bi-clock me-2"></i>
+          Last updated: {{ getCurrentTime() }}
         </div>
-        <div class="row">
-            <div class="col-md-4">
-                <button class="quick-access-btn minimalist" routerLink="/contacts">
-                    <i class="bi bi-person-plus"></i>
-                    <span>Contacts</span>
-                </button>
-            </div>
-            <div class="col-md-4">
-                <button class="quick-access-btn minimalist" routerLink="/sms">
-                    <i class="bi bi-send"></i>
-                    <span>Send SMS</span>
-                </button>
-            </div>
-            <div class="col-md-4">
-                <button class="quick-access-btn minimalist" routerLink="/credits">
-                    <i class="bi bi-cart-plus"></i>
-                    <span>Credits</span>
-                </button>
-            </div>
-        </div>
+      </div>
     </div>
+  </div>
+
+  <div class="main-content">
+    <!-- Overview Cards -->
+    <div class="overview-section">
+      <div class="row g-4">
+        <!-- Credit Balance Card -->
+        <div class="col-lg-4 col-md-6">
+          <div class="overview-card balance-card">
+            <div class="card-header">
+              <div class="card-icon bg-primary">
+                <i class="bi bi-wallet2"></i>
+              </div>
+              <div class="card-info">
+                <span class="card-title">Available Balance</span>
+                <span class="card-subtitle">Credits remaining</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="balance-amount">{{ creditBalance | currency }}</div>
+              <div class="balance-actions">
+                <button class="btn btn-sm btn-outline-primary" routerLink="../credits">
+                  <i class="bi bi-plus-lg me-1"></i>Add Credits
+                </button>
+                <button class="btn btn-sm btn-outline-info" routerLink="../reports">
+                  <i class="bi bi-graph-up me-1"></i>View Reports
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Messages Sent Card -->
+        <div class="col-lg-4 col-md-6">
+          <div class="overview-card messages-card">
+            <div class="card-header">
+              <div class="card-icon bg-success">
+                <i class="bi bi-chat-dots"></i>
+              </div>
+              <div class="card-info">
+                <span class="card-title">Messages Sent</span>
+                <span class="card-subtitle">This month</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="stat-number">1,247</div>
+              <div class="stat-change positive">
+                <i class="bi bi-arrow-up"></i>
+                <span>+12% from last month</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contacts Card -->
+        <div class="col-lg-4 col-md-6">
+          <div class="overview-card contacts-card">
+            <div class="card-header">
+              <div class="card-icon bg-info">
+                <i class="bi bi-people"></i>
+              </div>
+              <div class="card-info">
+                <span class="card-title">Total Contacts</span>
+                <span class="card-subtitle">In all groups</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="stat-number">852</div>
+              <div class="stat-change neutral">
+                <i class="bi bi-dash"></i>
+                <span>No change</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart and Quick Actions -->
+    <div class="content-grid">
+      <div class="row g-4">
+        <!-- Statistics Chart -->
+        <div class="col-lg-8">
+          <div class="modern-card chart-card">
+            <div class="card-header">
+              <div class="header-left">
+                <h5 class="card-title">
+                  <i class="bi bi-pie-chart me-2"></i>
+                  Sending Statistics
+                </h5>
+                <p class="card-subtitle">Message distribution overview</p>
+              </div>
+              <div class="header-actions">
+                <div class="btn-group" role="group">
+                  <button type="button" class="btn btn-sm btn-outline-secondary active">This Month</button>
+                  <button type="button" class="btn btn-sm btn-outline-secondary">Last 3 Months</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas baseChart
+                        [data]="chartData"
+                        [options]="chartOptions"
+                        chartType="pie">
+                </canvas>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item">
+                  <div class="legend-color bg-primary"></div>
+                  <span>Successful: 89%</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color bg-warning"></div>
+                  <span>Pending: 8%</span>
+                </div>
+                <div class="legend-item">
+                  <div class="legend-color bg-danger"></div>
+                  <span>Failed: 3%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+          <div class="modern-card quick-actions-card">
+            <div class="card-header">
+              <h5 class="card-title">
+                <i class="bi bi-lightning-charge me-2"></i>
+                Quick Actions
+              </h5>
+            </div>
+            <div class="card-body">
+              <div class="quick-actions-grid">
+                <button class="quick-action-btn primary" routerLink="../sms">
+                  <div class="action-icon">
+                    <i class="bi bi-send"></i>
+                  </div>
+                  <div class="action-content">
+                    <span class="action-title">Send SMS</span>
+                    <span class="action-subtitle">Compose & send message</span>
+                  </div>
+                  <div class="action-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                  </div>
+                </button>
+
+                <button class="quick-action-btn success" routerLink="../contacts">
+                  <div class="action-icon">
+                    <i class="bi bi-person-plus"></i>
+                  </div>
+                  <div class="action-content">
+                    <span class="action-title">Manage Contacts</span>
+                    <span class="action-subtitle">Add or edit contacts</span>
+                  </div>
+                  <div class="action-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                  </div>
+                </button>
+
+                <button class="quick-action-btn info" routerLink="../credits">
+                  <div class="action-icon">
+                    <i class="bi bi-credit-card"></i>
+                  </div>
+                  <div class="action-content">
+                    <span class="action-title">Buy Credits</span>
+                    <span class="action-subtitle">Recharge your balance</span>
+                  </div>
+                  <div class="action-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                  </div>
+                </button>
+
+                <button class="quick-action-btn warning" routerLink="../scheduled-messages">
+                  <div class="action-icon">
+                    <i class="bi bi-clock-history"></i>
+                  </div>
+                  <div class="action-content">
+                    <span class="action-title">Scheduled Messages</span>
+                    <span class="action-subtitle">Manage future sends</span>
+                  </div>
+                  <div class="action-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                  </div>
+                </button>
+
+                <button class="quick-action-btn secondary" routerLink="../reports">
+                  <div class="action-icon">
+                    <i class="bi bi-graph-up"></i>
+                  </div>
+                  <div class="action-content">
+                    <span class="action-title">View Reports</span>
+                    <span class="action-subtitle">Analytics & insights</span>
+                  </div>
+                  <div class="action-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                  </div>
+                </button>
+
+                <button class="quick-action-btn dark" routerLink="../profile">
+                  <div class="action-icon">
+                    <i class="bi bi-person-gear"></i>
+                  </div>
+                  <div class="action-content">
+                    <span class="action-title">Profile Settings</span>
+                    <span class="action-subtitle">Account preferences</span>
+                  </div>
+                  <div class="action-arrow">
+                    <i class="bi bi-chevron-right"></i>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="activity-section">
+      <div class="modern-card activity-card">
+        <div class="card-header">
+          <h5 class="card-title">
+            <i class="bi bi-activity me-2"></i>
+            Recent Activity
+          </h5>
+          <button class="btn btn-sm btn-outline-primary">View All</button>
+        </div>
+        <div class="card-body">
+          <div class="activity-timeline">
+            <div class="activity-item">
+              <div class="activity-icon bg-success">
+                <i class="bi bi-check-lg"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">SMS Campaign Completed</div>
+                <div class="activity-description">Marketing campaign sent to 150 contacts</div>
+                <div class="activity-time">2 hours ago</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon bg-primary">
+                <i class="bi bi-person-plus"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">New Contacts Added</div>
+                <div class="activity-description">25 contacts imported from CSV</div>
+                <div class="activity-time">5 hours ago</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon bg-info">
+                <i class="bi bi-credit-card"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Credits Purchased</div>
+                <div class="activity-description">500 credits added to your account</div>
+                <div class="activity-time">1 day ago</div>
+              </div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon bg-warning">
+                <i class="bi bi-clock"></i>
+              </div>
+              <div class="activity-content">
+                <div class="activity-title">Message Scheduled</div>
+                <div class="activity-description">Birthday reminders set for next week</div>
+                <div class="activity-time">2 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

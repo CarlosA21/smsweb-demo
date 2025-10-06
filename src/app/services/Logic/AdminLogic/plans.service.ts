@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +13,7 @@ export class PlansService {
 
   Plans: PlanResponse[] = [];
 
-  private apiUrl = 'http://localhost:8080/api/plans';
+  private apiUrl = `${environment.apiUrl}/plans`;
 
 
   constructor(private http: HttpClient, private router: Router) { }
@@ -34,7 +35,7 @@ export class PlansService {
     return this.http.put<PlanResponse>(`${this.apiUrl}/update/${planId}`, plan);
   }
   deletePlan(planId: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}${planId}`);
+    return this.http.delete<void>(`${this.apiUrl}/${planId}`);
   }
 }
 

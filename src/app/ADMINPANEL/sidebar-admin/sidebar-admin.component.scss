@@ -1,8 +1,9 @@
+// Modern sidebar design with glassmorphism effect
 .sidebar {
     height: 100vh;
-    background-color: #012a5b;
+    background: linear-gradient(145deg, #1e3c72 0%, #2a5298 100%);
     color: white;
-    padding: 1rem;
+    padding: 0;
     position: fixed;
     top: 0;
     left: 0;
@@ -11,55 +12,1022 @@
     overflow-x: hidden;
     overflow-y: auto;
     white-space: nowrap;
-    width: 250px; // Ancho inicial del sidebar
-    transition: width 0.3s ease-in-out, transform 0.3s ease-in-out; // Transición suave para el ancho
+    width: 250px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.05);
+        pointer-events: none;
+    }
+
+    // Collapsed state
+    &.closed {
+        width: 80px;
+        
+        h4 {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .nav-links a span {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        .dropdown-container {
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+        }
+    }
+    
+    // Mobile mode
+    &.mobile-mode {
+        left: -100%;
+        width: 280px;
+        z-index: 1050;
+        
+        &.mobile-open {
+            left: 0;
+        }
+        
+        // Always show content on mobile
+        &.closed {
+            .nav-links a span {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            
+            .dropdown-container {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+        }
+    }
 }
 
-.sidebar.closed {
-    width: 80px; // Ancho reducido cuando está contraído
+// Mobile header (only visible on mobile)
+.mobile-header {
+    background: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    h5 {
+        font-weight: 600;
+        
+        i {
+            color: #64b5f6;
+        }
+    }
+    
+    button {
+        font-size: 1.2rem;
+        
+        &:hover {
+            color: #64b5f6 !important;
+        }
+    }
 }
 
-.sidebar a {
+// Brand/Logo section
+h4 {
     color: white;
-    text-decoration: none;
-    padding: 10px;
-    display: block;
-    border-radius: 5px;
-    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
-    text-align: center; // Centrar el texto o íconos cuando el sidebar está contraído
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    padding: 0 1rem;
+    transition: all 0.3s ease;
+    
+    i {
+        margin-right: 0.5rem;
+        font-size: 1.4rem;
+        color: #64b5f6;
+    }
 }
 
-.sidebar.closed a {
-    padding: 10px 5px; // Ajustar el padding para el estado contraído
-    overflow: hidden; // Ocultar texto si es necesario
-    white-space: nowrap;
-    text-overflow: ellipsis;
+// Navigation links container
+.nav-links {
+    flex: 1;
+    padding: 0 1rem;
+    
+    a {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        padding: 1rem;
+        margin: 0.25rem 0;
+        display: flex;
+        align-items: center;
+        border-radius: 12px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        font-weight: 500;
+        
+        i {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+        
+        span {
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        // Hover effects
+        &:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            
+            i {
+                transform: scale(1.1);
+                color: #64b5f6;
+            }
+        }
+        
+        // Active state
+        &.active {
+            background: linear-gradient(45deg, #64b5f6, #42a5f5);
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(100, 181, 246, 0.4);
+            
+            &::before {
+                content: '';
+                position: absolute;
+                left: -1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 4px;
+                height: 60%;
+                background: #fff;
+                border-radius: 0 4px 4px 0;
+            }
+        }
+    }
 }
 
-.sidebar a:hover, .sidebar a.active {
-    background-color: #1c3957;
-    transform: scale(1.05); // Añadir un ligero efecto de escala para resaltar el movimiento
-    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
-}
-
+// Desktop toggle button
 .toggle-btn {
     position: fixed;
-    top: 10px;
-    left: 260px; // Posición inicial del botón
-    background: #343a40;
+    top: 20px;
+    left: 260px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
     color: white;
     border: none;
-    padding: 10px 15px;
-    font-size: 20px;
+    padding: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
     cursor: pointer;
-    border-radius: 5px;
-    transition: left 0.3s ease-in-out;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    i {
+        font-size: 16px;
+        transition: transform 0.3s ease;
+    }
+    
+    &:hover {
+        background: linear-gradient(45deg, #764ba2, #667eea);
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    &:active {
+        transform: scale(0.95);
+    }
 }
 
+// Adjust toggle button position when sidebar is closed
 .sidebar.closed + .toggle-btn {
-    left: 90px; // Ajustar la posición del botón cuando el sidebar está contraído
+    left: 90px;
 }
 
-.toggle-btn:hover {
-    background: #495057;
+// Mobile toggle button (hamburger menu) - Simplified version
+.mobile-toggle-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1060;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    padding: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        background: linear-gradient(45deg, #764ba2, #667eea);
+        transform: scale(1.05);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+    
+    &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+    }
+}
+
+// Hamburger icon
+.hamburger-icon {
+    width: 24px;
+    height: 18px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+    span {
+        display: block;
+        height: 2px;
+        width: 100%;
+        background: #ffffff;
+        border-radius: 1px;
+        opacity: 1;
+        left: 0;
+        transform: rotate(0deg);
+        transition: all 0.25s ease-in-out;
+        transform-origin: left center;
+    }
+    
+    &.open {
+        span {
+            &:nth-child(1) {
+                transform: rotate(45deg);
+                top: 0px;
+                left: 8px;
+            }
+            
+            &:nth-child(2) {
+                width: 0%;
+                opacity: 0;
+            }
+            
+            &:nth-child(3) {
+                transform: rotate(-45deg);
+                top: 16px;
+                left: 8px;
+            }
+        }
+    }
+}
+
+// Mobile overlay
+.mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(2px);
+    
+    &.show {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+// User dropdown container
+.dropdown-container {
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    
+    .dropdown-toggle {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 0.75rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        
+        img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+        }
+        
+        &:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+    }
+    
+    .dropdown-menu {
+        background: rgba(30, 60, 114, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        
+        .dropdown-item {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin: 0.25rem;
+            transition: all 0.3s ease;
+            
+            &:hover {
+                background: rgba(255, 255, 255, 0.15);
+                color: white;
+                transform: translateX(5px);
+            }
+        }
+        
+        .dropdown-divider {
+            border-color: rgba(255, 255, 255, 0.2);
+            margin: 0.5rem 0;
+        }
+    }
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        
+        &.closed {
+            width: 70px;
+        }
+    }
+    
+    .toggle-btn {
+        left: 230px;
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+        
+        i {
+            font-size: 14px;
+        }
+    }
+    
+    .sidebar.closed + .toggle-btn {
+        left: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    // Hide desktop toggle button on mobile
+    .toggle-btn {
+        display: none !important;
+    }
+    
+    // Ensure mobile sidebar is properly positioned
+    .sidebar {
+        &.mobile-mode {
+            left: -100%;
+            
+            &.mobile-open {
+                left: 0;
+            }
+        }
+    }
+    
+    // Mobile-specific nav link styling
+    .nav-links a {
+        padding: 1rem 1.5rem;
+        margin: 0.25rem 0.5rem;
+        font-size: 1rem;
+        
+        i {
+            width: 24px;
+            height: 24px;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        span {
+            display: inline;
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    h4 {
+        font-size: 1.3rem;
+        margin: 1rem 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        &.mobile-mode {
+            width: 100vw;
+        }
+    }
+    
+    .mobile-toggle-btn {
+        top: 10px;
+        left: 10px;
+        width: 45px;
+        height: 45px;
+    }
+    
+    .hamburger-icon {
+        width: 20px;
+        height: 16px;
+        
+        span {
+            height: 2px;
+            background: #ffffff !important;
+        }
+    }
+    
+    .nav-links a {
+        padding: 1.25rem 1rem;
+        font-size: 1.1rem;
+        
+        i {
+            font-size: 1.3rem;
+            margin-right: 1.2rem;
+        }
+    }
+    
+    h4 {
+        font-size: 1.4rem;
+        margin: 1.25rem 0;
+    }
+    
+    .dropdown-container {
+        padding: 1.25rem;
+        
+        .dropdown-toggle {
+            padding: 1rem;
+            font-size: 1.1rem;
+            
+            img {
+                width: 36px;
+                height: 36px;
+                margin-right: 1rem;
+            }
+        }
+    }
+}
+
+// Body class for mobile sidebar open state
+:global(body.sidebar-open) {
+    overflow: hidden;
+    
+    @media (max-width: 768px) {
+        &::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            backdrop-filter: blur(2px);
+        }
+    }
+}
+
+// Landscape mode adjustments for tablets
+@media (max-width: 1024px) and (orientation: landscape) {
+    .sidebar {
+        width: 200px;
+        
+        &.closed {
+            width: 65px;
+        }
+    }
+    
+    .toggle-btn {
+        left: 210px;
+        width: 38px;
+        height: 38px;
+    }
+    
+    .sidebar.closed + .toggle-btn {
+        left: 75px;
+    }
+    
+    h4 {
+        font-size: 1.1rem;
+        margin: 1rem 0;
+    }
+    
+    .nav-links a {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        
+        i {
+            font-size: 1rem;
+        }
+    }
+}
+
+// Dark mode enhancements
+@media (prefers-color-scheme: dark) {
+    .sidebar {
+        background: linear-gradient(145deg, #0f1419 0%, #1a1a2e 100%);
+        
+        &::before {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    }
+    
+    .toggle-btn,
+    .mobile-toggle-btn {
+        background: linear-gradient(45deg, #2c3e50, #34495e);
+        
+        &:hover {
+            background: linear-gradient(45deg, #34495e, #2c3e50);
+        }
+    }
+}
+
+// Accessibility improvements
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .toggle-btn,
+    .mobile-toggle-btn,
+    .nav-links a,
+    .dropdown-container,
+    .mobile-overlay {
+        transition: none;
+        animation: none;
+    }
+    
+    .mobile-toggle-btn .hamburger-line {
+        transition: none;
+    }
+}
+
+// High contrast mode
+@media (prefers-contrast: high) {
+    .sidebar {
+        border-right: 2px solid #fff;
+        
+        .nav-links a {
+            border: 1px solid transparent;
+            
+            &:hover,
+            &:focus {
+                border-color: #fff;
+            }
+            
+            &.active {
+                border-color: #fff;
+                background: #000;
+            }
+        }
+    }
+}
+
+// Brand/Logo section
+h4 {
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    padding: 0 1rem;
+    transition: all 0.3s ease;
+    
+    i {
+        margin-right: 0.5rem;
+        font-size: 1.4rem;
+        color: #64b5f6;
+    }
+}
+
+// Navigation links container
+.nav-links {
+    flex: 1;
+    padding: 0 1rem;
+    
+    a {
+        color: rgba(255, 255, 255, 0.9);
+        text-decoration: none;
+        padding: 1rem;
+        margin: 0.25rem 0;
+        display: flex;
+        align-items: center;
+        border-radius: 12px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        font-weight: 500;
+        
+        i {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        span {
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+        
+        // Hover effects
+        &:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            
+            i {
+                transform: scale(1.1);
+                color: #64b5f6;
+            }
+        }
+        
+        // Active state
+        &.active {
+            background: linear-gradient(45deg, #64b5f6, #42a5f5);
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(100, 181, 246, 0.4);
+            
+            &::before {
+                content: '';
+                position: absolute;
+                left: -1rem;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 4px;
+                height: 60%;
+                background: #fff;
+                border-radius: 0 4px 4px 0;
+            }
+        }
+    }
+}
+
+// Toggle button with modern design
+.toggle-btn {
+    position: fixed;
+    top: 20px;
+    left: 260px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    i {
+        font-size: 16px;
+        transition: transform 0.3s ease;
+    }
+    
+    &:hover {
+        background: linear-gradient(45deg, #764ba2, #667eea);
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    &:active {
+        transform: scale(0.95);
+    }
+}
+
+// Adjust toggle button position when sidebar is closed
+.sidebar.closed ~ .toggle-btn {
+    left: 90px;
+}
+
+// User dropdown container
+.dropdown-container {
+    padding: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    
+    .dropdown-toggle {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        padding: 0.75rem;
+        transition: all 0.3s ease;
+        
+        img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin-right: 0.75rem;
+        }
+        
+        &:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+    }
+    
+    .dropdown-menu {
+        background: rgba(30, 60, 114, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        
+        .dropdown-item {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin: 0.25rem;
+            transition: all 0.3s ease;
+            
+            &:hover {
+                background: rgba(255, 255, 255, 0.15);
+                color: white;
+                transform: translateX(5px);
+            }
+        }
+        
+        .dropdown-divider {
+            border-color: rgba(255, 255, 255, 0.2);
+            margin: 0.5rem 0;
+        }
+    }
+}
+
+// Responsive design
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 220px;
+        
+        &.closed {
+            width: 70px;
+        }
+    }
+    
+    .toggle-btn {
+        left: 230px;
+        width: 40px;
+        height: 40px;
+        padding: 10px;
+        
+        i {
+            font-size: 14px;
+        }
+    }
+    
+    .sidebar.closed ~ .toggle-btn {
+        left: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+        z-index: 1050;
+        transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        
+        &.mobile-open {
+            left: 0;
+        }
+        
+        &.closed {
+            width: 250px; // Full width on mobile even when "closed"
+            
+            h4 {
+                opacity: 1;
+                transform: scale(1);
+            }
+            
+            .nav-links a span {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            
+            .dropdown-container {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+        }
+    }
+    
+    .toggle-btn {
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1051;
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        
+        i {
+            font-size: 18px;
+        }
+        
+        // Mobile hamburger icon when sidebar is closed
+        &::before {
+            content: '\f0c9'; // hamburger icon
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+        
+        i {
+            display: none; // Hide chevron on mobile
+        }
+        
+        // Show close icon when sidebar is open
+        .sidebar.mobile-open ~ &::before {
+            content: '\f00d'; // close icon
+        }
+    }
+    
+    .nav-links a {
+        padding: 1rem 1.5rem;
+        margin: 0.25rem 0.5rem;
+        font-size: 1rem;
+        
+        i {
+            width: 24px;
+            height: 24px;
+            margin-right: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        span {
+            display: inline;
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    h4 {
+        font-size: 1.3rem;
+        margin: 1rem 0;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        width: 280px;
+        
+        &.mobile-open {
+            width: 100vw;
+        }
+    }
+    
+    .toggle-btn {
+        top: 10px;
+        left: 10px;
+        width: 45px;
+        height: 45px;
+        
+        i {
+            font-size: 16px;
+        }
+    }
+    
+    .nav-links a {
+        padding: 1.25rem 1rem;
+        font-size: 1.1rem;
+        
+        i {
+            font-size: 1.3rem;
+            margin-right: 1.2rem;
+        }
+    }
+    
+    h4 {
+        font-size: 1.4rem;
+        margin: 1.25rem 0;
+    }
+    
+    .dropdown-container {
+        padding: 1.25rem;
+        
+        .dropdown-toggle {
+            padding: 1rem;
+            font-size: 1.1rem;
+            
+            img {
+                width: 36px;
+                height: 36px;
+                margin-right: 1rem;
+            }
+        }
+    }
+}
+
+// Mobile overlay
+@media (max-width: 768px) {
+    body.sidebar-open::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1049;
+        backdrop-filter: blur(2px);
+    }
+}
+
+// Landscape mode adjustments for tablets
+@media (max-width: 1024px) and (orientation: landscape) {
+    .sidebar {
+        width: 200px;
+        
+        &.closed {
+            width: 65px;
+        }
+    }
+    
+    .toggle-btn {
+        left: 210px;
+        width: 38px;
+        height: 38px;
+    }
+    
+    .sidebar.closed ~ .toggle-btn {
+        left: 75px;
+    }
+    
+    h4 {
+        font-size: 1.1rem;
+        margin: 1rem 0;
+    }
+    
+    .nav-links a {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+        
+        i {
+            font-size: 1rem;
+        }
+    }
+}
+
+// Dark mode enhancements
+@media (prefers-color-scheme: dark) {
+    .sidebar {
+        background: linear-gradient(145deg, #0f1419 0%, #1a1a2e 100%);
+        
+        &::before {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    }
+    
+    .toggle-btn {
+        background: linear-gradient(45deg, #2c3e50, #34495e);
+        
+        &:hover {
+            background: linear-gradient(45deg, #34495e, #2c3e50);
+        }
+    }
+}
+
+// Smooth animations for all interactive elements
+* {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

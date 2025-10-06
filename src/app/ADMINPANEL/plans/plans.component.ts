@@ -42,6 +42,33 @@ export class PlansComponent implements OnInit {
     });
   }
 
+  // Statistics methods
+  getActivePlans(): number {
+    return this.plans.length; // Assuming all loaded plans are active
+  }
+
+  getTotalCredits(): number {
+    return this.plans.reduce((total, plan) => total + (plan.credits || 0), 0);
+  }
+
+  getAveragePrice(): number {
+    if (this.plans.length === 0) return 0;
+    const total = this.plans.reduce((sum, plan) => sum + (plan.price || 0), 0);
+    return total / this.plans.length;
+  }
+
+  getPricePerSMS(plan: PlanResponse): number {
+    if (!plan.credits || plan.credits === 0) return 0;
+    return (plan.price || 0) / plan.credits;
+  }
+
+  getPreviewPricePerSMS(): number {
+    const price = this.planForm.get('price')?.value || 0;
+    const credits = this.planForm.get('credits')?.value || 0;
+    if (credits === 0) return 0;
+    return price / credits;
+  }
+
   // Open the modal for adding a new plan
   openAddModal(): void {
     this.isEditMode = false;
@@ -104,16 +131,21 @@ export class PlansComponent implements OnInit {
     }
   }
 
-  // Delete a plan
+  // Delete a plan with confirmation
   deletePlan(planId: number): void {
-    this.plansService.deletePlan(planId).subscribe({
-      next: () => {
-        this.loadPlans(); // Reload plans after deletion
-      },
-      error: (err) => {
-        console.error('Error deleting plan:', err);
-      }
-    });
+    const plan = this.plans.find(p => p.id === planId);
+    const planName = plan ? plan.name : 'this plan';
+    
+    if (confirm(`Are you sure you want to delete "${planName}"? This action cannot be undone.`)) {
+      this.plansService.deletePlan(planId).subscribe({
+        next: () => {
+          this.loadPlans(); // Reload plans after deletion
+        },
+        error: (err) => {
+          console.error('Error deleting plan:', err);
+        }
+      });
+    }
   }
 
   // Close the modal

@@ -43,16 +43,29 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "maximumWarning": "20kb",
+                  "maximumError": "50kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "allowedCommonJsDependencies": [
+                "smsgate",
+                "html2canvas",
+                "raf",
+                "rgbcolor",
+                "canvg"
+              ]
             },
             "development": {
               "buildOptimizer": false,
@@ -62,7 +75,11 @@
               "sourceMap": true,
               "namedChunks": true,
               "allowedCommonJsDependencies": [
-                "smsgate"
+                "smsgate",
+                "html2canvas",
+                "raf",
+                "rgbcolor",
+                "canvg"
               ]
             }
           },

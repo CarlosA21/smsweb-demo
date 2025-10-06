@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -6,7 +7,7 @@ import { Injectable } from '@angular/core';
 export class MaindashinfoService {
 
 
-  private apiUrl = 'http://localhost:8080/api/contacts';
+  private apiUrl = `${environment.apiUrl}/contacts`;
 
   constructor() { }
 }

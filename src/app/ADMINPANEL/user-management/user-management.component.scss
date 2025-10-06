@@ -1,0 +1,1082 @@
+// User Management Modern Styles
+.user-management-container {
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+}
+
+
+// Header Section - Más moderno
+.header-section {
+  margin-bottom: 2rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    
+    @media (prefers-color-scheme: dark) {
+      color: #ecf0f1;
+    }
+  }
+  
+  .page-subtitle {
+    font-size: 1.1rem;
+    margin: 0.5rem 0 0 0;
+    color: #6c757d;
+    font-weight: 400;
+  }
+  
+  .btn-modern {
+    padding: 0.875rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+      background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    i {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+// Filter Card - Estilo glassmorphism moderno
+.filter-card {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  margin-bottom: 2rem;
+  
+  .card-body {
+    padding: 2rem;
+  }
+  
+  .search-container {
+    position: relative;
+    
+    .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #667eea;
+      z-index: 10;
+      font-size: 1.1rem;
+    }
+    
+    .search-input {
+      padding-left: 3rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      
+      &:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        outline: 0;
+        background: rgba(255, 255, 255, 0.95);
+      }
+      
+      &:hover {
+        border-color: rgba(102, 126, 234, 0.5);
+        background: rgba(255, 255, 255, 0.9);
+      }
+      
+      &::placeholder {
+        color: #8e9ba7;
+      }
+    }
+  }
+  
+  .form-select {
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    
+    &:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      outline: 0;
+      background: rgba(255, 255, 255, 0.95);
+    }
+    
+    &:hover {
+      border-color: rgba(102, 126, 234, 0.5);
+      background: rgba(255, 255, 255, 0.9);
+    }
+  }
+}
+
+// Table Card - Estilo glassmorphism moderno
+.table-card {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  
+  .table-header {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%);
+    color: white;
+    padding: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    
+    h5 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+  
+  .table-responsive {
+    border-radius: 0 0 16px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+  }
+}
+
+// Modern Table Styles
+.table-modern {
+  margin: 0;
+  background: transparent;
+  
+  thead th {
+    background: rgba(255, 255, 255, 0.5);
+    border: none;
+    padding: 1.5rem 1rem;
+    font-weight: 700;
+    color: #495057;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.1);
+    
+    .th-content {
+      display: flex;
+      align-items: center;
+      font-size: 0.95rem;
+      
+      i {
+        color: #667eea;
+        width: 16px;
+        margin-right: 0.5rem;
+      }
+    }
+  }
+  
+  tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    
+    &:hover {
+      background: rgba(102, 126, 234, 0.08);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    td {
+      border: none;
+      padding: 1.25rem 1rem;
+      vertical-align: middle;
+      background: rgba(255, 255, 255, 0.6);
+    }
+  }
+  
+  .user-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+  
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    
+    .user-avatar {
+      .avatar-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #dee2e6;
+      }
+    }
+    
+    .user-details {
+      .username {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.25rem;
+      }
+      
+      .user-meta {
+        font-size: 0.8rem;
+        color: #6c757d;
+      }
+    }
+  }
+  
+  .email-container {
+    display: flex;
+    align-items: center;
+    color: #495057;
+  }
+  
+  .role-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    &.admin {
+      background: linear-gradient(135deg, rgba(220, 53, 69, 0.9), rgba(184, 37, 57, 0.9));
+      color: white;
+      box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+    }
+    
+    &.user {
+      background: linear-gradient(135deg, rgba(13, 110, 253, 0.9), rgba(10, 88, 202, 0.9));
+      color: white;
+      box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+    }
+    
+    &.moderator {
+      background: linear-gradient(135deg, rgba(255, 193, 7, 0.9), rgba(217, 164, 6, 0.9));
+      color: #212529;
+      box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+    }
+    
+    &.default {
+      background: linear-gradient(135deg, rgba(108, 117, 125, 0.9), rgba(90, 98, 104, 0.9));
+      color: white;
+      box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+    }
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 0.5rem;
+    
+    .action-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+      
+      &.btn-outline-primary {
+        background: rgba(13, 110, 253, 0.1);
+        border-color: rgba(13, 110, 253, 0.3);
+        color: #0d6efd;
+        
+        &:hover {
+          background: linear-gradient(135deg, #0d6efd, #0b5ed7);
+          border-color: #0d6efd;
+          color: white;
+        }
+      }
+      
+      &.btn-outline-danger {
+        background: rgba(220, 53, 69, 0.1);
+        border-color: rgba(220, 53, 69, 0.3);
+        color: #dc3545;
+        
+        &:hover {
+          background: linear-gradient(135deg, #dc3545, #b02a37);
+          border-color: #dc3545;
+          color: white;
+        }
+      }
+    }
+  }
+}
+
+// Empty State
+.empty-state {
+  .empty-illustration {
+    i {
+      font-size: 4rem;
+      color: #dee2e6;
+    }
+    
+    h5 {
+      color: #6c757d;
+      margin-bottom: 0.5rem;
+    }
+    
+    p {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Dark mode support - Estilo glassmorphism moderno
+@media (prefers-color-scheme: dark) {
+  .user-management-container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  }
+  
+  .header-section {
+    background: rgba(30, 30, 30, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    .page-title {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .page-subtitle {
+      color: #adb5bd;
+    }
+  }
+  
+  .filter-card,
+  .table-card {
+    background: rgba(30, 30, 30, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .table-card .table-header {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.6) 0%, rgba(118, 75, 162, 0.6) 100%);
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .table-modern {
+    thead th {
+      background: rgba(40, 40, 40, 0.8);
+      color: #ffffff;
+      border-bottom: 2px solid rgba(102, 126, 234, 0.3);
+      
+      .th-content i {
+        color: #667eea;
+      }
+    }
+    
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      
+      &:hover {
+        background: rgba(102, 126, 234, 0.15);
+      }
+      
+      td {
+        background: rgba(40, 40, 40, 0.6);
+      }
+    }
+    
+    .user-info .user-details .username {
+      color: #ffffff;
+    }
+    
+    .email-container {
+      color: #adb5bd;
+    }
+  }
+  .modal-footer {
+    background: #f8f9fa;
+    border: none;
+    padding: 1.5rem 2rem;
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      
+      &.btn-primary {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border: none;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        
+        &:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+      
+      &.btn-outline-secondary {
+        border: 2px solid #e9ecef;
+        
+        &:hover {
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+  
+  .filter-card {
+    .search-input,
+    .form-select {
+      background: rgba(40, 40, 40, 0.8);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      
+      &:focus {
+        background: rgba(40, 40, 40, 0.9);
+        border-color: #667eea;
+      }
+      
+      &:hover {
+        border-color: rgba(102, 126, 234, 0.5);
+        background: rgba(40, 40, 40, 0.9);
+      }
+      
+      &::placeholder {
+        color: #6c757d;
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .user-management-container {
+    padding: 1rem;
+  }
+  
+  .header-section {
+    padding: 1.5rem;
+    
+    .d-flex {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch !important;
+    }
+    
+    .page-title {
+      font-size: 2rem;
+    }
+    
+    .btn-modern {
+      width: 100%;
+      text-align: center;
+    }
+  }
+  
+  .filter-card .card-body {
+    padding: 1.5rem;
+    
+    .row {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .col-md-8,
+    .col-md-4 {
+      flex: none;
+      width: 100%;
+    }
+  }
+  
+  .table-card {
+    border-radius: 12px;
+    margin: 0 -0.5rem;
+    
+    .table-header {
+      padding: 1.5rem;
+      
+      h5 {
+        font-size: 1.25rem;
+      }
+    }
+  }
+  
+  // Mobile card layout for table rows
+  .table-responsive {
+    .table-modern {
+      tbody tr {
+        display: block;
+        background: rgba(255, 255, 255, 0.9);
+        margin-bottom: 1rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 1.5rem;
+        
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+          background: rgba(255, 255, 255, 0.95);
+        }
+        
+        td {
+          display: block;
+          background: transparent !important;
+          border: none !important;
+          padding: 0.5rem 0 !important;
+          text-align: left !important;
+          
+          &:before {
+            content: attr(data-label);
+            font-weight: bold;
+            color: #667eea;
+            display: inline-block;
+            width: 120px;
+            font-size: 0.9rem;
+          }
+          
+          // Hide the # column on mobile
+          &:first-child {
+            display: none;
+          }
+        }
+      }
+      
+      // Hide thead on mobile
+      thead {
+        display: none;
+      }
+    }
+  }
+  
+  // Mobile-specific user info layout
+  .user-info {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 1rem !important;
+    margin-bottom: 1rem !important;
+    padding: 1rem !important;
+    background: rgba(102, 126, 234, 0.05) !important;
+    border-radius: 8px !important;
+    
+    .user-avatar .avatar-img {
+      width: 50px;
+      height: 50px;
+    }
+    
+    .user-details .username {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+  }
+  
+  .action-buttons {
+    justify-content: flex-start !important;
+    gap: 0.75rem !important;
+    margin-top: 1rem !important;
+    
+    .action-btn {
+      padding: 0.75rem 1rem !important;
+      width: auto !important;
+      min-width: 100px !important;
+      border-radius: 8px !important;
+      
+      i {
+        margin-right: 0.5rem;
+      }
+      
+      &::after {
+        content: attr(data-action);
+        font-size: 0.85rem;
+      }
+      
+      &.btn-outline-primary::after {
+        content: 'Edit';
+      }
+      
+      &.btn-outline-danger::after {
+        content: 'Delete';
+      }
+    }
+  }
+  
+  .role-badge {
+    margin-top: 0.5rem;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-management-container {
+    padding: 0.75rem;
+  }
+  
+  .header-section {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    
+    .page-title {
+      font-size: 1.75rem;
+    }
+    
+    .page-subtitle {
+      font-size: 1rem;
+    }
+  }
+  
+  .filter-card .card-body {
+    padding: 1rem;
+  }
+  
+  .table-card {
+    margin: 0 -0.25rem;
+    
+    .table-header {
+      padding: 1rem;
+      
+      h5 {
+        font-size: 1.1rem;
+      }
+    }
+  }
+  
+  .table-responsive .table-modern tbody tr {
+    padding: 1rem;
+    
+    td:before {
+      width: 100px;
+      font-size: 0.8rem;
+    }
+  }
+  
+  .user-info {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: center !important;
+    
+    .user-avatar {
+      align-self: center;
+      margin-bottom: 0.5rem;
+    }
+  }
+  
+  .action-buttons {
+    flex-direction: column !important;
+    width: 100% !important;
+    
+    .action-btn {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+  }
+}
+
+/* ===== MODAL STYLES ===== */
+/* Aplicar específicamente al modal del componente user-management */
+:host {
+  
+  /* Modal moderno - aplicado específicamente al modal de user management */
+  .modal {
+    z-index: 1055 !important; /* Asegurar que esté por encima */
+    
+    .modal-dialog {
+      max-width: 600px !important;
+      margin: 1.75rem auto !important;
+    }
+    
+    .modal-content {
+      border-radius: 16px !important;
+      border: none !important;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+      overflow: hidden !important;
+    }
+    
+    /* Header moderno */
+    .modal-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      color: white !important;
+      border: none !important;
+      padding: 2rem 2rem 1.5rem !important;
+      position: relative !important;
+      
+      .modal-title-container {
+        .modal-title {
+          font-size: 1.5rem !important;
+          font-weight: 700 !important;
+          margin: 0 !important;
+          color: white !important;
+          
+          i {
+            margin-right: 0.75rem !important;
+            font-size: 1.25rem !important;
+          }
+        }
+        
+        .modal-subtitle {
+          margin: 0.5rem 0 0 0 !important;
+          opacity: 0.9 !important;
+          font-size: 0.9rem !important;
+          font-weight: 400 !important;
+          color: rgba(255, 255, 255, 0.9) !important;
+        }
+      }
+      
+      .btn-close {
+        background: none !important;
+        border: none !important;
+        color: white !important;
+        opacity: 0.8 !important;
+        font-size: 1.25rem !important;
+        width: 32px !important;
+        height: 32px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border-radius: 50% !important;
+        transition: all 0.3s ease !important;
+        
+        &:hover {
+          opacity: 1 !important;
+          background: rgba(255, 255, 255, 0.1) !important;
+          transform: rotate(90deg) !important;
+        }
+        
+        &:focus {
+          box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25) !important;
+        }
+      }
+    }
+    
+    /* Body moderno */
+    .modal-body {
+      padding: 2rem !important;
+      background: white !important;
+      
+      .form-floating {
+        margin-bottom: 1.5rem !important;
+        
+        .form-control,
+        .form-select {
+          border: 2px solid #e9ecef !important;
+          border-radius: 12px !important;
+          padding: 1rem 0.75rem !important;
+          font-size: 1rem !important;
+          transition: all 0.3s ease !important;
+          background: #f8f9fa !important;
+          
+          &:focus {
+            border-color: #667eea !important;
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15) !important;
+            background: white !important;
+            outline: none !important;
+          }
+          
+          &:hover {
+            border-color: #ced4da !important;
+            background: white !important;
+          }
+        }
+        
+        label {
+          color: #6c757d !important;
+          font-weight: 500 !important;
+          transition: all 0.3s ease !important;
+          
+          i {
+            color: #667eea !important;
+            margin-right: 0.5rem !important;
+          }
+        }
+        
+        .form-control:focus ~ label,
+        .form-control:not(:placeholder-shown) ~ label {
+          color: #667eea !important;
+        }
+      }
+      
+      /* Role selection moderna */
+      .role-selection {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+        gap: 1rem !important;
+        margin-top: 1.5rem !important;
+        
+        .role-option {
+          margin: 0 !important;
+          
+          .form-check-input {
+            display: none !important;
+            
+            &:checked + .form-check-label .role-card {
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+              color: white !important;
+              border-color: #667eea !important;
+              transform: translateY(-2px) !important;
+              box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3) !important;
+              
+              i {
+                color: white !important;
+              }
+              
+              .role-description {
+                color: rgba(255, 255, 255, 0.9) !important;
+              }
+            }
+          }
+          
+          .form-check-label {
+            cursor: pointer !important;
+            margin: 0 !important;
+            width: 100% !important;
+            
+            .role-card {
+              display: flex !important;
+              align-items: center !important;
+              gap: 1rem !important;
+              padding: 1.5rem !important;
+              border: 2px solid #e9ecef !important;
+              border-radius: 12px !important;
+              transition: all 0.3s ease !important;
+              background: white !important;
+              
+              &:hover {
+                border-color: #667eea !important;
+                transform: translateY(-1px) !important;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1) !important;
+              }
+              
+              i {
+                font-size: 1.5rem !important;
+                color: #667eea !important;
+                width: 24px !important;
+                text-align: center !important;
+                transition: color 0.3s ease !important;
+              }
+              
+              .role-info {
+                .role-name {
+                  font-weight: 600 !important;
+                  font-size: 1rem !important;
+                  margin-bottom: 0.25rem !important;
+                  color: #2c3e50 !important;
+                }
+                
+                .role-description {
+                  font-size: 0.85rem !important;
+                  color: #6c757d !important;
+                  line-height: 1.4 !important;
+                  margin: 0 !important;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    
+    /* Footer moderno */
+    .modal-footer {
+      background: #f8f9fa !important;
+      border: none !important;
+      padding: 1.5rem 2rem !important;
+      display: flex !important;
+      gap: 1rem !important;
+      justify-content: flex-end !important;
+      
+      .btn {
+        padding: 0.75rem 1.5rem !important;
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        font-size: 0.95rem !important;
+        transition: all 0.3s ease !important;
+        border: 2px solid transparent !important;
+        
+        &.btn-primary {
+          background: linear-gradient(45deg, #667eea, #764ba2) !important;
+          border-color: transparent !important;
+          color: white !important;
+          box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+          
+          &:hover:not(:disabled) {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4) !important;
+            background: linear-gradient(45deg, #5a67d8, #6b46c1) !important;
+          }
+          
+          &:focus {
+            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25) !important;
+          }
+          
+          &:active {
+            transform: translateY(0) !important;
+          }
+          
+          &:disabled {
+            opacity: 0.6 !important;
+            cursor: not-allowed !important;
+            transform: none !important;
+          }
+        }
+        
+        &.btn-outline-secondary {
+          border-color: #e9ecef !important;
+          color: #6c757d !important;
+          background: white !important;
+          
+          &:hover {
+            border-color: #ced4da !important;
+            background: #f8f9fa !important;
+            transform: translateY(-1px) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+          }
+          
+          &:focus {
+            box-shadow: 0 0 0 0.25rem rgba(108, 117, 125, 0.15) !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* Responsive design para modales */
+@media (max-width: 768px) {
+  :host .modal {
+    .modal-dialog {
+      margin: 1rem !important;
+      max-width: calc(100% - 2rem) !important;
+    }
+    
+    .modal-header {
+      padding: 1.5rem 1.5rem 1rem !important;
+      
+      .modal-title-container .modal-title {
+        font-size: 1.25rem !important;
+      }
+    }
+    
+    .modal-body {
+      padding: 1.5rem !important;
+      
+      .role-selection {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    
+    .modal-footer {
+      padding: 1rem 1.5rem !important;
+      flex-direction: column !important;
+      
+      .btn {
+        width: 100% !important;
+      }
+    }
+  }
+}
+
+/* Dark mode support para modal */
+@media (prefers-color-scheme: dark) {
+  :host .modal {
+    .modal-body {
+      background: #2c3e50 !important;
+      color: #ecf0f1 !important;
+      
+      .form-floating {
+        .form-control,
+        .form-select {
+          background: #34495e !important;
+          border-color: #4a6741 !important;
+          color: #ecf0f1 !important;
+          
+          &:focus {
+            background: #34495e !important;
+            border-color: #667eea !important;
+          }
+          
+          &:hover {
+            border-color: #5a6c7d !important;
+            background: #34495e !important;
+          }
+        }
+        
+        label {
+          color: #bdc3c7 !important;
+        }
+      }
+      
+      .role-selection .role-option .form-check-label .role-card {
+        background: #34495e !important;
+        border-color: #4a6741 !important;
+        color: #ecf0f1 !important;
+        
+        .role-info .role-description {
+          color: #bdc3c7 !important;
+        }
+        
+        &:hover {
+          border-color: #667eea !important;
+          background: #3a526b !important;
+        }
+      }
+    }
+    
+    .modal-footer {
+      background: #34495e !important;
+    }
+  }
+}
+
+/* Animation improvements */
+:host .modal.fade .modal-dialog {
+  transition: transform 0.3s ease-out !important;
+  transform: translate(0, -50px) !important;
+}
+
+:host .modal.show .modal-dialog {
+  transform: none !important;
+}

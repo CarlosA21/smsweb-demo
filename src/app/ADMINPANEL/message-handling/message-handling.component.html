@@ -1,1 +1,762 @@
-<p>message-handling works!</p>
+<div class="message-handling-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="page-title mb-2">SMS Management</h2>
+        <p class="page-subtitle text-muted">Monitor and manage SMS campaigns and delivery status</p>
+      </div>
+
+  <!-- Message Details Modal (Bootstrap) -->
+  <div class="modal-backdrop fade" *ngIf="showMessageModal" [class.show]="modalFadeIn" (click)="closeMessageModal()"></div>
+
+  <div class="modal fade custom-message-modal" tabindex="-1" role="dialog" aria-labelledby="messageModalLabel" aria-hidden="true" *ngIf="showMessageModal" [class.show]="modalFadeIn" (click)="$event.stopPropagation()">
+          <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="messageModalLabel">Message Details</h5>
+                <button type="button" class="btn-close custom-btn-close" aria-label="Close" (click)="closeMessageModal()">×</button>
+              </div>
+              <div class="modal-body" *ngIf="selectedMessage">
+                <div class="row g-2">
+                  <div class="col-12"><strong>ID:</strong> #{{ selectedMessage.messageId || selectedMessage.id }}</div>
+                  <div class="col-12"><strong>Phone:</strong> {{ selectedMessage.phoneNumber || '-' }}</div>
+                  <div class="col-12" *ngIf="selectedMessage.user"><strong>User:</strong> {{ selectedMessage.user }}</div>
+                  <div class="col-12"><strong>Status:</strong> <span [ngClass]="getStatusClass(selectedMessage.status)">{{ selectedMessage.status | titlecase }}</span></div>
+                  <div class="col-12"><strong>Priority:</strong> {{ (selectedMessage.priority || 'medium') | titlecase }}</div>
+                  <div class="col-12"><strong>Credits:</strong> {{ selectedMessage.creditvalue || 0 }}</div>
+                  <div class="col-12"><strong>Date:</strong> {{ (selectedMessage.createdAt || selectedMessage.date) | date:'full' }}</div>
+                  <div class="col-12 mt-2"><strong>Content:</strong>
+                    <div class="message-full p-2 border rounded mt-1" [title]="selectedMessage.message || selectedMessage.content">
+                      {{ selectedMessage.message || selectedMessage.content || '—' }}
+                    </div>
+                  </div>
+                  <div class="col-12" *ngIf="selectedMessage.cancellationReason || selectedMessage.denialReason">
+                    <strong class="text-danger">Cancellation reason:</strong>
+                    <div class="text-danger">{{ selectedMessage.cancellationReason || selectedMessage.denialReason }}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-sm btn-secondary" (click)="closeMessageModal()">Close</button>
+                <button class="btn btn-sm btn-outline-success" *ngIf="selectedMessage?.status === 'PENDING'" (click)="approveSelectedMessage()">Approve</button>
+                <button class="btn btn-sm btn-outline-danger" *ngIf="selectedMessage?.status === 'PENDING'" (click)="cancelSelectedMessage()">Cancel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      <div class="header-actions">
+        <button class="btn btn-outline-primary me-2" (click)="refreshMessages()" [disabled]="isLoading || isLoadingPending">
+          <i class="fa-solid fa-refresh me-2" [class.fa-spin]="isLoading || isLoadingPending"></i>
+          {{ (isLoading || isLoadingPending) ? 'Loading...' : 'Refresh' }}
+        </button>
+        <button class="btn btn-primary btn-modern" (click)="createNewCampaign()">
+          <i class="fa-solid fa-plus me-2"></i>
+          New Campaign
+        </button>
+      </div>
+    </div>
+
+    <!-- Statistics Dashboard -->
+    <div class="stats-dashboard">
+      <div class="stat-card">
+        <div class="stat-icon bg-primary">
+          <i class="fa-solid fa-paper-plane"></i>
+        </div>
+        <div class="stat-content">
+          <h3>{{ messageStats.totalSent | number }}</h3>
+          <p>Total Messages</p>
+          <small class="text-muted">
+            <i class="fa-solid fa-info-circle me-1"></i>
+            All messages in system
+          </small>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon bg-success">
+          <i class="fa-solid fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+          <h3>{{ messageStats.delivered | number }}</h3>
+          <p>Delivered</p>
+          <small class="text-success">
+            {{ getDeliveryRate() }}% delivery rate
+          </small>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon bg-warning">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="stat-content">
+          <h3>{{ messageStats.pending | number }}</h3>
+          <p>Pending Approval</p>
+          <small class="text-muted">Waiting for admin action</small>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon bg-danger">
+          <i class="fa-solid fa-exclamation-triangle"></i>
+        </div>
+        <div class="stat-content">
+          <h3>{{ messageStats.failed | number }}</h3>
+          <p>Failed/Cancelled</p>
+          <small class="text-danger">
+            {{ getFailureRate() }}% failure rate
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters-section">
+    <div class="filter-card">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="search-container">
+              <i class="fa-solid fa-search search-icon"></i>
+              <input
+                type="text"
+                class="form-control search-input"
+                placeholder="Search messages..."
+                [(ngModel)]="searchTerm"
+                (ngModelChange)="onSearchChange()">
+            </div>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="statusFilter" (ngModelChange)="onFilterChange()">
+              <option value="">All Status</option>
+              <option value="sent">Sent</option>
+              <option value="delivered">Delivered</option>
+              <option value="pending">Pending</option>
+              <option value="failed">Failed</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="priorityFilter" (ngModelChange)="onFilterChange()">
+              <option value="">All Priority</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="dateFilter"
+              (ngModelChange)="onFilterChange()">
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+              <i class="fa-solid fa-filter-circle-xmark me-1"></i>
+              Clear
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Messages Table -->
+  <div class="messages-section">
+
+    <div class="table-card">
+      <div class="table-header">
+        <h5 class="mb-0">
+          <i class="fa-solid fa-list me-2"></i>
+          Pending Messages ({{ filteredMessages.length }} results)
+        </h5>
+        <div class="table-actions">
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="exportMessages()">
+            <i class="fa-solid fa-download me-1"></i>
+            Export
+          </button>
+          <div class="btn-group" role="group">
+            <button class="btn btn-sm btn-outline-secondary" [class.active]="viewMode === 'table'" (click)="setViewMode('table')">
+              <i class="fa-solid fa-table"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-secondary" [class.active]="viewMode === 'cards'" (click)="setViewMode('cards')">
+              <i class="fa-solid fa-th"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Table View -->
+      <div class="table-responsive" *ngIf="viewMode === 'table'">
+        <table class="table table-modern">
+          <thead>
+            <tr>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-hashtag me-1"></i>
+                  ID
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-user me-1"></i>
+                  User
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-message me-1"></i>
+                  Message
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-traffic-light me-1"></i>
+                  Status
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-flag me-1"></i>
+                  Priority
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-calendar me-1"></i>
+                  Date
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-cog me-1"></i>
+                  Actions
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let message of paginatedMessages; trackBy: trackByMessageId" class="message-row">
+              <td>
+                <span class="message-id">#{{ message.id }}</span>
+              </td>
+              <td>
+                <div class="recipient-info">
+                  <div class="phone-number">{{ message.phoneNumber }}</div>
+                  <div class="recipient-name" *ngIf="message.user">{{ message.user }}</div>
+                </div>
+              </td>
+              <td>
+                <div class="message-content">
+                  <div class="message-text" [title]="message.message || message.content">
+                    {{ getMessagePreview(message.message || message.content || '') }}
+                  </div>
+                  <div class="message-meta">
+                    <span class="char-count">{{ (message.message || message.content || '').length }} chars</span>
+                    <span class="credit-value" *ngIf="message.creditvalue > 0">• {{ message.creditvalue }} credit{{ message.creditvalue > 1 ? 's' : '' }}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" [ngClass]="getStatusClass(message.status)">
+                  <i class="fa-solid" [ngClass]="getStatusIcon(message.status)"></i>
+                  {{ message.status | titlecase }}
+                </span>
+              </td>
+              <td>
+                <span class="priority-badge" [ngClass]="getPriorityClass(message.priority)">
+                  {{ message.priority | titlecase }}
+                </span>
+              </td>
+              <td>
+                <div class="date-info">
+                  <div class="date">{{ (message.createdAt || message.date) | date:'short' }}</div>
+                  <div class="time-ago">{{ getTimeAgo(message.createdAt || message.date) }}</div>
+                </div>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn btn-sm btn-outline-primary action-btn" (click)="viewMessage(message)" [attr.aria-label]="'View message ' + message.messageId">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                  
+                  <!-- Approve button for pending messages -->
+                  <button class="btn btn-sm btn-outline-success action-btn" 
+                          (click)="approveMessage(message)" 
+                          *ngIf="message.status === 'PENDING'"
+                          [attr.aria-label]="'Approve message ' + message.messageId">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  
+                  <!-- Cancel button for pending messages -->
+                  <button class="btn btn-sm btn-outline-danger action-btn" 
+                          (click)="cancelMessage(message)" 
+                          *ngIf="message.status === 'PENDING'"
+                          [attr.aria-label]="'Cancel message ' + message.messageId">
+                    <i class="fa-solid fa-times"></i>
+                  </button>
+                  
+                  <!-- Resend button for failed messages -->
+                  <button class="btn btn-sm btn-outline-warning action-btn" 
+                          (click)="resendMessage(message)" 
+                          *ngIf="message.status === 'FAILED'"
+                          [attr.aria-label]="'Resend message ' + message.messageId">
+                    <i class="fa-solid fa-redo"></i>
+                  </button>
+                  
+                  <!-- Delete button -->
+                  <button class="btn btn-sm btn-outline-danger action-btn" 
+                          (click)="deleteMessage(message.messageId)"
+                          [attr.aria-label]="'Delete message ' + message.messageId">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                  
+                  <!-- Show cancellation reason for failed messages -->
+                  <button class="btn btn-sm btn-outline-info action-btn" 
+                          *ngIf="message.status === 'FAILED' && message.cancellationReason"
+                          [title]="message.cancellationReason"
+                          [attr.aria-label]="'Cancellation reason: ' + message.cancellationReason">
+                    <i class="fa-solid fa-info-circle"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            
+            <!-- Empty state -->
+            <tr *ngIf="filteredMessages.length === 0 && !isLoading && !isLoadingPending" class="empty-state">
+              <td colspan="7" class="text-center py-5">
+                <div class="empty-illustration">
+                  <i class="fa-solid fa-inbox mb-3"></i>
+                  <h5>No messages found</h5>
+                  <p class="text-muted">Try adjusting your search criteria or create a new campaign.</p>
+                </div>
+              </td>
+            </tr>
+            
+            <!-- Loading state -->
+            <tr *ngIf="isLoading || isLoadingPending" class="loading-state">
+              <td colspan="7" class="text-center py-5">
+                <div class="loading-illustration">
+                  <i class="fa-solid fa-spinner fa-spin mb-3"></i>
+                  <h5>Loading messages...</h5>
+                  <p class="text-muted">Please wait while we fetch the latest data.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Card View -->
+      <div class="cards-view" *ngIf="viewMode === 'cards'">
+        <div class="message-cards-grid">
+          <div class="message-card" *ngFor="let message of paginatedMessages; trackBy: trackByMessageId">
+            <div class="card-header">
+              <div class="message-id">#{{ message.id }}</div>
+              <div class="message-actions">
+                <span class="status-badge" [ngClass]="getStatusClass(message.status)">
+                  <i class="fa-solid" [ngClass]="getStatusIcon(message.status)"></i>
+                  {{ message.status | titlecase }}
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="recipient-section">
+                <h6 class="recipient-title">
+                  <i class="fa-solid fa-phone me-2"></i>
+                  {{ message.phoneNumber }}
+                </h6>
+                <p class="recipient-name" *ngIf="message.recipientName">{{ message.recipientName }}</p>
+              </div>
+              <div class="message-preview">
+                <p>{{ getMessagePreview(message.message || message.content || '') }}</p>
+              </div>
+              <div class="message-meta">
+                <span class="priority-badge" [ngClass]="getPriorityClass(message.priority)">
+                  {{ (message.priority || 'Medium') | titlecase }}
+                </span>
+                <span class="char-count">{{ (message.message || message.content || '').length }} chars</span>
+                <span class="credit-value" *ngIf="message.creditvalue > 0">• {{ message.creditvalue }} credit{{ message.creditvalue > 1 ? 's' : '' }}</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="date-info">
+                <small>{{ (message.createdAt || message.date) | date:'short' }}</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline-primary" (click)="viewMessage(message)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                
+                <!-- Approve button for pending messages -->
+                <button class="btn btn-sm btn-outline-success" 
+                        (click)="approveMessage(message)" 
+                        *ngIf="message.status === 'PENDING'">
+                  <i class="fa-solid fa-check"></i>
+                </button>
+                
+                <!-- Cancel button for pending messages -->
+                <button class="btn btn-sm btn-outline-danger" 
+                        (click)="cancelMessage(message)" 
+                        *ngIf="message.status === 'PENDING'">
+                  <i class="fa-solid fa-times"></i>
+                </button>
+                
+                <!-- Resend button for failed messages -->
+                <button class="btn btn-sm btn-outline-warning" 
+                        (click)="resendMessage(message)" 
+                        *ngIf="message.status === 'FAILED'">
+                  <i class="fa-solid fa-redo"></i>
+                </button>
+                
+                <!-- Delete button -->
+                <button class="btn btn-sm btn-outline-danger" 
+                        (click)="deleteMessage(message.messageId)">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="pagination-section" *ngIf="filteredMessages.length > pageSize">
+        <nav aria-label="Messages pagination">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <button class="page-link" (click)="goToPage(currentPage - 1)" [disabled]="currentPage === 1">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            </li>
+            <li class="page-item" *ngFor="let page of getPageNumbers()" [class.active]="page === currentPage">
+              <button class="page-link" (click)="goToPage(page)">{{ page }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <button class="page-link" (click)="goToPage(currentPage + 1)" [disabled]="currentPage === totalPages">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <div class="pagination-info">
+          Showing {{ (currentPage - 1) * pageSize + 1 }} to {{ Math.min(currentPage * pageSize, filteredMessages.length) }} of {{ filteredMessages.length }} entries
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Messages Table -->
+  <div class="messages-section mt-4">
+    <div class="table-card">
+      <div class="table-header">
+        <h5 class="mb-0">
+          <i class="fa-solid fa-list me-2"></i>
+          All Messages ({{ filteredAllMessages.length }} results)
+        </h5>
+        <div class="table-actions">
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="exportAllMessages()">
+            <i class="fa-solid fa-download me-1"></i>
+            Export All
+          </button>
+          <div class="btn-group" role="group">
+            <button class="btn btn-sm btn-outline-secondary" [class.active]="allMessagesViewMode === 'table'" (click)="setAllMessagesViewMode('table')">
+              <i class="fa-solid fa-table"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-secondary" [class.active]="allMessagesViewMode === 'cards'" (click)="setAllMessagesViewMode('cards')">
+              <i class="fa-solid fa-th"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Table View -->
+      <div class="table-responsive" *ngIf="allMessagesViewMode === 'table'">
+        <table class="table table-modern">
+          <thead>
+            <tr>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-hashtag me-1"></i>
+                  ID
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-user me-1"></i>
+                  User
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-message me-1"></i>
+                  Message
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-traffic-light me-1"></i>
+                  Status
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-flag me-1"></i>
+                  Priority
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-calendar me-1"></i>
+                  Date
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-exclamation-circle me-1"></i>
+                  Cancellation Reason
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-cog me-1"></i>
+                  Actions
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let message of paginatedAllMessages; trackBy: trackByAllMessageId" class="message-row">
+              <td>
+                <span class="message-id">#{{ message.messageId || message.id }}</span>
+              </td>
+              <td>
+                <div class="recipient-info">
+                  <div class="phone-number">{{ message.phoneNumber }}</div>
+                  <div class="recipient-name" *ngIf="message.user">{{ message.user }}</div>
+                </div>
+              </td>
+              <td>
+                <div class="message-content">
+                  <div class="message-text" [title]="message.message || message.content">
+                    {{ getMessagePreview(message.message || message.content || '') }}
+                  </div>
+                  <div class="message-meta">
+                    <span class="char-count">{{ (message.message || message.content || '').length }} chars</span>
+                    <span class="credit-value" *ngIf="message.creditvalue > 0">• {{ message.creditvalue }} credit{{ message.creditvalue > 1 ? 's' : '' }}</span>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" [ngClass]="getStatusClass(message.status)">
+                  <i class="fa-solid" [ngClass]="getStatusIcon(message.status)"></i>
+                  {{ message.status | titlecase }}
+                </span>
+              </td>
+              <td>
+                <span class="priority-badge" [ngClass]="getPriorityClass(message.priority)">
+                  {{ (message.priority || 'Medium') | titlecase }}
+                </span>
+              </td>
+              <td>
+                <div class="date-info">
+                  <div class="date">{{ (message.createdAt || message.date) | date:'short' }}</div>
+                  <div class="time-ago">{{ getTimeAgo(message.createdAt || message.date) }}</div>
+                </div>
+              </td>
+              <td>
+                <div class="cancellation-reason">
+                  <span *ngIf="message.cancellationReason || message.denialReason" class="text-danger" [title]="message.cancellationReason || message.denialReason">
+                    <i class="fa-solid fa-exclamation-triangle me-1"></i>
+                    {{ getCancellationReasonPreview(message) }}
+                  </span>
+                  <span *ngIf="!message.cancellationReason && !message.denialReason" class="text-muted">
+                    -
+                  </span>
+                </div>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn btn-sm btn-outline-primary action-btn" (click)="viewMessage(message)" [attr.aria-label]="'View message ' + (message.messageId || message.id)">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                  
+                  <!-- Approve button for pending messages -->
+                  <button class="btn btn-sm btn-outline-success action-btn" 
+                          (click)="approveMessage(message)" 
+                          *ngIf="message.status === 'PENDING'"
+                          [attr.aria-label]="'Approve message ' + (message.messageId || message.id)">
+                    <i class="fa-solid fa-check"></i>
+                  </button>
+                  
+                  <!-- Cancel button for pending messages -->
+                  <button class="btn btn-sm btn-outline-danger action-btn" 
+                          (click)="cancelMessage(message)" 
+                          *ngIf="message.status === 'PENDING'"
+                          [attr.aria-label]="'Cancel message ' + (message.messageId || message.id)">
+                    <i class="fa-solid fa-times"></i>
+                  </button>
+                  
+                  <!-- Resend button for failed messages -->
+                  <button class="btn btn-sm btn-outline-warning action-btn" 
+                          (click)="resendMessage(message)" 
+                          *ngIf="message.status === 'FAILED'"
+                          [attr.aria-label]="'Resend message ' + (message.messageId || message.id)">
+                    <i class="fa-solid fa-redo"></i>
+                  </button>
+                  
+                  <!-- Delete button -->
+                  <button class="btn btn-sm btn-outline-danger action-btn" 
+                          (click)="deleteMessage((message.messageId || message.id)!)"
+                          [attr.aria-label]="'Delete message ' + (message.messageId || message.id)">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                  
+                  <!-- Show cancellation reason for failed messages -->
+                  <button class="btn btn-sm btn-outline-info action-btn" 
+                          *ngIf="message.status === 'FAILED' && (message.cancellationReason || message.denialReason)"
+                          [title]="message.cancellationReason || message.denialReason"
+                          [attr.aria-label]="'Cancellation reason: ' + (message.cancellationReason || message.denialReason)">
+                    <i class="fa-solid fa-info-circle"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            
+            <!-- Empty state -->
+            <tr *ngIf="filteredAllMessages.length === 0 && !isLoading" class="empty-state">
+              <td colspan="8" class="text-center py-5">
+                <div class="empty-illustration">
+                  <i class="fa-solid fa-inbox mb-3"></i>
+                  <h5>No messages found</h5>
+                  <p class="text-muted">Try adjusting your search criteria or create a new campaign.</p>
+                </div>
+              </td>
+            </tr>
+            
+            <!-- Loading state -->
+            <tr *ngIf="isLoading" class="loading-state">
+              <td colspan="8" class="text-center py-5">
+                <div class="loading-illustration">
+                  <i class="fa-solid fa-spinner fa-spin mb-3"></i>
+                  <h5>Loading messages...</h5>
+                  <p class="text-muted">Please wait while we fetch the latest data.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Card View -->
+      <div class="cards-view" *ngIf="allMessagesViewMode === 'cards'">
+        <div class="message-cards-grid">
+          <div class="message-card" *ngFor="let message of paginatedAllMessages; trackBy: trackByAllMessageId">
+            <div class="card-header">
+              <div class="message-id">#{{ message.messageId || message.id }}</div>
+              <div class="message-actions">
+                <span class="status-badge" [ngClass]="getStatusClass(message.status)">
+                  <i class="fa-solid" [ngClass]="getStatusIcon(message.status)"></i>
+                  {{ message.status | titlecase }}
+                </span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="recipient-section">
+                <h6 class="recipient-title">
+                  <i class="fa-solid fa-phone me-2"></i>
+                  {{ message.phoneNumber }}
+                </h6>
+                <p class="recipient-name" *ngIf="message.user">{{ message.user }}</p>
+              </div>
+              <div class="message-preview">
+                <p>{{ getMessagePreview(message.message || message.content || '') }}</p>
+              </div>
+              <div class="message-meta">
+                <span class="priority-badge" [ngClass]="getPriorityClass(message.priority)">
+                  {{ (message.priority || 'Medium') | titlecase }}
+                </span>
+                <span class="char-count">{{ (message.message || message.content || '').length }} chars</span>
+                <span class="credit-value" *ngIf="message.creditvalue > 0">• {{ message.creditvalue }} credit{{ message.creditvalue > 1 ? 's' : '' }}</span>
+              </div>
+              <div class="cancellation-reason-section" *ngIf="message.cancellationReason || message.denialReason">
+                <div class="cancellation-label">
+                  <i class="fa-solid fa-exclamation-triangle text-danger me-1"></i>
+                  <strong class="text-danger">Cancellation Reason:</strong>
+                </div>
+                <p class="cancellation-text text-danger mb-0">{{ message.cancellationReason || message.denialReason }}</p>
+              </div>
+            </div>
+            <div class="card-footer">
+              <div class="date-info">
+                <small>{{ (message.createdAt || message.date) | date:'short' }}</small>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-sm btn-outline-primary" (click)="viewMessage(message)">
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+                
+                <!-- Approve button for pending messages -->
+                <button class="btn btn-sm btn-outline-success" 
+                        (click)="approveMessage(message)" 
+                        *ngIf="message.status === 'PENDING'">
+                  <i class="fa-solid fa-check"></i>
+                </button>
+                
+                <!-- Cancel button for pending messages -->
+                <button class="btn btn-sm btn-outline-danger" 
+                        (click)="cancelMessage(message)" 
+                        *ngIf="message.status === 'PENDING'">
+                  <i class="fa-solid fa-times"></i>
+                </button>
+                
+                <!-- Resend button for failed messages -->
+                <button class="btn btn-sm btn-outline-warning" 
+                        (click)="resendMessage(message)" 
+                        *ngIf="message.status === 'FAILED'">
+                  <i class="fa-solid fa-redo"></i>
+                </button>
+                
+                <!-- Delete button -->
+                <button class="btn btn-sm btn-outline-danger" 
+                        (click)="deleteMessage((message.messageId || message.id)!)">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Pagination -->
+      <div class="pagination-section" *ngIf="filteredAllMessages.length > allMessagesPageSize">
+        <nav aria-label="All Messages pagination">
+          <ul class="pagination justify-content-center">
+            <li class="page-item" [class.disabled]="allMessagesCurrentPage === 1">
+              <button class="page-link" (click)="goToAllMessagesPage(allMessagesCurrentPage - 1)" [disabled]="allMessagesCurrentPage === 1">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            </li>
+            <li class="page-item" *ngFor="let page of getAllMessagesPageNumbers()" [class.active]="page === allMessagesCurrentPage">
+              <button class="page-link" (click)="goToAllMessagesPage(page)">{{ page }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="allMessagesCurrentPage === allMessagesTotalPages">
+              <button class="page-link" (click)="goToAllMessagesPage(allMessagesCurrentPage + 1)" [disabled]="allMessagesCurrentPage === allMessagesTotalPages">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <div class="pagination-info">
+          Showing {{ (allMessagesCurrentPage - 1) * allMessagesPageSize + 1 }} to {{ Math.min(allMessagesCurrentPage * allMessagesPageSize, filteredAllMessages.length) }} of {{ filteredAllMessages.length }} entries
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  
+
+

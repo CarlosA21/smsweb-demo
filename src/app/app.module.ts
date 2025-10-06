@@ -36,6 +36,8 @@ import { PlansComponent } from './ADMINPANEL/plans/plans.component';
 import { MessageHandlingComponent } from './ADMINPANEL/message-handling/message-handling.component';
 import { TransactionsComponent } from './ADMINPANEL/transactions/transactions.component';
 import { ScheduledMessagesComponent } from './scheduled-messages/scheduled-messages.component';
+import { MobileHeaderComponent } from './ADMINPANEL/mobile-header/mobile-header.component';
+import { KycValidationComponent } from './ADMINPANEL/kyc-validation/kyc-validation.component';
 
 @NgModule({
   declarations: [
@@ -61,6 +63,8 @@ import { ScheduledMessagesComponent } from './scheduled-messages/scheduled-messa
     MessageHandlingComponent,
     TransactionsComponent,
     ScheduledMessagesComponent,
+    MobileHeaderComponent,
+    KycValidationComponent,
   ],
   imports: [
     BrowserModule,

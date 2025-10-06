@@ -1,82 +1,206 @@
-<div class="d-flex justify-content-center align-items-center vh-100">
-  <div class="content container">
-    <!-- Credit Purchase Section -->
-    <div class="credit-purchase-container card shadow-sm p-4 mb-5">
-      <div class="header text-center mb-4">
-        <h2 class="text-primary">Buy SMS Credits</h2>
-        <p class="text-muted">Choose the package that best suits you.</p>
-      </div>
+<div class="container-fluid bg-light min-vh-100 py-4">
+  <div class="container">
+    <!-- Header Section -->
+    <div class="text-center mb-5">
+      <h1 class="display-5 fw-bold text-primary mb-2">SMS Credits</h1>
+      <p class="lead text-muted">Choose the perfect plan for your messaging needs</p>
+    </div>
 
-      <div class="packages row g-3">
-        <div class="col-md-4" *ngFor="let package of PlanResponses">
-          <div class="card h-100 border-primary">
-            <div class="card-body text-center">
-              <input 
-                type="radio" 
-                [id]="package.id" 
-                name="creditPackage" 
-                class="form-check-input d-none"
-                (change)="updateSummary(package.id.toString())">
-              <label [for]="package.id" class="d-block">
-                <h3 class="text-primary">{{ package.name }}</h3>
-                <p class="text-muted">{{ package.credits }} Credits</p>
-                <p class="fw-bold text-success">${{ package.price }}</p>
-              </label>
+    <!-- Credit Packages Section -->
+    <div class="row mb-5">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4">
+            <h3 class="card-title text-primary mb-4">
+              <i class="bi bi-credit-card-2-front me-2"></i>
+              Select Your Plan
+            </h3>
+            
+            <!-- Package Cards -->
+            <div class="row g-4 mb-4">
+              <div class="col-md-4" *ngFor="let package of PlanResponses; let i = index">
+                <div class="card h-100 package-card" 
+                     [class.selected]="selectedCredits === package.credits"
+                     (click)="updateSummary(package.id.toString())">
+                  <div class="card-body text-center p-4">
+                    <input 
+                      type="radio" 
+                      [id]="'package-' + package.id" 
+                      name="creditPackage" 
+                      class="d-none"
+                      [checked]="selectedCredits === package.credits">
+                    
+                    <div class="package-icon mb-3">
+                      <i class="bi bi-chat-dots-fill text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                    
+                    <h4 class="card-title text-primary fw-bold">{{ package.name }}</h4>
+                    <p class="text-muted mb-3">{{ package.credits | number }} Credits</p>
+                    <div class="price-tag">
+                      <span class="h2 fw-bold text-success">${{ package.price }}</span>
+                      <small class="text-muted d-block">${{ (package.price / package.credits * 1000) | number:'1.2-2' }} per 1K credits</small>
+                    </div>
+                  </div>
+                  <div class="card-footer bg-transparent border-0 pb-3">
+                    <div class="d-grid">
+                      <button class="btn btn-outline-primary btn-sm" 
+                              [class.btn-primary]="selectedCredits === package.credits"
+                              [class.text-white]="selectedCredits === package.credits">
+                        <i class="bi bi-check-circle me-1" *ngIf="selectedCredits === package.credits"></i>
+                        {{ selectedCredits === package.credits ? 'Selected' : 'Select Plan' }}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="row" *ngIf="selectedCredits > 0">
+              <div class="col-lg-8 mx-auto">
+                <div class="alert alert-primary border-0" role="alert">
+                  <div class="row align-items-center">
+                    <div class="col-md-8">
+                      <h5 class="alert-heading mb-2">
+                        <i class="bi bi-cart-check me-2"></i>Order Summary
+                      </h5>
+                      <p class="mb-0">
+                        <strong>{{ selectedPackage }}</strong> - {{ selectedCredits | number }} Credits
+                      </p>
+                    </div>
+                    <div class="col-md-4 text-md-end">
+                      <span class="h4 fw-bold text-primary">${{ totalAmount }}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="row" *ngIf="selectedCredits > 0">
+              <div class="col-lg-8 mx-auto">
+                <div class="text-center">
+                  <h5 class="text-primary mb-4">
+                    <i class="bi bi-credit-card me-2"></i>Choose Payment Method
+                  </h5>
+                  <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                    <!-- PayPal Button -->
+                    <button class="btn btn-primary btn-lg px-4 py-3 d-flex align-items-center justify-content-center" 
+                            (click)="purchaseCreditsPaypal()"
+                            style="min-width: 200px;">
+                      <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png" 
+                           alt="PayPal" class="me-2" style="height: 28px;">
+                      Pay with PayPal
+                    </button>
+                    
+                    <!-- Stripe Button -->
+                    <button class="btn btn-outline-secondary btn-lg px-4 py-3 d-flex align-items-center justify-content-center" 
+                            (click)="purchaseCreditsStripe()"
+                            style="min-width: 200px; opacity: 0.6;">
+                      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Stripe_Logo%2C_revised_2016.svg/2560px-Stripe_Logo%2C_revised_2016.svg.png" 
+                           alt="Stripe" class="me-2" style="height: 28px;">
+                      Pay with Stripe
+                    </button>
+                  </div>
+                  
+                  <p class="text-muted small mt-3 mb-0">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Secure payment processing with industry-standard encryption
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <div class="summary mt-4">
-        <h3 class="text-primary">Summary</h3>
-        <p><strong>Package:</strong> {{ selectedPackage ? selectedPackage : '(Select)' }}</p>
-        <p><strong>Credits:</strong> {{ selectedCredits ? selectedCredits : '(Select)' }}</p>
-        <p><strong>Total:</strong> ${{ totalAmount }}</p>
-      </div>
-
-      <div class="payment-methods mt-4">
-        <h3 class="text-primary">Payment</h3>
-        <p class="text-muted">Choose your preferred payment method.</p>
-        <div class="d-flex justify-content-center mb-3">
-          <!-- Pay with PayPal Button -->
-          <button class="btn btn-primary btn-lg d-flex align-items-center me-3" (click)="purchaseCreditsPaypal()">
-            <img src="https://www.paypalobjects.com/webstatic/icon/pp258.png" alt="PayPal" class="me-2" style="height: 24px;">
-            Pay with PayPal
-          </button>
-          <!-- Pay with Stripe Button -->
-          <button class="btn btn-outline-primary btn-lg d-flex align-items-center" 
-                  (click)="purchaseCreditsStripe()">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Stripe_Logo%2C_revised_2016.svg/2560px-Stripe_Logo%2C_revised_2016.svg.png" 
-                 alt="Stripe" class="me-2" style="height: 24px;">
-            Pay with Stripe
-          </button>
+    <!-- Transaction History Section -->
+    <div class="row">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 py-3">
+            <h3 class="card-title mb-0 text-primary">
+              <i class="bi bi-clock-history me-2"></i>Transaction History
+            </h3>
+          </div>
+          <div class="card-body p-0">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th scope="col" class="border-0 py-3">
+                      <i class="bi bi-calendar-date me-1"></i>Date
+                    </th>
+                    <th scope="col" class="border-0 py-3">
+                      <i class="bi bi-tag me-1"></i>Type
+                    </th>
+                    <th scope="col" class="border-0 py-3">
+                      <i class="bi bi-credit-card me-1"></i>Credits
+                    </th>
+                    <th scope="col" class="border-0 py-3">
+                      <i class="bi bi-wallet me-1"></i>Payment Method
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let transaction of transactions | paginate: { itemsPerPage: 5, currentPage: currentPage }">
+                    <td class="py-3">{{ transaction.date | date: 'MMM dd, yyyy' }}</td>
+                    <td class="py-3">
+                      <span class="badge bg-primary rounded-pill">{{ transaction.type }}</span>
+                    </td>
+                    <td class="py-3">
+                      <span class="fw-bold">{{ transaction.credits | number }}</span>
+                    </td>
+                    <td class="py-3">{{ transaction.paymentMethod }}</td>
+                  </tr>
+                  <tr *ngIf="transactions.length === 0">
+                    <td colspan="4" class="text-center py-5 text-muted">
+                      <i class="bi bi-inbox display-4 d-block mb-3"></i>
+                      No transactions found
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer bg-white border-0" *ngIf="transactions.length > 0">
+              <div class="d-flex justify-content-center">
+                <pagination-controls 
+                  (pageChange)="currentPage = $event"
+                  previousLabel=""
+                  nextLabel=""
+                  class="pagination-modern">
+                </pagination-controls>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
+  </div>
+</div>
 
-    <!-- Transaction Table Section -->
-    <div class="transaction-table card shadow-sm p-4">
-      <h3 class="text-primary mb-4">Transaction History</h3>
-      <table class="table table-striped table-hover">
-        <thead class="table-primary">
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Type</th>
-            <th scope="col">Credits</th>
-            <th scope="col">Payment Method</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let transaction of transactions | paginate: { itemsPerPage: 5, currentPage: currentPage }">
-            <td>{{ transaction.date | date: 'short' }}</td>
-            <td>{{ transaction.type }}</td>
-            <td>{{ transaction.credits }}</td>
-            <td>{{ transaction.paymentMethod }}</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="d-flex justify-content-center mt-3">
-        <pagination-controls (pageChange)="currentPage = $event"></pagination-controls>
+<!-- Payment Modal -->
+<div class="modal fade" 
+     [class.show]="showPaymentModal" 
+     [style.display]="showPaymentModal ? 'block' : 'none'"
+     *ngIf="showPaymentModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title text-primary">
+          <i class="bi bi-check-circle-fill text-success me-2"></i>
+          Payment Status
+        </h5>
+        <button type="button" class="btn-close" (click)="closePaymentModal()"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <p class="mb-0">{{ paymentResponseMessage }}</p>
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn btn-primary" (click)="closePaymentModal()">
+          Close
+        </button>
       </div>
     </div>
   </div>

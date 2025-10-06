@@ -61,8 +61,8 @@ export class CreditsComponent implements OnInit {
 
   /** Inicia el proceso de compra con PayPal */
   purchaseCreditsPaypal(): void {
-    if (this.selectedCredits > 0) {
-      this.paymentService.createPayment(this.selectedCredits).subscribe(
+    if (this.selectedCredits > 0 && this.totalAmount > 0) {
+      this.paymentService.createPayment(this.selectedCredits, this.totalAmount).subscribe(
         paymentUrl => {
           window.location.href = paymentUrl; // Redirige a PayPal
         },
@@ -71,7 +71,7 @@ export class CreditsComponent implements OnInit {
         }
       );
     } else {
-      console.error('No se ha seleccionado un paquete de créditos.');
+      console.error('No se ha seleccionado un paquete de créditos válido.');
     }
   }
 

@@ -1,0 +1,1078 @@
+// Plans Management Modern Styles
+.plans-container {
+  padding: 0;
+  background: transparent;
+}
+
+// Header Section
+.header-section {
+  margin-bottom: 3rem;
+  
+  .page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 0;
+    
+    @media (prefers-color-scheme: dark) {
+      color: #ecf0f1;
+    }
+  }
+  
+  .page-subtitle {
+    font-size: 1rem;
+    margin: 0;
+  }
+  
+  .btn-modern {
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    border: none;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+  }
+}
+
+// Stats Row
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+  
+  .stat-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      
+      &.bg-primary {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+      }
+      
+      &.bg-success {
+        background: linear-gradient(45deg, #56ab2f, #a8e6cf);
+      }
+      
+      &.bg-info {
+        background: linear-gradient(45deg, #3498db, #2980b9);
+      }
+      
+      &.bg-warning {
+        background: linear-gradient(45deg, #f39c12, #e67e22);
+      }
+    }
+    
+    .stat-content {
+      h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        color: #2c3e50;
+      }
+      
+      p {
+        margin: 0;
+        color: #6c757d;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Plans Grid
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+  
+  .plan-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    position: relative;
+    
+    &:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    &.featured {
+      border-color: #667eea;
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+      
+      .plan-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+      }
+    }
+    
+    .plan-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: linear-gradient(45deg, #f39c12, #e67e22);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 10;
+    }
+    
+    .plan-header {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      
+      .plan-name {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: #2c3e50;
+      }
+      
+      .plan-price {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 0.25rem;
+        
+        .currency {
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: #6c757d;
+        }
+        
+        .amount {
+          font-size: 3rem;
+          font-weight: 700;
+          color: #2c3e50;
+        }
+        
+        .period {
+          font-size: 1rem;
+          color: #6c757d;
+        }
+      }
+    }
+    
+    .plan-features {
+      padding: 2rem;
+      
+      .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        i {
+          width: 20px;
+          font-size: 1.1rem;
+        }
+        
+        span {
+          font-weight: 500;
+          color: #495057;
+        }
+      }
+    }
+    
+    .plan-actions {
+      padding: 1.5rem 2rem;
+      display: flex;
+      gap: 1rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+      
+      .btn {
+        flex: 1;
+        padding: 0.75rem;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        
+        &.btn-edit {
+          background: linear-gradient(45deg, #3498db, #2980b9);
+          color: white;
+          border: none;
+          
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+          }
+        }
+        
+        &.btn-delete {
+          background: linear-gradient(45deg, #e74c3c, #c0392b);
+          color: white;
+          border: none;
+          
+          &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+          }
+        }
+      }
+    }
+    
+    .plan-stats {
+      padding: 1rem 2rem;
+      background: rgba(248, 249, 250, 0.8);
+      
+      .stat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        
+        .stat-label {
+          font-size: 0.9rem;
+          color: #6c757d;
+          font-weight: 500;
+        }
+        
+        .stat-value {
+          font-weight: 700;
+          color: #2c3e50;
+        }
+      }
+    }
+  }
+}
+
+// Empty State
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem 2rem;
+  
+  .empty-illustration {
+    i {
+      font-size: 5rem;
+      color: #dee2e6;
+      margin-bottom: 1rem;
+    }
+    
+    h5 {
+      color: #6c757d;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .btn {
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+  }
+}
+
+// Enhanced Modal Styles
+.modal-modern {
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  
+  .modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 2rem;
+    
+    .modal-title-container {
+      .modal-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 0;
+        
+        i {
+          margin-right: 0.75rem;
+        }
+      }
+      
+      .modal-subtitle {
+        margin: 0.5rem 0 0 0;
+        opacity: 0.9;
+        font-size: 0.9rem;
+      }
+    }
+    
+    .btn-close {
+      filter: brightness(0) invert(1);
+      opacity: 0.8;
+      
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+  
+  .modal-body {
+    padding: 2rem;
+    
+    .form-floating {
+      margin-bottom: 1rem;
+      
+      .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        
+        &:focus {
+          border-color: #667eea;
+          box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+      }
+      
+      label {
+        color: #6c757d;
+        font-weight: 500;
+        
+        i {
+          color: #667eea;
+        }
+      }
+    }
+    
+    .plan-preview {
+      margin-top: 2rem;
+      
+      .preview-title {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 1rem;
+        
+        i {
+          color: #667eea;
+        }
+      }
+      
+      .preview-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        text-align: center;
+        
+        .preview-header {
+          margin-bottom: 1rem;
+          
+          h4 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+          }
+          
+          .preview-price {
+            font-size: 2rem;
+            font-weight: 700;
+            
+            span {
+              font-size: 1rem;
+              opacity: 0.8;
+            }
+          }
+        }
+        
+        .preview-features {
+          .preview-feature {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            
+            i {
+              font-size: 1.1rem;
+            }
+          }
+          
+          .preview-stats {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            
+            small {
+              opacity: 0.9;
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  .modal-footer {
+    background: #f8f9fa;
+    border: none;
+    padding: 1.5rem 2rem;
+    
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      
+      &.btn-primary {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        border: none;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        
+        &:hover:not(:disabled) {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        &:disabled {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+      }
+      
+      &.btn-outline-secondary {
+        border: 2px solid #e9ecef;
+        
+        &:hover {
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .stats-row .stat-card,
+  .plans-grid .plan-card {
+    background: rgba(44, 62, 80, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    .stat-content h3,
+    .plan-header .plan-name,
+    .plan-header .plan-price .amount,
+    .plan-stats .stat-value {
+      color: #ecf0f1;
+    }
+    
+    .plan-features .feature-item span {
+      color: #bdc3c7;
+    }
+    
+    .plan-header {
+      background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+      
+      .plan-name,
+      .plan-price .amount {
+        color: #ecf0f1;
+      }
+    }
+    
+    .plan-stats {
+      background: rgba(52, 73, 94, 0.8);
+    }
+  }
+  
+  .modal-modern {
+    .modal-body {
+      background: #2c3e50;
+      color: #ecf0f1;
+      
+      .form-floating {
+        .form-control {
+          background: #34495e;
+          border-color: #4a6741;
+          color: #ecf0f1;
+          
+          &:focus {
+            background: #34495e;
+            border-color: #667eea;
+          }
+        }
+        
+        label {
+          color: #bdc3c7;
+        }
+      }
+      
+      .preview-title {
+        color: #ecf0f1;
+      }
+    }
+    
+    .modal-footer {
+      background: #34495e;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .plans-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.75rem;
+  }
+  
+  .stats-row {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .plans-container {
+    padding: 0 0.5rem;
+  }
+  
+  .header-section {
+    margin-bottom: 2rem;
+    
+    .page-title {
+      font-size: 1.75rem;
+    }
+    
+    .d-flex {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: stretch !important;
+    }
+    
+    .btn-modern {
+      padding: 0.875rem 1.25rem;
+      font-size: 0.9rem;
+    }
+  }
+  
+  .stats-row {
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.25rem;
+    
+    .stat-card {
+      padding: 1.25rem;
+      flex-direction: column;
+      text-align: center;
+      
+      .stat-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+      }
+      
+      .stat-content {
+        h3 {
+          font-size: 1.75rem;
+        }
+        
+        p {
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+  
+  .plans-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    
+    .plan-card {
+      .plan-header {
+        padding: 1.5rem;
+        
+        .plan-name {
+          font-size: 1.25rem;
+        }
+        
+        .plan-price .amount {
+          font-size: 2.5rem;
+        }
+      }
+      
+      .plan-features {
+        padding: 1.5rem;
+        
+        .feature-item {
+          padding: 0.5rem 0;
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .plans-container {
+    padding: 0 0.25rem;
+  }
+  
+  .header-section {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    
+    .page-title {
+      font-size: 1.5rem;
+    }
+    
+    .page-subtitle {
+      font-size: 0.9rem;
+    }
+    
+    .btn-modern {
+      width: 100%;
+      max-width: 300px;
+      margin: 0 auto;
+    }
+  }
+  
+  .stats-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    
+    .stat-card {
+      padding: 1rem;
+      
+      .stat-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+      }
+      
+      .stat-content {
+        h3 {
+          font-size: 1.5rem;
+        }
+        
+        p {
+          font-size: 0.8rem;
+        }
+      }
+    }
+  }
+  
+  .plans-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    
+    .plan-card {
+      margin: 0 0.5rem;
+      
+      .plan-badge {
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.75rem;
+      }
+      
+      .plan-header {
+        padding: 1.25rem;
+        
+        .plan-name {
+          font-size: 1.125rem;
+          margin-bottom: 0.75rem;
+        }
+        
+        .plan-price {
+          .currency {
+            font-size: 1rem;
+          }
+          
+          .amount {
+            font-size: 2.25rem;
+          }
+          
+          .period {
+            font-size: 0.9rem;
+          }
+        }
+      }
+      
+      .plan-features {
+        padding: 1.25rem;
+        
+        .feature-item {
+          padding: 0.625rem 0;
+          font-size: 0.9rem;
+          
+          i {
+            width: 18px;
+            font-size: 1rem;
+          }
+        }
+      }
+      
+      .plan-actions {
+        padding: 1rem 1.25rem;
+        flex-direction: column;
+        gap: 0.75rem;
+        
+        .btn {
+          padding: 0.75rem 1rem;
+          font-size: 0.9rem;
+        }
+      }
+      
+      .plan-stats {
+        padding: 0.75rem 1.25rem;
+        
+        .stat-item {
+          .stat-label {
+            font-size: 0.8rem;
+          }
+          
+          .stat-value {
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+  }
+  
+  .empty-state {
+    padding: 3rem 1rem;
+    
+    .empty-illustration {
+      i {
+        font-size: 4rem;
+      }
+      
+      h5 {
+        font-size: 1.125rem;
+      }
+      
+      p {
+        font-size: 0.9rem;
+      }
+      
+      .btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+      }
+    }
+  }
+  
+  // Modal responsive adjustments
+  .modal-modern {
+    .modal-header {
+      padding: 1.5rem;
+      
+      .modal-title-container .modal-title {
+        font-size: 1.25rem;
+      }
+    }
+    
+    .modal-body {
+      padding: 1.5rem;
+      
+      .form-floating {
+        .form-control {
+          font-size: 0.9rem;
+          padding: 0.75rem;
+        }
+        
+        label {
+          font-size: 0.9rem;
+        }
+      }
+      
+      .plan-preview {
+        .preview-card {
+          padding: 1.25rem;
+          
+          .preview-header {
+            h4 {
+              font-size: 1.125rem;
+            }
+            
+            .preview-price {
+              font-size: 1.75rem;
+            }
+          }
+          
+          .preview-features .preview-feature {
+            font-size: 0.9rem;
+          }
+        }
+      }
+    }
+    
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      flex-direction: column;
+      
+      .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .header-section {
+    .page-title {
+      font-size: 1.25rem;
+    }
+    
+    .page-subtitle {
+      font-size: 0.8rem;
+    }
+  }
+  
+  .stats-row {
+    grid-template-columns: 1fr;
+    
+    .stat-card {
+      flex-direction: row;
+      text-align: left;
+      justify-content: flex-start;
+      
+      .stat-icon {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 0;
+        margin-right: 1rem;
+        flex-shrink: 0;
+      }
+      
+      .stat-content {
+        text-align: left;
+      }
+    }
+  }
+  
+  .plans-grid {
+    margin: 0 -0.25rem;
+    
+    .plan-card {
+      margin: 0;
+      border-radius: 16px;
+      
+      .plan-header {
+        padding: 1rem;
+        
+        .plan-name {
+          font-size: 1rem;
+        }
+        
+        .plan-price .amount {
+          font-size: 2rem;
+        }
+      }
+      
+      .plan-features {
+        padding: 1rem;
+        
+        .feature-item {
+          padding: 0.5rem 0;
+          font-size: 0.85rem;
+          
+          i {
+            width: 16px;
+            font-size: 0.9rem;
+          }
+        }
+      }
+      
+      .plan-actions {
+        padding: 0.75rem 1rem;
+        
+        .btn {
+          padding: 0.625rem 0.875rem;
+          font-size: 0.85rem;
+        }
+      }
+      
+      .plan-stats {
+        padding: 0.625rem 1rem;
+        
+        .stat-item {
+          .stat-label,
+          .stat-value {
+            font-size: 0.75rem;
+          }
+        }
+      }
+    }
+  }
+  
+  .empty-state {
+    padding: 2rem 0.5rem;
+    
+    .empty-illustration {
+      i {
+        font-size: 3rem;
+      }
+      
+      h5 {
+        font-size: 1rem;
+      }
+      
+      p {
+        font-size: 0.85rem;
+      }
+    }
+  }
+  
+  .modal-modern {
+    .modal-body {
+      padding: 1rem;
+      
+      .plan-preview .preview-card {
+        padding: 1rem;
+        
+        .preview-header {
+          h4 {
+            font-size: 1rem;
+          }
+          
+          .preview-price {
+            font-size: 1.5rem;
+          }
+        }
+      }
+    }
+    
+    .modal-footer {
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+
+// Landscape orientation adjustments
+@media (max-width: 768px) and (orientation: landscape) {
+  .stats-row {
+    grid-template-columns: repeat(4, 1fr);
+    
+    .stat-card {
+      padding: 0.75rem;
+      
+      .stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+      
+      .stat-content {
+        h3 {
+          font-size: 1.25rem;
+        }
+        
+        p {
+          font-size: 0.7rem;
+        }
+      }
+    }
+  }
+  
+  .plans-grid .plan-card {
+    .plan-header {
+      padding: 1rem;
+    }
+    
+    .plan-features {
+      padding: 1rem;
+    }
+  }
+}
+
+// Very small screens (smartwatches, etc.)
+@media (max-width: 320px) {
+  .header-section {
+    .page-title {
+      font-size: 1.1rem;
+    }
+  }
+  
+  .stats-row .stat-card {
+    padding: 0.75rem;
+    
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+    }
+    
+    .stat-content h3 {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .plans-grid .plan-card {
+    .plan-header {
+      padding: 0.75rem;
+      
+      .plan-name {
+        font-size: 0.9rem;
+      }
+      
+      .plan-price .amount {
+        font-size: 1.75rem;
+      }
+    }
+    
+    .plan-features {
+      padding: 0.75rem;
+      
+      .feature-item {
+        font-size: 0.8rem;
+      }
+    }
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  .plan-card {
+    border-width: 3px;
+    
+    &.featured {
+      border-width: 4px;
+    }
+  }
+  
+  .stat-card {
+    border-width: 2px;
+  }
+}

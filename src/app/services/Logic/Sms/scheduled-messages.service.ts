@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ScheduledMessage } from '../../../interface/ScheduledMessage.interface';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ScheduledMessagesService {
-  private apiUrl = 'http://localhost:8080/api/scheduledmessages';
+  private apiUrl = `${environment.apiUrl}/scheduledmessages`;
 
   constructor(private http: HttpClient) { }
 
@@ -20,7 +21,10 @@ export class ScheduledMessagesService {
   }
 
   create(message: ScheduledMessage): Observable<ScheduledMessage> {
-    return this.http.post<ScheduledMessage>(this.apiUrl, message);
+    const payload = { ...message };
+    delete payload.id;
+    delete payload.version;
+    return this.http.post<ScheduledMessage>(`${this.apiUrl}/create`, payload);
   }
 
   update(id: number, message: ScheduledMessage): Observable<ScheduledMessage> {

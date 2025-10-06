@@ -1,42 +1,129 @@
-import { Component, EventEmitter, Input, Output, HostListener } from '@angular/core';
+import { Component, EventEmitter, Input, Output, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { AuthService } from '../services/Security/Auth.service';
+import { UserStateService } from '../services/user-state.service';
+import { Subscription } from 'rxjs';
+import { AccountValidationStatus } from '../interface/AccountValidationStatus.enum';
 
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss']
 })
-export class SidebarComponent {
-  @Input() isMobile = false; // Indica si el dispositivo está en modo móvil
+export class SidebarComponent implements OnInit, OnDestroy {
+  @Input() isMobile = false;
+  @Input() isClosed = false;
   @Output() toggle = new EventEmitter<boolean>();
+  @Output() close = new EventEmitter<void>();
 
-  isClosed = false; // Estado del sidebar
-  public username: string | null = localStorage.getItem('username');
+  public username: string | null = null;
+  public validationStatus: AccountValidationStatus | null = null;
+  public ValidationStatus = AccountValidationStatus; // Para usar en el template
+  private userStateSubscription: Subscription = new Subscription();
 
-  constructor(private authService: AuthService) {}
+  constructor(
+    private authService: AuthService,
+    private userStateService: UserStateService
+  ) {}
 
-  @HostListener('window:resize', [])
-  onResize() {
-    this.checkScreenSize(); // Actualiza el estado en función del tamaño de la pantalla
+  ngOnInit(): void {
+    // Suscribirse al estado del usuario
+    this.userStateSubscription = this.userStateService.userState$.subscribe(state => {
+      this.username = state.username;
+    });
+    
+    // Get account validation status
+    this.checkAccountValidation();
   }
 
-  checkScreenSize() {
-    const wasMobile = this.isMobile; // Guarda el estado previo
-    this.isMobile = window.innerWidth <= 768; // Define el modo móvil según el ancho
+  ngOnDestroy(): void {
+    // Limpiar suscripciones
+    this.userStateSubscription.unsubscribe();
+  }
 
-    // Solo cierra el sidebar si pasó de desktop a móvil
-    if (this.isMobile && !wasMobile) {
-      this.isClosed = true;
+  @HostListener('window:resize', [])
+  onResize(): void {
+    this.checkScreenSize();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    // Auto-close sidebar on mobile when clicking outside
+    if (this.isMobile && !this.isClosed) {
+      const target = event.target as HTMLElement;
+      const sidebar = document.querySelector('.sidebar');
+      
+      if (sidebar && !sidebar.contains(target)) {
+        this.close.emit();
+      }
     }
   }
 
-  toggleSidebar() {
-    this.isClosed = !this.isClosed; // Cambia el estado
-    this.toggle.emit(this.isClosed); // Emite el estado actualizado
+  checkScreenSize(): void {
+    const wasMobile = this.isMobile;
+    this.isMobile = window.innerWidth <= 768;
+
+    // Auto-close sidebar when switching to mobile
+    if (this.isMobile && !wasMobile && !this.isClosed) {
+      this.close.emit();
+    }
   }
 
-  logout() {
+  toggleSidebar(): void {
+    this.toggle.emit(!this.isClosed);
+  }
+
+  closeSidebar(): void {
+    this.close.emit();
+  }
+
+  logout(): void {
     this.authService.performLogout();
-    localStorage.clear();
+  }
+
+  checkAccountValidation(): void {
+    const validationStatusStr = localStorage.getItem('validationStatus');
+    
+    if (validationStatusStr && Object.values(AccountValidationStatus).includes(validationStatusStr as AccountValidationStatus)) {
+      this.validationStatus = validationStatusStr as AccountValidationStatus;
+    } else {
+      // Retrocompatibilidad con accountValidated
+      const accountValidatedStr = localStorage.getItem('accountValidated');
+      if (accountValidatedStr === 'true') {
+        this.validationStatus = AccountValidationStatus.APPROVED;
+      } else {
+        this.validationStatus = null;
+      }
+    }
+  }
+
+  isRestrictedRoute(route: string): boolean {
+    const restrictedRoutes = ['/dashboard/contacts', '/dashboard/sms', '/dashboard/scheduled-messages'];
+    return restrictedRoutes.includes(route);
+  }
+
+  isAccountApproved(): boolean {
+    return this.validationStatus === AccountValidationStatus.APPROVED;
+  }
+
+  getValidationMessage(): string {
+    switch (this.validationStatus) {
+      case AccountValidationStatus.PENDING:
+        return 'Verification pending review';
+      case AccountValidationStatus.REJECTED:
+        return 'Verification rejected - resubmit';
+      default:
+        return 'Upload ID to unlock features';
+    }
+  }
+
+  getValidationButtonText(): string {
+    switch (this.validationStatus) {
+      case AccountValidationStatus.PENDING:
+        return 'View Status';
+      case AccountValidationStatus.REJECTED:
+        return 'Resubmit Document';
+      default:
+        return 'Verify Now';
+    }
   }
 }

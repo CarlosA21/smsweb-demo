@@ -1,0 +1,26 @@
+# Configuración del proxy para la API (si la necesitas en desarrollo)
+RewriteEngine On
+
+# Proxy para redirigir las peticiones de la API (comentarlo si no se usa en producción)
+# RewriteRule ^api-proxy/(.*)$ http://98.80.167.209:8080/api/$1 [P,L]
+
+# Security headers necesarios para que Google Identity funcione correctamente
+# - Incluye los hosts de Google en script-src y connect-src
+# - Añade COOP/COEP relax para permitir postMessage/popups usados por la librería
+<IfModule mod_headers.c>
+		Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://apis.google.com https://accounts.google.com https://www.gstatic.com https://kit.fontawesome.com; connect-src 'self' https://accounts.google.com https://www.googleapis.com https://people.googleapis.com https://98.80.167.209:8443; img-src 'self' data: https://*.googleusercontent.com https://img1.wsimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-src https://accounts.google.com https://*.google.com; frame-ancestors 'self';"
+
+	# Permitir popups/postMessage (relajar COOP para compatibilidad con Google Identity)
+	Header set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+	Header set Cross-Origin-Embedder-Policy "unsafe-none"
+
+	# CORS (ajusta Access-Control-Allow-Origin al dominio de tu frontend si lo deseas)
+	Header always set Access-Control-Allow-Origin "*"
+	Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+	Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# SPA fallback: redirige rutas no encontradas al index.html para Angular
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]

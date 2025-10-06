@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
 import { ProfilesService } from '../services/Logic/Profile/profiles.service';
-import { BillingAddress } from '../interface/BillingAddress.interface';
+import { BillingAddress, UserResponse } from '../interface/Profile.interface';
+import { AccountValidationStatus } from '../interface/AccountValidationStatus.enum';
 import { BillingService } from '../services/Logic/Billing/billing.service';
+
 
 @Component({
   selector: 'app-profile',
@@ -12,17 +14,29 @@ export class ProfileComponent {
   // Variables para almacenar la información de facturación
   userId = localStorage.getItem('userId') || '';
   billingAddress: BillingAddress[] = [];
+  profileInfo!: UserResponse;  // 👈 será un solo objeto, no un array
   email = localStorage.getItem('username') || '';
   mfaMessage: string = '';
   mfaSuccess: boolean = false;
   qrCodeImage: string = ''; // Variable para almacenar la URL de la imagen QR
   isLoading: boolean = false; // Variable para controlar el estado de carga
-showModal: any;
+  showModal: any;
+
+  // Validation image upload properties
+  selectedValidationFile: File | null = null;
+  validationImagePreview: string | null = null;
+  uploadMessage: string = '';
+  uploadSuccess: boolean = false;
+  isUploadingImage: boolean = false;
+
+  // Enum for template access
+  ValidationStatus = AccountValidationStatus;
 
   constructor(private profiles: ProfilesService, private billing: BillingService) { }
 
   ngOnInit() {
     this.loadBillingInfo();
+    this.loadUserProfile();
   }
 
   loadBillingInfo() {
@@ -32,6 +46,16 @@ showModal: any;
       },
       (error: any) => {
         console.error('Error loading billing information:', error);
+      }
+    );
+  }
+  loadUserProfile() {
+    this.profiles.loadUserProfile().subscribe(
+      (data: any) => {
+        this.profileInfo = data as UserResponse; // Asegúrate de que el tipo sea correcto
+      },
+      (error: any) => {
+        console.error('Error loading user profile:', error);
       }
     );
   }
@@ -78,6 +102,296 @@ showModal: any;
       modal.style.display = 'none'; // Oculta el modal
       modal.classList.remove('show'); // Elimina la clase de estilos adicionales
     }
+  }
+
+  // Handle file selection for validation image
+  onValidationFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      const file = input.files[0];
+      
+      // Validate file type
+      const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+      if (!validTypes.includes(file.type)) {
+        this.uploadMessage = 'Please select a valid image file (JPEG, JPG, PNG, or GIF).';
+        this.uploadSuccess = false;
+        return;
+      }
+
+      // Validate file size (max 5MB)
+      const maxSize = 5 * 1024 * 1024; // 5MB
+      if (file.size > maxSize) {
+        this.uploadMessage = 'File size must not exceed 5MB.';
+        this.uploadSuccess = false;
+        return;
+      }
+
+      this.selectedValidationFile = file;
+
+      // Create preview
+      const reader = new FileReader();
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        this.validationImagePreview = e.target?.result as string;
+      };
+      reader.readAsDataURL(file);
+
+      // Clear any previous messages
+      this.uploadMessage = '';
+      this.uploadSuccess = false;
+    }
+  }
+
+  // Upload validation image
+  uploadValidationImage(): void {
+    if (!this.selectedValidationFile) {
+      this.uploadMessage = 'Please select a file first.';
+      this.uploadSuccess = false;
+      return;
+    }
+
+    this.isUploadingImage = true;
+    this.uploadMessage = '';
+
+    this.profiles.uploadValidationImage(this.selectedValidationFile).subscribe({
+      next: (response: any) => {
+        this.uploadMessage = response.message || 'Validation image uploaded successfully!';
+        this.uploadSuccess = true;
+        this.isUploadingImage = false;
+
+        // Update profile info with new data
+        if (this.profileInfo) {
+          this.profileInfo.validationImageName = response.imageName;
+          this.profileInfo.accountValidated = response.accountValidated;
+          this.profileInfo.validationStatus = response.validationStatus || AccountValidationStatus.PENDING;
+        }
+
+        // Update localStorage with new validation status
+        if (typeof response.accountValidated !== 'undefined') {
+          localStorage.setItem('accountValidated', response.accountValidated.toString());
+        }
+        if (response.validationStatus) {
+          localStorage.setItem('validationStatus', response.validationStatus);
+        }
+
+        // Reload profile to get updated information
+        this.loadUserProfile();
+
+        // Clear the file selection and preview after successful upload
+        setTimeout(() => {
+          this.selectedValidationFile = null;
+          this.validationImagePreview = null;
+          this.uploadMessage = '';
+        }, 3000);
+      },
+      error: (error: any) => {
+        console.error('Error uploading validation image:', error);
+        
+        let errorMessage = 'Failed to upload validation image. Please try again.';
+        
+        // Handle specific error cases
+        if (error.status === 400) {
+          errorMessage = error.error?.error || error.error?.message || 'Invalid file or request.';
+        } else if (error.status === 401) {
+          errorMessage = 'Authentication required. Please log in again.';
+        } else if (error.status === 413) {
+          errorMessage = 'File is too large. Maximum size is 5MB.';
+        } else if (error.status === 415) {
+          errorMessage = 'Unsupported file type. Please use JPEG, JPG, PNG, or GIF.';
+        } else if (error.error?.error) {
+          errorMessage = error.error.error;
+        } else if (error.error?.message) {
+          errorMessage = error.error.message;
+        } else if (error.message) {
+          errorMessage = error.message;
+        }
+        
+        this.uploadMessage = errorMessage;
+        this.uploadSuccess = false;
+        this.isUploadingImage = false;
+      }
+    });
+  }
+
+  // Get validation status label
+  getValidationStatusLabel(): string {
+    // Check validationStatus first
+    if (this.profileInfo?.validationStatus) {
+      switch (this.profileInfo.validationStatus) {
+        case AccountValidationStatus.PENDING:
+        case 'PENDING':
+          return 'Pending Review';
+        case AccountValidationStatus.APPROVED:
+        case 'APPROVED':
+          return 'Verified';
+        case AccountValidationStatus.REJECTED:
+        case 'REJECTED':
+          return 'Rejected';
+        default:
+          return 'Unknown';
+      }
+    }
+
+    // Fallback to accountValidated
+    if (this.profileInfo?.accountValidated) {
+      if (typeof this.profileInfo.accountValidated === 'string') {
+        switch (this.profileInfo.accountValidated) {
+          case 'PENDING':
+            return 'Pending Review';
+          case 'APPROVED':
+            return 'Verified';
+          case 'REJECTED':
+            return 'Rejected';
+          default:
+            return 'Unknown';
+        }
+      } else if (this.profileInfo.accountValidated === true) {
+        return 'Verified';
+      }
+    }
+
+    return 'Not Verified';
+  }
+
+  // Get validation status class
+  getValidationStatusClass(): string {
+    // Check validationStatus first
+    if (this.profileInfo?.validationStatus) {
+      switch (this.profileInfo.validationStatus) {
+        case AccountValidationStatus.PENDING:
+        case 'PENDING':
+          return 'bg-warning';
+        case AccountValidationStatus.APPROVED:
+        case 'APPROVED':
+          return 'bg-success';
+        case AccountValidationStatus.REJECTED:
+        case 'REJECTED':
+          return 'bg-danger';
+        default:
+          return 'bg-secondary';
+      }
+    }
+
+    // Fallback to accountValidated
+    if (this.profileInfo?.accountValidated) {
+      if (typeof this.profileInfo.accountValidated === 'string') {
+        switch (this.profileInfo.accountValidated) {
+          case 'PENDING':
+            return 'bg-warning';
+          case 'APPROVED':
+            return 'bg-success';
+          case 'REJECTED':
+            return 'bg-danger';
+          default:
+            return 'bg-secondary';
+        }
+      } else if (this.profileInfo.accountValidated === true) {
+        return 'bg-success';
+      }
+    }
+
+    return 'bg-secondary';
+  }
+
+  // Get validation status icon
+  getValidationStatusIcon(): string {
+    // Check validationStatus first
+    if (this.profileInfo?.validationStatus) {
+      switch (this.profileInfo.validationStatus) {
+        case AccountValidationStatus.PENDING:
+        case 'PENDING':
+          return 'bi-clock';
+        case AccountValidationStatus.APPROVED:
+        case 'APPROVED':
+          return 'bi-check-circle';
+        case AccountValidationStatus.REJECTED:
+        case 'REJECTED':
+          return 'bi-x-circle';
+        default:
+          return 'bi-question-circle';
+      }
+    }
+
+    // Fallback to accountValidated
+    if (this.profileInfo?.accountValidated) {
+      if (typeof this.profileInfo.accountValidated === 'string') {
+        switch (this.profileInfo.accountValidated) {
+          case 'PENDING':
+            return 'bi-clock';
+          case 'APPROVED':
+            return 'bi-check-circle';
+          case 'REJECTED':
+            return 'bi-x-circle';
+          default:
+            return 'bi-question-circle';
+        }
+      } else if (this.profileInfo.accountValidated === true) {
+        return 'bi-check-circle';
+      }
+    }
+
+    return 'bi-x-circle';
+  }
+
+  // Cancel file selection
+  cancelValidationImage(): void {
+    this.selectedValidationFile = null;
+    this.validationImagePreview = null;
+    this.uploadMessage = '';
+    this.uploadSuccess = false;
+  }
+
+  // Check if user can upload validation images
+  canUploadValidationImage(): boolean {
+    // Get validation status from accountValidated or validationStatus
+    let validationStatus = this.profileInfo?.validationStatus;
+    
+    // If no validationStatus, check accountValidated
+    if (!validationStatus && this.profileInfo?.accountValidated) {
+      if (typeof this.profileInfo.accountValidated === 'string') {
+        validationStatus = this.profileInfo.accountValidated;
+      } else if (this.profileInfo.accountValidated === true) {
+        validationStatus = AccountValidationStatus.APPROVED;
+      }
+    }
+    
+    // Don't allow upload if already approved
+    if (validationStatus === AccountValidationStatus.APPROVED || validationStatus === 'APPROVED') {
+      return false;
+    }
+    
+    // Don't allow upload if pending and already has an image uploaded
+    if ((validationStatus === AccountValidationStatus.PENDING || validationStatus === 'PENDING') && 
+        this.profileInfo?.validationImageName) {
+      return false;
+    }
+    
+    return true;
+  }
+
+  // Get upload disabled message
+  getUploadDisabledMessage(): string {
+    // Get validation status from accountValidated or validationStatus
+    let validationStatus = this.profileInfo?.validationStatus;
+    
+    // If no validationStatus, check accountValidated
+    if (!validationStatus && this.profileInfo?.accountValidated) {
+      if (typeof this.profileInfo.accountValidated === 'string') {
+        validationStatus = this.profileInfo.accountValidated;
+      } else if (this.profileInfo.accountValidated === true) {
+        validationStatus = AccountValidationStatus.APPROVED;
+      }
+    }
+    
+    if (validationStatus === AccountValidationStatus.APPROVED || validationStatus === 'APPROVED') {
+      return 'Your account is already verified. No additional documents needed.';
+    }
+    
+    if ((validationStatus === AccountValidationStatus.PENDING || validationStatus === 'PENDING') && 
+        this.profileInfo?.validationImageName) {
+      return 'Your document is being reviewed. Please wait for the verification result.';
+    }
+    
+    return '';
   }
 }
 

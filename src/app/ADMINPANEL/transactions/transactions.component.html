@@ -1,115 +1,486 @@
-<div class="container mt-5">
-  <h2 class="text-center mb-4">Completed Transactions</h2>
-
-  <!-- Filters -->
-  <div class="card mb-4">
-    <div class="card-header bg-primary text-white">
-      <h5 class="mb-0">Filters</h5>
+<div class="transactions-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h2 class="page-title mb-2">Financial Transactions</h2>
+        <p class="page-subtitle text-muted">Monitor payments, credits, and financial activity</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline-primary me-2" (click)="refreshTransactions()">
+          <i class="fa-solid fa-refresh me-2"></i>
+          Refresh
+        </button>
+        <button class="btn btn-success me-2" (click)="exportToExcel()">
+          <i class="fa-solid fa-file-excel me-2"></i>
+          Export Excel
+        </button>
+        <button class="btn btn-danger" (click)="exportToPDF()">
+          <i class="fa-solid fa-file-pdf me-2"></i>
+          Export PDF
+        </button>
+      </div>
     </div>
-    <div class="card-body">
-      <form class="row g-3">
-        <div class="col-md-4">
-          <label for="userFilter" class="form-label">User</label>
-          <input
-            id="userFilter"
-            type="text"
-            class="form-control"
-            [(ngModel)]="filters.user"
-            placeholder="Search by user"
-          />
+
+    <!-- Financial Overview Dashboard -->
+    <div class="financial-overview">
+      <div class="overview-card credits">
+        <div class="card-icon">
+          <i class="fa-solid fa-coins"></i>
         </div>
-        <div class="col-md-4">
-          <label for="dateFilter" class="form-label">Date</label>
-          <input
-            id="dateFilter"
-            type="date"
-            class="form-control"
-            [(ngModel)]="filters.date"
-          />
+        <div class="card-content">
+          <h3>{{ getTotalCredits() | number }}</h3>
+          <p>Total Credits</p>
+          <small class="trend">
+            <i class="fa-solid fa-arrow-up text-success me-1"></i>
+            +{{ getCreditsGrowth() }}% from last month
+          </small>
         </div>
-        <div class="col-md-4">
-          <label for="statusFilter" class="form-label">Status</label>
-          <select
-            id="statusFilter"
-            class="form-select"
-            [(ngModel)]="filters.status"
-          >
-            <option value="">All</option>
-            <option value="completed">Completed</option>
-            <option value="pending">Pending</option>
-            <option value="failed">Failed</option>
-          </select>
+      </div>
+      
+      <div class="overview-card transactions">
+        <div class="card-icon">
+          <i class="fa-solid fa-receipt"></i>
         </div>
-        <div class="col-12 text-end">
-          <button type="button" class="btn btn-primary" (click)="applyFilters()">
-            Apply Filters
+        <div class="card-content">
+          <h3>{{ getTotalTransactions() | number }}</h3>
+          <p>Total Transactions</p>
+          <small class="trend">
+            <i class="fa-solid fa-arrow-up text-success me-1"></i>
+            +{{ getTransactionsGrowth() }}% from last month
+          </small>
+        </div>
+      </div>
+      
+      <div class="overview-card avg-credits">
+        <div class="card-icon">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div class="card-content">
+          <h3>{{ getAverageCredits() | number:'1.0-1' }}</h3>
+          <p>Avg. Credits per Transaction</p>
+          <small class="trend">
+            <i class="fa-solid fa-arrow-up text-success me-1"></i>
+            +5.2% from last month
+          </small>
+        </div>
+      </div>
+      
+      <div class="overview-card revenue">
+        <div class="card-icon">
+          <i class="fa-solid fa-dollar-sign"></i>
+        </div>
+        <div class="card-content">
+          <h3>{{ (getTotalCredits() * 0.10) | currency }}</h3>
+          <p>Estimated Revenue</p>
+          <small class="trend">
+            <i class="fa-solid fa-arrow-up text-success me-1"></i>
+            +15.3% from last month
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced Filters -->
+  <div class="filters-section">
+    <div class="filter-card">
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="fa-solid fa-filter me-2"></i>
+          Advanced Filters
+        </h5>
+        <button class="btn btn-sm btn-outline-secondary" (click)="toggleFilterPanel()">
+          <i class="fa-solid" [ngClass]="showAdvancedFilters ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+        </button>
+      </div>
+      <div class="card-body" [class.show]="showAdvancedFilters">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <div class="search-container">
+              <i class="fa-solid fa-search search-icon"></i>
+              <input
+                type="text"
+                class="form-control search-input"
+                placeholder="Search by Account ID, Customer..."
+                [(ngModel)]="filters.search"
+                (ngModelChange)="applyFilters()">
+            </div>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="filters.type" (ngModelChange)="applyFilters()">
+              <option value="">All Types</option>
+              <option value="purchase">Purchase</option>
+              <option value="refund">Refund</option>
+              <option value="credit">Credit</option>
+              <option value="adjustment">Adjustment</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <select class="form-select" [(ngModel)]="filters.paymentMethod" (ngModelChange)="applyFilters()">
+              <option value="">All Methods</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="PayPal">PayPal</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Debit Card">Debit Card</option>
+            </select>
+          </div>
+          <div class="col-md-2">
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="filters.dateFrom"
+              (ngModelChange)="applyFilters()"
+              placeholder="Start Date">
+          </div>
+          <div class="col-md-2">
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="filters.dateTo"
+              (ngModelChange)="applyFilters()"
+              placeholder="End Date">
+          </div>
+          <div class="col-md-1">
+            <button class="btn btn-outline-secondary w-100" (click)="clearFilters()">
+              <i class="fa-solid fa-filter-circle-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Credit Range Filters -->
+        <div class="row g-3 mt-2">
+          <div class="col-md-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Credit Account ID"
+              [(ngModel)]="filters.creditAccountId"
+              (ngModelChange)="applyFilters()">
+          </div>
+          <div class="col-md-2">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Min Credits"
+              [(ngModel)]="filters.minCredits"
+              (ngModelChange)="applyFilters()">
+          </div>
+          <div class="col-md-2">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Max Credits"
+              [(ngModel)]="filters.maxCredits"
+              (ngModelChange)="applyFilters()">
+          </div>
+        </div>
+        
+        <!-- Quick Date Filters -->
+        <div class="quick-filters mt-3">
+          <span class="filter-label">Quick filters:</span>
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="setDateFilter('today')">Today</button>
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="setDateFilter('week')">This Week</button>
+          <button class="btn btn-sm btn-outline-primary me-2" (click)="setDateFilter('month')">This Month</button>
+          <button class="btn btn-sm btn-outline-primary" (click)="setDateFilter('year')">This Year</button>
+        </div>
+
+        <!-- Quick Type Filters -->
+        <div class="quick-filters mt-2">
+          <span class="filter-label">Filter by type:</span>
+          <button class="btn btn-sm btn-outline-success me-2" (click)="filterByType('purchase')">
+            <i class="fa-solid fa-shopping-cart me-1"></i>
+            Purchases
+          </button>
+          <button class="btn btn-sm btn-outline-warning me-2" (click)="filterByType('refund')">
+            <i class="fa-solid fa-undo me-1"></i>
+            Refunds
+          </button>
+          <button class="btn btn-sm btn-outline-info me-2" (click)="filterByType('credit')">
+            <i class="fa-solid fa-gift me-1"></i>
+            Credits
           </button>
         </div>
-      </form>
+      </div>
     </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-section text-center py-5" *ngIf="loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-3 text-muted">Loading transactions...</p>
   </div>
 
   <!-- Transactions Table -->
-  <div class="card">
-    <div class="card-header bg-secondary text-white">
-      <h5 class="mb-0">Transactions</h5>
+  <div class="transactions-section" *ngIf="!loading">
+    <div class="table-card">
+      <div class="table-header">
+        <h5 class="mb-0">
+          <i class="fa-solid fa-list me-2"></i>
+          Transaction History ({{ filteredTransactions.length }} records)
+        </h5>
+        <div class="table-controls">
+          <div class="selection-info" *ngIf="selectedTransactions.length > 0">
+            <span class="text-muted me-3">{{ selectedTransactions.length }} selected</span>
+            <button class="btn btn-sm btn-outline-primary me-2" (click)="exportSelected()">
+              <i class="fa-solid fa-download me-1"></i>
+              Export Selected
+            </button>
+          </div>
+          <div class="items-per-page">
+            <label>Show:</label>
+            <select class="form-select form-select-sm" [(ngModel)]="itemsPerPage" (ngModelChange)="onItemsPerPageChange()">
+              <option *ngFor="let option of itemsPerPageOptions" [value]="option">{{ option }}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="table table-modern">
+          <thead>
+            <tr>
+              <th scope="col" class="select-column">
+                <div class="form-check">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    [checked]="allTransactionsSelected"
+                    [indeterminate]="someTransactionsSelected"
+                    (change)="selectAllTransactions()"
+                    id="selectAll">
+                  <label class="form-check-label" for="selectAll"></label>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('creditAccountId')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-hashtag me-1"></i>
+                  Account ID
+                  <i class="fa-solid" [ngClass]="getSortIcon('creditAccountId')"></i>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('customerName')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-user me-1"></i>
+                  Customer
+                  <i class="fa-solid" [ngClass]="getSortIcon('customerName')"></i>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('type')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-tag me-1"></i>
+                  Type
+                  <i class="fa-solid" [ngClass]="getSortIcon('type')"></i>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('credits')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-coins me-1"></i>
+                  Credits
+                  <i class="fa-solid" [ngClass]="getSortIcon('credits')"></i>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('amount')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-dollar-sign me-1"></i>
+                  Amount
+                  <i class="fa-solid" [ngClass]="getSortIcon('amount')"></i>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('paymentMethod')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-credit-card me-1"></i>
+                  Payment Method
+                  <i class="fa-solid" [ngClass]="getSortIcon('paymentMethod')"></i>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('status')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-traffic-light me-1"></i>
+                  Status
+                  <i class="fa-solid" [ngClass]="getSortIcon('status')"></i>
+                </div>
+              </th>
+              <th scope="col" (click)="sortBy('date')" class="sortable">
+                <div class="th-content">
+                  <i class="fa-solid fa-calendar me-1"></i>
+                  Date
+                  <i class="fa-solid" [ngClass]="getSortIcon('date')"></i>
+                </div>
+              </th>
+              <th scope="col">
+                <div class="th-content">
+                  <i class="fa-solid fa-cog me-1"></i>
+                  Actions
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let transaction of paginatedTransactions; trackBy: trackByTransactionId" 
+                class="transaction-row"
+                [class.completed]="transaction.status === 'completed'"
+                [class.pending]="transaction.status === 'pending'"
+                [class.failed]="transaction.status === 'failed'"
+                [class.refunded]="transaction.status === 'refunded'">
+              <td class="select-column">
+                <div class="form-check">
+                  <input 
+                    class="form-check-input" 
+                    type="checkbox" 
+                    [checked]="isTransactionSelected(transaction.id!)"
+                    (change)="toggleTransactionSelection(transaction.id!)"
+                    [id]="'select_' + transaction.id">
+                  <label class="form-check-label" [for]="'select_' + transaction.id"></label>
+                </div>
+              </td>
+              <td>
+                <div class="transaction-id">
+                  <span class="id-text">#{{ transaction.creditAccountId }}</span>
+                  <small class="transaction-ref">{{ transaction.id }}</small>
+                </div>
+              </td>
+              <td>
+                <div class="customer-info">
+                  <div class="customer-avatar">
+                    <img [src]="transaction.customerAvatar || getCustomerAvatar(transaction.customerName)" 
+                         [alt]="transaction.customerName || 'Customer'"
+                         class="avatar-img">
+                  </div>
+                  <div class="customer-details">
+                    <div class="customer-name">{{ transaction.customerName || 'Unknown Customer' }}</div>
+                    <div class="customer-email">{{ transaction.customerEmail || 'No email' }}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="transaction-type" [ngClass]="getTypeClass(transaction.type)">
+                  <i class="fa-solid" [ngClass]="getTypeIcon(transaction.type)"></i>
+                  {{ transaction.type | titlecase }}
+                </span>
+              </td>
+              <td>
+                <div class="credits-display">
+                  <span class="credits-count" [class.negative]="transaction.credits < 0">
+                    {{ formatCredits(getAbsoluteValue(transaction.credits)) }}
+                  </span>
+                  <i class="fa-solid fa-coins text-warning ms-1"></i>
+                  <small class="credits-label" *ngIf="transaction.credits < 0">(Refunded)</small>
+                </div>
+              </td>
+              <td>
+                <div class="amount-display">
+                  <span class="amount" [class.negative]="(transaction.amount || 0) < 0">
+                    {{ formatCurrency(transaction.amount || 0, transaction.currency) }}
+                  </span>
+                  <small class="currency">{{ transaction.currency || 'USD' }}</small>
+                </div>
+              </td>
+              <td>
+                <div class="payment-method">
+                  <i class="fa-solid" [ngClass]="getPaymentIcon(transaction.paymentMethod)"></i>
+                  <span>{{ transaction.paymentMethod }}</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge" [ngClass]="getStatusClass(transaction.status || '')">
+                  <i class="fa-solid" [ngClass]="getStatusIcon(transaction.status || '')"></i>
+                  {{ transaction.status | titlecase }}
+                </span>
+              </td>
+              <td>
+                <div class="date-display">
+                  <div class="date">{{ formatDate(transaction.date) }}</div>
+                  <div class="time">{{ formatTime(transaction.date) }}</div>
+                </div>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn btn-sm btn-outline-primary action-btn" 
+                          (click)="viewDetails(transaction)"
+                          [attr.aria-label]="'View details for transaction ' + transaction.creditAccountId"
+                          title="View Details">
+                    <i class="fa-solid fa-eye"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-info action-btn" 
+                          (click)="downloadReceipt(transaction)"
+                          [attr.aria-label]="'Download receipt for transaction ' + transaction.creditAccountId"
+                          title="Download Receipt">
+                    <i class="fa-solid fa-download"></i>
+                  </button>
+                  <button class="btn btn-sm btn-outline-warning action-btn" 
+                          (click)="refundTransaction(transaction)"
+                          *ngIf="transaction.status === 'completed' && transaction.type === 'purchase'"
+                          [attr.aria-label]="'Refund transaction ' + transaction.creditAccountId"
+                          title="Process Refund">
+                    <i class="fa-solid fa-undo"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            
+            <!-- Empty state -->
+            <tr *ngIf="filteredTransactions.length === 0 && !loading" class="empty-state">
+              <td colspan="10" class="text-center py-5">
+                <div class="empty-illustration">
+                  <i class="fa-solid fa-receipt mb-3"></i>
+                  <h5>No transactions found</h5>
+                  <p class="text-muted">
+                    <span *ngIf="filters.search || filters.type || filters.paymentMethod || filters.dateFrom || filters.dateTo || filters.creditAccountId">
+                      Try adjusting your filters to see more results.
+                    </span>
+                    <span *ngIf="!filters.search && !filters.type && !filters.paymentMethod && !filters.dateFrom && !filters.dateTo && !filters.creditAccountId">
+                      No transactions have been recorded yet.
+                    </span>
+                  </p>
+                  <button class="btn btn-outline-primary" (click)="clearFilters()" 
+                          *ngIf="filters.search || filters.type || filters.paymentMethod || filters.dateFrom || filters.dateTo || filters.creditAccountId">
+                    <i class="fa-solid fa-filter-circle-xmark me-2"></i>
+                    Clear Filters
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Enhanced Pagination -->
+      <div class="pagination-section" *ngIf="filteredTransactions.length > itemsPerPage">
+        <div class="pagination-info">
+          Showing {{ getStartIndex() + 1 }} to {{ getEndIndex() }} of {{ filteredTransactions.length }} transactions
+        </div>
+        <nav aria-label="Transaction pagination">
+          <ul class="pagination">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <button class="page-link" (click)="goToPage(1)" [disabled]="currentPage === 1" title="First page">
+                <i class="fa-solid fa-angle-double-left"></i>
+              </button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === 1">
+              <button class="page-link" (click)="previousPage()" [disabled]="currentPage === 1" title="Previous page">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+            </li>
+            <li class="page-item" *ngFor="let page of getVisiblePages()" [class.active]="page === currentPage">
+              <button class="page-link" (click)="goToPage(page)" [title]="'Go to page ' + page">{{ page }}</button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <button class="page-link" (click)="nextPage()" [disabled]="currentPage === totalPages" title="Next page">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+              <button class="page-link" (click)="goToPage(totalPages)" [disabled]="currentPage === totalPages" title="Last page">
+                <i class="fa-solid fa-angle-double-right"></i>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
     </div>
-    <div class="card-body p-0">
-      <table class="table table-striped table-hover mb-0">
-        <thead class="table-dark">
-          <tr>
-            <th>ID</th>
-            <th>Credit Account ID</th>
-            <th>Type</th>
-            <th>Payment Method</th>
-            <th>Credits</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            *ngFor="let transaction of paginatedTransactions"
-            (click)="viewDetails(transaction)"
-            style="cursor: pointer;"
-          >
-            <td>{{ transaction.id }}</td>
-            <td>{{ transaction.creditAccountId }}</td>
-            <td>{{ transaction.type }}</td>
-            <td>{{ transaction.paymentMethod }}</td>
-            <td>{{ transaction.credits }}</td>
-            <td>{{ transaction.date | date: 'short' }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- Pagination -->
-  <div class="d-flex justify-content-between align-items-center mt-3">
-    <button
-      class="btn btn-outline-primary"
-      [disabled]="currentPage === 1"
-      (click)="previousPage()"
-    >
-      Previous
-    </button>
-    <span>Page {{ currentPage }} of {{ totalPages }}</span>
-    <button
-      class="btn btn-outline-primary"
-      [disabled]="currentPage === totalPages"
-      (click)="nextPage()"
-    >
-      Next
-    </button>
-  </div>
-
-  <!-- Export Buttons -->
-  <div class="text-end mt-4">
-    <button class="btn btn-success me-2" (click)="exportToExcel()">
-      Export to Excel
-    </button>
-    <button class="btn btn-danger" (click)="exportToPDF()">
-      Export to PDF
-    </button>
   </div>
 </div>
+

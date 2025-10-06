@@ -1,0 +1,208 @@
+/* Admin Main Panel Responsive Styles */
+.main-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  position: relative;
+  overflow-x: hidden;
+  
+  /* Sidebar Container */
+  app-sidebar-admin {
+    flex-shrink: 0;
+    z-index: 100;
+    transition: all 0.3s ease;
+  }
+  
+  /* Main Content Area */
+  .content {
+    flex: 1;
+    min-width: 0; /* Prevent flex item from overflowing */
+    background: transparent;
+    transition: all 0.3s ease;
+    padding: 1rem;
+    overflow-x: auto;
+    margin-left: 250px; /* Default sidebar width */
+    
+    /* Content Animation */
+    &.fade-enter {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    &.fade-enter-active {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    
+    /* Router Outlet Styling */
+    router-outlet + * {
+      animation: slideInFromRight 0.3s ease-out;
+    }
+    
+    /* Sidebar closed state adjustment */
+    &.sidebar-closed {
+      margin-left: 80px;
+    }
+    
+    /* Mobile content adjustments */
+    &.mobile-content {
+      margin-left: 0;
+      padding: 1rem; /* Increased top padding for mobile header */
+      width: 100%;
+    }
+  }
+}
+
+/* Keyframes for animations */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Tablet Responsive Design */
+@media (max-width: 1024px) {
+  .main-container {
+    .content {
+      padding: 0.75rem;
+      margin-left: 220px;
+      
+      &.sidebar-closed {
+        margin-left: 70px;
+      }
+    }
+  }
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+  .main-container {
+    flex-direction: column;
+    padding-top: 60px; /* Space for mobile header */
+    
+    .content {
+      margin-left: 0 !important; /* Override all sidebar margins on mobile */
+      padding: 0.5rem;
+      width: 100%;
+      min-height: calc(100vh - 60px); /* Account for mobile header */
+      padding-top: 1rem;
+      
+      /* Ensure content doesn't overflow on mobile */
+      & > * {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+    }
+    
+    /* Mobile overlay when sidebar is open */
+    &.sidebar-open .content {
+      overflow: hidden;
+    }
+  }
+}
+
+/* Small Mobile Responsive Design */
+@media (max-width: 480px) {
+  .main-container {
+    padding-top: 60px;
+    
+    .content {
+      padding: 0.25rem;
+      padding-top: 1rem;
+      min-height: calc(100vh - 60px);
+      
+      /* Ensure content doesn't overflow on very small screens */
+      & > * {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+    }
+  }
+}
+
+/* Landscape orientation adjustments */
+@media (max-width: 1024px) and (orientation: landscape) {
+  .main-container {
+    .content {
+      margin-left: 200px;
+      
+      &.sidebar-closed {
+        margin-left: 65px;
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .main-container {
+    padding-top: 60px;
+    
+    .content {
+      margin-left: 0 !important;
+      padding: 0.25rem 0.5rem;
+      padding-top: 1rem;
+      min-height: calc(100vh - 60px);
+    }
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .main-container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    
+    .content {
+      color: #ecf0f1;
+    }
+  }
+}
+
+/* High DPI / Retina Display Support */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .main-container {
+    .content {
+      /* Ensure crisp rendering on high DPI displays */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  }
+}
+
+/* Print Styles */
+@media print {
+  .main-container {
+    app-sidebar-admin {
+      display: none;
+    }
+    
+    .content {
+      margin: 0 !important;
+      padding: 0;
+      background: white;
+      color: black;
+    }
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .main-container,
+  .content,
+  app-sidebar-admin {
+    transition: none;
+    animation: none;
+  }
+  
+  @keyframes slideInFromRight {
+    from, to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

@@ -1,55 +1,68 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PaymentService } from '../services/Logic/Payment/payment.service';
 import { ChartData, ChartOptions } from 'chart.js';
 import { HorisenSmsService } from '../services/Logic/Sms/horisen-sms.service';
-
 
 @Component({
   selector: 'app-quickaccess',
   templateUrl: './quickaccess.component.html',
   styleUrls: ['./quickaccess.component.scss']
 })
-export class QuickaccessComponent {
-
+export class QuickaccessComponent implements OnInit {
 
   messages: any[] = [];
+  creditBalance = 0;
 
   chartData: ChartData<'pie'> = {
-    labels: ['Success', 'Failed'],
+    labels: ['Successful', 'Failed', 'Pending'],
     datasets: [
       {
-        data: [0, 0],
-        backgroundColor: ['#4caf50', '#f44336']
+        data: [0, 0, 0],
+        backgroundColor: ['#007bff', '#dc3545', '#ffc107'],
+        borderWidth: 0,
+        hoverOffset: 4
       }
     ]
   };
+
   chartOptions: ChartOptions<'pie'> = {
     responsive: true,
+    maintainAspectRatio: false,
     plugins: {
       legend: {
-        position: 'top',
+        display: false // We'll use custom legend
       },
       tooltip: {
         callbacks: {
-          label: function (context) {
-            return `${context.label}: ${context.raw}`;
+          label: (context) => {
+            const total = context.dataset.data.reduce((a: number, b: number) => a + b, 0);
+            const percentage = Math.round((context.raw as number / total) * 100);
+            return `${context.label}: ${context.raw} (${percentage}%)`;
           }
         }
       }
     }
   };
-  creditBalance = 0;
-  constructor(private paymentService: PaymentService, private smsService: HorisenSmsService) { } 
 
-  ngOnInit() {
-         
+  constructor(
+    private paymentService: PaymentService, 
+    private smsService: HorisenSmsService
+  ) { } 
+
+  ngOnInit(): void {
     this.loadCredits();
     this.loadReports();
-
   }
 
+  getCurrentTime(): string {
+    return new Date().toLocaleString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+  }
 
-  loadCredits() {
+  loadCredits(): void {
     this.paymentService.getCreditBalance().subscribe(
       (credits) => {
         this.creditBalance = credits;
@@ -60,7 +73,8 @@ export class QuickaccessComponent {
       }
     );
   }
-  loadReports() {
+
+  loadReports(): void {
     this.smsService.loadMessages().subscribe(
       messages => {
         this.messages = messages;
@@ -73,9 +87,11 @@ export class QuickaccessComponent {
     );
   }
 
-  updateChartData() {
+  updateChartData(): void {
     const successCount = this.messages.filter(msg => msg.status === 'success').length;
     const failedCount = this.messages.filter(msg => msg.status === 'failed').length;
-    this.chartData.datasets[0].data = [successCount, failedCount];
+    const pendingCount = this.messages.filter(msg => msg.status === 'pending').length;
+    
+    this.chartData.datasets[0].data = [successCount, failedCount, pendingCount];
   }
 }

@@ -1,9 +1,22 @@
-<div class="main-container" >
+<div class="main-container admin-panel" [class.sidebar-open]="isMobileSidebarOpen">
+    <!-- Mobile Header (only visible on mobile) -->
+    <app-mobile-header 
+        [isMobileMenuOpen]="isMobileSidebarOpen"
+        (sidebarToggled)="onMobileSidebarToggled($event)">
+    </app-mobile-header>
+    
     <!-- Sidebar -->
-    <app-sidebar-admin></app-sidebar-admin> <!-- Asegúrate de tener un componente de barra lateral -->
+    <app-sidebar-admin 
+        [mobileMenuOpen]="isMobileSidebarOpen"
+        (sidebarToggled)="onSidebarToggled($event)"
+        (mobileMenuToggled)="onMobileSidebarToggled($event)">
+    </app-sidebar-admin>
 
     <!-- Main Content -->
-    <div class="content" [@fadeAnimation]>
+    <div class="content" 
+         [@fadeAnimation]
+         [class.sidebar-closed]="isSidebarClosed"
+         [class.mobile-content]="isMobileView">
         <!-- Router Outlet for Child Routes -->
         <router-outlet></router-outlet>
     </div>

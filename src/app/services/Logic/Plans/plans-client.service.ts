@@ -4,6 +4,7 @@ import { PlanResponse } from 'src/app/interface/plans.interface';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
 
 
 @Injectable({
@@ -12,7 +13,7 @@ import { tap } from 'rxjs/operators';
 export class PlansClientService {
 Plans: PlanResponse[] = [];
 
-  private apiUrl = 'http://localhost:8080/api/plans';
+  private apiUrl = `${environment.apiUrl}/plans`;
 
 
   constructor(private http: HttpClient, private router: Router) { }

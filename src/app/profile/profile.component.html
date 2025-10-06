@@ -12,43 +12,45 @@
         </div>
     </div>
 
-    <!-- User ID -->
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body d-flex align-items-center">
-            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width:48px;height:48px;">
+   <!-- User ID -->
+            <div class="card shadow-sm border-0 mb-4" *ngIf="profileInfo">
+            <div class="card-body d-flex align-items-center">
+                <div
+                class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                style="width:48px;height:48px;"
+                >
                 <i class="bi bi-person fs-3"></i>
-            </div>
-            <div>
+                </div>
+                <div>
                 <div class="fw-bold text-uppercase small text-muted">User ID</div>
-                <div class="fs-5">1501663</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Details Section -->
-    <div class="row g-4">
-        <!-- Personal Details -->
-        <div class="col-md-6">
-            <div class="card shadow-sm border-0 h-100">
-                <div class="card-body">
-                    <h5 class="fw-bold mb-3"><i class="bi bi-person-lines-fill me-2 text-primary"></i>Personal Details</h5>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
-                            <span><strong>Name:</strong> Carlos Ariel</span>
-                            <a href="#" class="text-decoration-none text-primary" title="Edit Name"><i class="bi bi-pencil"></i></a>
-                        </li>
-                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
-                            <span><strong>Email:</strong> carlosariel58</span>
-                            <a href="#" class="text-decoration-none text-primary" title="Edit Email"><i class="bi bi-pencil"></i></a>
-                        </li>
-                        <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
-                            <span><strong>Mobile Number:</strong> <span class="text-muted">Not set</span></span>
-                            <a href="#" class="text-decoration-none text-primary" title="Edit Mobile"><i class="bi bi-pencil"></i></a>
-                        </li>
-                    </ul>
+                <div class="fs-5">{{ profileInfo.id }}</div>
                 </div>
             </div>
-        </div>
+            </div>
+
+            <!-- Personal Details -->
+            <div class="card shadow-sm border-0 h-100" *ngIf="profileInfo">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">
+                <i class="bi bi-person-lines-fill me-2 text-primary"></i>Personal Details
+                </h5>
+                <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                    <span><strong>Username:</strong> {{ profileInfo.username }}</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                    <span><strong>Email:</strong> {{ profileInfo.email }}</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                    <span><strong>Date of Birth:</strong> {{ profileInfo.dob | date }}</span>
+                </li>
+                <li class="list-group-item px-0 d-flex justify-content-between align-items-center">
+                    <span><strong>Driver License:</strong> {{ profileInfo.driverLicense }}</span>
+                </li>
+                </ul>
+            </div>
+            
+
 
         <!-- Billing Details -->
         <div class="col-md-6" *ngIf="billingAddress.length > 0">
@@ -131,6 +133,198 @@
                         </div>
                     </form>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Validation Section -->
+    <div class="card shadow-sm border-0 mt-4" *ngIf="profileInfo">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h5 class="fw-bold mb-1">
+                        <i class="bi bi-shield-check me-2 text-primary"></i>Account Validation
+                    </h5>
+                    <p class="mb-0 text-muted">Upload an ID document for account verification</p>
+                </div>
+                <div [class]="'badge fs-6 ' + getValidationStatusClass()">
+                    <i [class]="'bi me-1 ' + getValidationStatusIcon()"></i>{{ getValidationStatusLabel() }}
+                </div>
+            </div>
+
+            <!-- Validation Status Info -->
+            <div class="alert mb-3" 
+                 [class.alert-info]="(!profileInfo.validationStatus && !profileInfo.accountValidated) || 
+                                     profileInfo.validationStatus === ValidationStatus.PENDING || 
+                                     profileInfo.validationStatus === 'PENDING' ||
+                                     profileInfo.accountValidated === 'PENDING'"
+                 [class.alert-danger]="profileInfo.validationStatus === ValidationStatus.REJECTED || 
+                                       profileInfo.validationStatus === 'REJECTED' ||
+                                       profileInfo.accountValidated === 'REJECTED'"
+                 [class.alert-success]="profileInfo.validationStatus === ValidationStatus.APPROVED || 
+                                        profileInfo.validationStatus === 'APPROVED' ||
+                                        profileInfo.accountValidated === 'APPROVED'"
+                 *ngIf="profileInfo.validationStatus !== ValidationStatus.APPROVED && 
+                       profileInfo.validationStatus !== 'APPROVED' && 
+                       profileInfo.accountValidated !== 'APPROVED'">
+                <i class="bi me-2"
+                   [class.bi-info-circle]="(!profileInfo.validationStatus && !profileInfo.accountValidated) || 
+                                           profileInfo.validationStatus === ValidationStatus.PENDING || 
+                                           profileInfo.validationStatus === 'PENDING' ||
+                                           profileInfo.accountValidated === 'PENDING'"
+                   [class.bi-exclamation-triangle]="profileInfo.validationStatus === ValidationStatus.REJECTED || 
+                                                    profileInfo.validationStatus === 'REJECTED' ||
+                                                    profileInfo.accountValidated === 'REJECTED'"></i>
+                <strong *ngIf="!profileInfo.validationStatus && !profileInfo.accountValidated">Why verify your account?</strong>
+                <strong *ngIf="profileInfo.validationStatus === ValidationStatus.PENDING || 
+                               profileInfo.validationStatus === 'PENDING' ||
+                               profileInfo.accountValidated === 'PENDING'">Verification In Progress</strong>
+                <strong *ngIf="profileInfo.validationStatus === ValidationStatus.REJECTED || 
+                               profileInfo.validationStatus === 'REJECTED' ||
+                               profileInfo.accountValidated === 'REJECTED'">Verification Rejected</strong>
+                <span *ngIf="!profileInfo.validationStatus && !profileInfo.accountValidated">
+                    Account verification helps us ensure security and may unlock additional features.
+                </span>
+                <span *ngIf="profileInfo.validationStatus === ValidationStatus.PENDING || 
+                             profileInfo.validationStatus === 'PENDING' ||
+                             profileInfo.accountValidated === 'PENDING'">
+                    Your document is being reviewed by our team. You will be notified once the verification is complete.
+                </span>
+                <span *ngIf="profileInfo.validationStatus === ValidationStatus.REJECTED || 
+                             profileInfo.validationStatus === 'REJECTED' ||
+                             profileInfo.accountValidated === 'REJECTED'">
+                    Your previous submission was rejected. Please upload a clear, valid ID document.
+                </span>
+            </div>
+
+            <!-- Current Validation Image Info -->
+            <div class="mb-3" *ngIf="profileInfo.validationImageName">
+                <div class="alert border"
+                     [class.alert-light]="(!profileInfo.validationStatus && !profileInfo.accountValidated) || 
+                                          profileInfo.validationStatus === ValidationStatus.PENDING || 
+                                          profileInfo.validationStatus === 'PENDING' ||
+                                          profileInfo.accountValidated === 'PENDING'"
+                     [class.alert-success]="profileInfo.validationStatus === ValidationStatus.APPROVED || 
+                                            profileInfo.validationStatus === 'APPROVED' ||
+                                            profileInfo.accountValidated === 'APPROVED'"
+                     [class.alert-danger]="profileInfo.validationStatus === ValidationStatus.REJECTED || 
+                                           profileInfo.validationStatus === 'REJECTED' ||
+                                           profileInfo.accountValidated === 'REJECTED'">
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-file-earmark-image fs-4 me-3"
+                           [class.text-primary]="(!profileInfo.validationStatus && !profileInfo.accountValidated) || 
+                                                 profileInfo.validationStatus === ValidationStatus.PENDING || 
+                                                 profileInfo.validationStatus === 'PENDING' ||
+                                                 profileInfo.accountValidated === 'PENDING'"
+                           [class.text-success]="profileInfo.validationStatus === ValidationStatus.APPROVED || 
+                                                 profileInfo.validationStatus === 'APPROVED' ||
+                                                 profileInfo.accountValidated === 'APPROVED'"
+                           [class.text-danger]="profileInfo.validationStatus === ValidationStatus.REJECTED || 
+                                                profileInfo.validationStatus === 'REJECTED' ||
+                                                profileInfo.accountValidated === 'REJECTED'"></i>
+                        <div>
+                            <strong>Current Document:</strong> {{ profileInfo.validationImageName }}
+                            <br>
+                            <small class="text-muted">
+                                Status: 
+                                <span class="fw-bold" 
+                                      [class.text-success]="profileInfo.validationStatus === ValidationStatus.APPROVED || 
+                                                           profileInfo.validationStatus === 'APPROVED' ||
+                                                           profileInfo.accountValidated === 'APPROVED'"
+                                      [class.text-warning]="profileInfo.validationStatus === ValidationStatus.PENDING || 
+                                                           profileInfo.validationStatus === 'PENDING' ||
+                                                           profileInfo.accountValidated === 'PENDING'"
+                                      [class.text-danger]="profileInfo.validationStatus === ValidationStatus.REJECTED || 
+                                                          profileInfo.validationStatus === 'REJECTED' ||
+                                                          profileInfo.accountValidated === 'REJECTED'">
+                                    {{ getValidationStatusLabel() }}
+                                </span>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Form -->
+            <div class="row g-3" *ngIf="canUploadValidationImage()">
+                <!-- File Selection -->
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-upload me-2"></i>Select ID Document
+                    </label>
+                    <input 
+                        type="file" 
+                        class="form-control" 
+                        accept="image/jpeg,image/jpg,image/png,image/gif"
+                        (change)="onValidationFileSelected($event)"
+                        [disabled]="isUploadingImage">
+                    <small class="form-text text-muted">
+                        Accepted formats: JPEG, JPG, PNG, GIF (Max 5MB)
+                    </small>
+                </div>
+
+                <!-- Upload Button -->
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="w-100">
+                        <button 
+                            type="button" 
+                            class="btn btn-primary w-100"
+                            (click)="uploadValidationImage()"
+                            [disabled]="!selectedValidationFile || isUploadingImage">
+                            <span *ngIf="!isUploadingImage">
+                                <i class="bi bi-cloud-upload me-2"></i>Upload Document
+                            </span>
+                            <span *ngIf="isUploadingImage">
+                                <span class="spinner-border spinner-border-sm me-2"></span>Uploading...
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="col-12" *ngIf="validationImagePreview">
+                    <div class="card border">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <h6 class="mb-0">
+                                    <i class="bi bi-eye me-2"></i>Preview
+                                </h6>
+                                <button 
+                                    type="button" 
+                                    class="btn btn-sm btn-outline-danger"
+                                    (click)="cancelValidationImage()"
+                                    [disabled]="isUploadingImage">
+                                    <i class="bi bi-x-lg"></i> Remove
+                                </button>
+                            </div>
+                            <div class="text-center">
+                                <img 
+                                    [src]="validationImagePreview" 
+                                    alt="Validation Image Preview" 
+                                    class="img-fluid rounded"
+                                    style="max-height: 300px; object-fit: contain;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Message -->
+                <div class="col-12" *ngIf="uploadMessage">
+                    <div 
+                        class="alert mb-0"
+                        [class.alert-success]="uploadSuccess"
+                        [class.alert-danger]="!uploadSuccess">
+                        <i class="bi me-2" [class.bi-check-circle]="uploadSuccess" [class.bi-exclamation-triangle]="!uploadSuccess"></i>
+                        {{ uploadMessage }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Disabled Message -->
+            <div class="alert alert-info" *ngIf="!canUploadValidationImage()">
+                <i class="bi bi-info-circle me-2"></i>
+                <strong>Upload Not Available</strong><br>
+                {{ getUploadDisabledMessage() }}
             </div>
         </div>
     </div>

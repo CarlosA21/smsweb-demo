@@ -1,59 +1,207 @@
-<div class="sidebar d-flex flex-column" 
-     [class.closed]="isClosed" 
-     [class.mobile]="isMobile" 
-     [class.open]="!isClosed && isMobile">
-    <!-- Hamburger button for mobile -->
-    <button class="hamburger-btn d-md-none" (click)="toggleSidebar()">
-        <i class="fa fa-bars"></i>
+<aside class="sidebar modern-sidebar" 
+       [class.collapsed]="isClosed" 
+       [class.mobile-sidebar]="isMobile" 
+       [class.mobile-open]="isMobile && !isClosed">
+  
+  <!-- Sidebar Header -->
+  <div class="sidebar-header">
+    <div class="logo-container" [class.collapsed]="isClosed">
+      <div class="logo-icon">
+        <i class="bi bi-chat-square-dots-fill"></i>
+      </div>
+      <div class="logo-text" *ngIf="!isClosed">
+        <h5 class="mb-0">SMS Platform</h5>
+        <small class="text-muted">Dashboard</small>
+      </div>
+    </div>
+    
+    <!-- Desktop Toggle Button -->
+    <button class="sidebar-toggle d-none d-md-block" 
+            (click)="toggleSidebar()"
+            [title]="isClosed ? 'Expand Sidebar' : 'Collapse Sidebar'">
+      <i class="bi" [ngClass]="isClosed ? 'bi-chevron-right' : 'bi-chevron-left'"></i>
     </button>
-
-    <!-- Toggle button for desktop -->
-    <button class="toggle-btn d-none d-md-block" (click)="toggleSidebar()">
-        <i class="fa" [ngClass]="{'fa-chevron-left': !isClosed, 'fa-chevron-right': isClosed}"></i>
+    
+    <!-- Mobile Close Button -->
+    <button class="mobile-close d-md-none" 
+            (click)="closeSidebar()"
+            title="Close Menu">
+      <i class="bi bi-x-lg"></i>
     </button>
-    <!-- Sidebar content -->
-    <h4 class="text-center mb-4" *ngIf="!isClosed && !isMobile">
-        <i class="fa-brands fa-bootstrap"></i> SMs Dashboard
-    </h4>
+  </div>
 
-    <div class="nav-links">
-        <a routerLink="/maindash" routerLinkActive="active" [title]="isClosed ? 'Home' : ''">
-            <i class="fa fa-home"></i> <span *ngIf="!isClosed"> Home</span>
-        </a>
-        <a routerLink="/contacts" routerLinkActive="active" [title]="isClosed ? 'Contacts' : ''">
-            <i class="fa fa-chart-line"></i> <span *ngIf="!isClosed"> Contacts</span>
-        </a>
-        <a routerLink="/sms" routerLinkActive="active" [title]="isClosed ? 'Send Message' : ''">
-            <i class="fa fa-table"></i> <span *ngIf="!isClosed"> Send Message</span>
-        </a>
-        <a routerLink="/scheduled-messages" routerLinkActive="active" [title]="isClosed ? 'Send Message' : ''">
-            <i class="fa fa-table"></i> <span *ngIf="!isClosed"> Scheduled Messages</span>
-        </a>
-        <a routerLink="/credits" routerLinkActive="active" [title]="isClosed ? 'Credits' : ''">
-            <i class="fa fa-th"></i> <span *ngIf="!isClosed"> Credits</span>
-        </a>
-        <a routerLink="/reports" routerLinkActive="active" [title]="isClosed ? 'Reports' : ''">
-            <i class="fa fa-users"></i> <span *ngIf="!isClosed"> Reports</span>
-        </a>
+  <!-- Account Validation Warning Banner -->
+  <div class="validation-warning" 
+       *ngIf="validationStatus !== ValidationStatus.APPROVED && !isClosed"
+       [class.pending]="validationStatus === ValidationStatus.PENDING"
+       [class.rejected]="validationStatus === ValidationStatus.REJECTED">
+    <div class="warning-content">
+      <i class="bi warning-icon"
+         [class.bi-exclamation-triangle-fill]="!validationStatus || validationStatus === ValidationStatus.REJECTED"
+         [class.bi-clock-fill]="validationStatus === ValidationStatus.PENDING"></i>
+      <div class="warning-text">
+        <strong *ngIf="!validationStatus">Account Not Verified</strong>
+        <strong *ngIf="validationStatus === ValidationStatus.PENDING">Verification Pending</strong>
+        <strong *ngIf="validationStatus === ValidationStatus.REJECTED">Verification Rejected</strong>
+        <p>{{ getValidationMessage() }}</p>
+      </div>
+    </div>
+    <a routerLink="/dashboard/profile" class="btn btn-sm w-100 mt-2"
+       [class.btn-warning]="!validationStatus || validationStatus === ValidationStatus.REJECTED"
+       [class.btn-info]="validationStatus === ValidationStatus.PENDING">
+      <i class="bi me-1"
+         [class.bi-shield-check]="!validationStatus || validationStatus === ValidationStatus.REJECTED"
+         [class.bi-eye]="validationStatus === ValidationStatus.PENDING"></i>
+      {{ getValidationButtonText() }}
+    </a>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title" *ngIf="!isClosed">
+        <span>Main Menu</span>
+      </div>
+      
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/dashboard/maindash" 
+             routerLinkActive="active" 
+             class="nav-link"
+             [title]="isClosed ? 'Home' : ''">
+            <div class="nav-icon">
+              <i class="bi bi-house-door"></i>
+            </div>
+            <span class="nav-text" *ngIf="!isClosed">Home</span>
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a routerLink="/dashboard/contacts" 
+             routerLinkActive="active" 
+             class="nav-link"
+             [class.disabled-link]="!isAccountApproved()"
+             [title]="isClosed ? 'Contacts' : ''">
+            <div class="nav-icon">
+              <i class="bi bi-people"></i>
+            </div>
+            <span class="nav-text" *ngIf="!isClosed">Contacts</span>
+            <i class="bi bi-lock-fill text-warning ms-auto" *ngIf="!isAccountApproved() && !isClosed"></i>
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a routerLink="/dashboard/sms" 
+             routerLinkActive="active" 
+             class="nav-link"
+             [class.disabled-link]="!isAccountApproved()"
+             [title]="isClosed ? 'Send SMS' : ''">
+            <div class="nav-icon">
+              <i class="bi bi-chat-dots"></i>
+            </div>
+            <span class="nav-text" *ngIf="!isClosed">Send SMS</span>
+            <div class="nav-badge" *ngIf="!isClosed && isAccountApproved()">
+              <span class="badge bg-primary">New</span>
+            </div>
+            <i class="bi bi-lock-fill text-warning ms-auto" *ngIf="!isAccountApproved() && !isClosed"></i>
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a routerLink="/dashboard/scheduled-messages" 
+             routerLinkActive="active" 
+             class="nav-link"
+             [class.disabled-link]="!isAccountApproved()"
+             [title]="isClosed ? 'Scheduled Messages' : ''">
+            <div class="nav-icon">
+              <i class="bi bi-clock"></i>
+            </div>
+            <span class="nav-text" *ngIf="!isClosed">Scheduled</span>
+            <i class="bi bi-lock-fill text-warning ms-auto" *ngIf="!isAccountApproved() && !isClosed"></i>
+          </a>
+        </li>
+      </ul>
     </div>
 
-    <!-- User dropdown -->
-    <div class="mt-auto dropdown-container p-3" 
-         ngbDropdown 
-         class="dropdown p-3" 
-         *ngIf="!isClosed && !isMobile">
-        <a class="d-flex align-items-center text-light text-decoration-none" 
-           id="userDropdown" 
-           ngbDropdownToggle>
-            <img src="https://via.placeholder.com/30" class="rounded-circle me-2">
-            {{ username }}
-        </a>
-        <ul ngbDropdownMenu 
-            class="dropdown-menu dropdown-menu-dark text-small shadow" 
-            aria-labelledby="userDropdown">
-            <li><a class="dropdown-item" routerLink="/profile">Profile</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" (click)="logout()">Sign out</a></li>
-        </ul>
+    <div class="nav-section">
+      <div class="nav-section-title" *ngIf="!isClosed">
+        <span>Account</span>
+      </div>
+      
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a routerLink="/dashboard/credits" 
+             routerLinkActive="active" 
+             class="nav-link"
+             [title]="isClosed ? 'Credits' : ''">
+            <div class="nav-icon">
+              <i class="bi bi-credit-card"></i>
+            </div>
+            <span class="nav-text" *ngIf="!isClosed">Credits</span>
+          </a>
+        </li>
+        
+        <li class="nav-item">
+          <a routerLink="/dashboard/reports" 
+             routerLinkActive="active" 
+             class="nav-link"
+             [title]="isClosed ? 'Reports' : ''">
+            <div class="nav-icon">
+              <i class="bi bi-graph-up"></i>
+            </div>
+            <span class="nav-text" *ngIf="!isClosed">Reports</span>
+          </a>
+        </li>
+      </ul>
     </div>
-</div>
+  </nav>
+
+  <!-- User Profile Section -->
+  <div class="sidebar-footer">
+    <!-- Collapsed User Button -->
+    <div class="user-section collapsed" *ngIf="isClosed">
+      <div class="user-dropdown" ngbDropdown placement="right-top">
+        <button class="user-btn collapsed" ngbDropdownToggle title="User Menu">
+          <div class="user-avatar small bg-primary">
+            <i class="bi bi-person-fill text-white"></i>
+          </div>
+        </button>
+        <div ngbDropdownMenu>
+          <a class="dropdown-item" routerLink="/dashboard/profile">
+            <i class="bi bi-person me-2"></i>Profile
+          </a>
+          <div class="dropdown-divider"></div>
+          <a class="dropdown-item text-danger" (click)="logout()">
+            <i class="bi bi-box-arrow-right me-2"></i>Logout
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expanded User Section -->
+    <div class="user-section expanded" *ngIf="!isClosed">
+      <div class="user-info">
+        <div class="user-avatar bg-primary">
+          <i class="bi bi-person-fill text-white"></i>
+        </div>
+        <div class="user-details">
+          <div class="user-name">{{ username || 'User' }}</div>
+          <div class="user-status">Online</div>
+        </div>
+      </div>
+      
+      <div class="user-actions">
+        <button class="action-btn" 
+                routerLink="/dashboard/profile"
+                title="Profile">
+          <i class="bi bi-person"></i>
+        </button>
+        <button class="action-btn logout-btn" 
+                (click)="logout()"
+                title="Logout">
+          <i class="bi bi-box-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>

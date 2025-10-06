@@ -1,1 +1,62 @@
-<p>payment-success works!</p>
+<div class="d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-lg" style="max-width: 500px; width: 100%;">
+    <div class="card-body text-center p-5">
+      <!-- Processing State -->
+      <div *ngIf="!paymentProcessed" class="processing-container">
+        <div class="spinner-border text-success mb-3" role="status" style="width: 3rem; height: 3rem;">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <h3 class="text-primary mb-3">Processing Your Payment</h3>
+        <p class="text-muted">Please wait while we confirm your payment...</p>
+      </div>
+
+      <!-- Success State -->
+      <div *ngIf="paymentProcessed && paymentSuccessful" class="success-container">
+        <div class="text-success mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.061L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+          </svg>
+        </div>
+        <h3 class="text-success mb-3">Payment Successful!</h3>
+        <p class="text-muted mb-4">Your payment has been processed successfully.</p>
+        
+        <!-- Payment Details -->
+        <div class="payment-details bg-light p-3 rounded mb-4" *ngIf="paymentDetails">
+          <h5 class="text-primary mb-3">Payment Details</h5>
+          <div class="row text-start">
+            <div class="col-6"><strong>Credits:</strong></div>
+            <div class="col-6">{{ paymentDetails.credits }}</div>
+            <div class="col-6"><strong>Amount:</strong></div>
+            <div class="col-6">${{ paymentDetails.amount }}</div>
+            <div class="col-6"><strong>Payment ID:</strong></div>
+            <div class="col-6 text-truncate" title="{{ paymentDetails.paymentId }}">{{ paymentDetails.paymentId }}</div>
+          </div>
+        </div>
+
+        <!-- Redirect Message -->
+        <p class="text-muted small mb-4">
+          Redirecting to your credits dashboard in {{ countdownTimer }} seconds...
+        </p>
+
+        <button class="btn btn-success w-100" (click)="navigateToCredits()">
+          Go to Credits Dashboard
+        </button>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="paymentProcessed && !paymentSuccessful" class="error-container">
+        <div class="text-danger mb-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" class="bi bi-exclamation-circle-fill" viewBox="0 0 16 16">
+            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8 4a.905.905 0 0 0-.9.995l.35 3.507a.552.552 0 0 0 1.1 0l.35-3.507A.905.905 0 0 0 8 4zm.002 6a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+          </svg>
+        </div>
+        <h3 class="text-danger mb-3">Payment Failed</h3>
+        <p class="text-muted mb-4">{{ errorMessage || 'There was an issue processing your payment. Please try again.' }}</p>
+        
+        <button class="btn btn-primary w-100" (click)="navigateToCredits()">
+          Return to Credits
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

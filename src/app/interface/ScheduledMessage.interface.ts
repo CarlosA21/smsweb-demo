@@ -1,12 +1,12 @@
 export interface ScheduledMessage {
-    id: number;
+    id?: number;
     message: string;
-    phoneNumbers: string;
-    scheduledTime: string;
+    phone_numbers: string;
     scheduledDate: Date;
     creditValue: number;
     isSent: boolean;
     status: string;
     userId: number;
+    version?: number;
 }
     

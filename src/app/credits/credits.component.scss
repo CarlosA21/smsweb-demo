@@ -1,94 +1,202 @@
-.d-flex {
-    display: flex;
+// Modern Credit Component Styles
+
+// Package Cards
+.package-card {
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,123,255,0.15) !important;
+    border-color: var(--bs-primary);
   }
 
+  &.selected {
+    border-color: var(--bs-primary);
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,123,255,0.2) !important;
 
-.credit-purchase-container {
-    font-family: sans-serif;
-    max-width: 600px;
-    margin: 20px auto;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    .card-title {
+      color: var(--bs-primary) !important;
+    }
   }
-  
-  .header {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  
-  .packages {
+
+  .package-icon {
+    height: 60px;
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 15px;
-    margin-bottom: 20px;
-
-    .package {
-      border: 1px solid #eee;
-      padding: 15px;
-      border-radius: 8px;
-      width: 150px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      transition: all 0.3s ease;
-
-      input[type="radio"] {
-        display: none;
-      }
-
-      label {
-        display: block;
-        cursor: pointer;
-        transition: all 0.3s ease;
-      }
-
-      // Highlight the selected package
-      input[type="radio"]:checked + label {
-        background-color: #e6f7ff; // Light blue background
-        border: 2px solid #007bff; // Blue border
-        box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2); // Subtle shadow
-        transform: scale(1.05); // Slightly enlarge the card
-      }
-
-      // Add hover effect for better interactivity
-      &:hover {
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-        transform: scale(1.03);
-      }
-    }
   }
-  
-  .summary {
-    background-color: #f9f9f9;
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 20px;
+
+  .price-tag {
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 1rem;
+    margin-top: 1rem;
   }
-  
-  .payment-methods {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  
-  .payment-icons img {
-    width: 40px;
-    margin: 0 10px;
-  }
-  
-  .purchase-button {
-    background-color: #007bff;
+}
+
+// Card Enhancements
+.card {
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+
+  .card-header {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #1976d2 100%);
     color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 100%;
-  }
-  
-  @media (max-width: 480px) {
-    .package {
-      width: 100%;
+    border-bottom: none;
+    
+    .card-title {
+      color: white !important;
     }
   }
+}
+
+// Table Improvements
+.table {
+  --bs-table-hover-bg: rgba(0,123,255,0.04);
+  
+  th {
+    font-weight: 600;
+    color: var(--bs-gray-700);
+    background-color: var(--bs-gray-50) !important;
+  }
+
+  td {
+    vertical-align: middle;
+  }
+}
+
+// Payment Buttons
+.btn {
+  border-radius: 10px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  }
+
+  &.btn-primary {
+    background: linear-gradient(135deg, var(--bs-primary) 0%, #1976d2 100%);
+    border: none;
+  }
+
+  &.btn-outline-primary {
+    border: 2px solid var(--bs-primary);
+    
+    &:hover {
+      background: linear-gradient(135deg, var(--bs-primary) 0%, #1976d2 100%);
+      border-color: var(--bs-primary);
+    }
+  }
+}
+
+// Alert Styling
+.alert-primary {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border: 1px solid var(--bs-primary);
+  border-radius: 10px;
+}
+
+// Badge Styling
+.badge {
+  font-size: 0.875rem;
+  padding: 0.5em 0.75em;
+}
+
+// Container Background
+.bg-light {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+// Responsive Adjustments
+@media (max-width: 768px) {
+  .package-card {
+    margin-bottom: 1rem;
+  }
+  
+  .btn-lg {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+  
+  .display-5 {
+    font-size: 2rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .card-body {
+    padding: 2rem 1.5rem;
+  }
+  
+  .package-card .card-body {
+    padding: 1.5rem 1rem;
+  }
+}
+
+// Pagination Styling
+::ng-deep .pagination-modern {
+  .ngx-pagination {
+    .current {
+      background: var(--bs-primary) !important;
+      border-color: var(--bs-primary) !important;
+      border-radius: 8px;
+    }
+    
+    a, button {
+      border-radius: 8px;
+      margin: 0 2px;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background: var(--bs-primary);
+        border-color: var(--bs-primary);
+        color: white;
+      }
+    }
+  }
+}
+
+// Modal Enhancements
+.modal-content {
+  border-radius: 15px;
+}
+
+.modal-header {
+  background: linear-gradient(135deg, var(--bs-primary) 0%, #1976d2 100%);
+  color: white;
+  
+  .modal-title {
+    color: white !important;
+  }
+  
+  .btn-close {
+    filter: brightness(0) invert(1);
+  }
+}

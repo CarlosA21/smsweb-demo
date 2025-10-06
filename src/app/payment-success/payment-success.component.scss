@@ -1,0 +1,41 @@
+.processing-container, .success-container, .error-container {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.spinner-border {
+  animation: spin 1s linear infinite;
+}
+
+.payment-details {
+  border-left: 4px solid #28a745;
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+}
+
+.card-body {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  border-radius: 15px;
+}
+
+.text-truncate {
+  max-width: 120px;
+}
+
+/* Mobile responsive */
+@media (max-width: 576px) {
+  .card-body {
+    padding: 2rem 1rem;
+  }
+  
+  .payment-details {
+    font-size: 0.9rem;
+  }
+}

@@ -1,3 +1,4 @@
+
 .sidebar {
   height: 100vh;
   background-color: #012a5b;
@@ -70,81 +71,278 @@
   font-size: 14px;
 }
 
+/* Modern Toast Container */
 .toast-top-right {
-  top: 1rem !important; /* Ajusta la distancia desde la parte superior */
-  right: 1rem !important; /* Ajusta la distancia desde la derecha */
-  bottom: auto !important; /* Asegúrate de que no esté anclado abajo */
-  left: auto !important; /* Asegúrate de que no esté anclado a la izquierda */
-  z-index: 1050; /* Asegúrate de que esté por encima de otros elementos */
+  top: 1.5rem !important;
+  right: 1.5rem !important;
+  bottom: auto !important;
+  left: auto !important;
+  z-index: 1060 !important;
+  max-width: 400px;
 }
 
+/* Base Modern Toast Styles */
 .modern-toast {
-  background: linear-gradient(135deg, #4caf50, #66bb6a); /* Fondo degradado verde */
-  color: #ffffff; /* Texto blanco */
-  border-radius: 12px; /* Bordes más redondeados */
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); /* Sombra más pronunciada */
-  padding: 20px; /* Espaciado interno */
-  font-family: 'Poppins', sans-serif; /* Fuente moderna */
-  display: flex; /* Flexbox para alinear contenido */
-  align-items: center; /* Centrar verticalmente */
-  gap: 12px; /* Espaciado entre icono y texto */
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  padding: 1.25rem 1.5rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transform: translateX(100%);
+  animation: slideInToast 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  }
+}
+
+.modern-toast-content {
+  flex: 1;
+  min-width: 0;
 }
 
 .modern-toast-title {
-  font-size: 18px; /* Tamaño del título más grande */
-  font-weight: 600; /* Seminegrita */
-  margin-bottom: 4px; /* Espaciado inferior */
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
 }
 
 .modern-toast-message {
-  font-size: 15px; /* Tamaño del mensaje */
-  line-height: 1.6; /* Altura de línea */
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.95;
+  font-weight: 400;
 }
 
+/* Error Toast Variant */
 .error-toast {
-  background: linear-gradient(135deg, #e53935, #ef5350); /* Fondo degradado rojo */
-  color: #ffffff; /* Texto blanco */
-  border-radius: 12px; /* Bordes más redondeados */
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25); /* Sombra más pronunciada */
-  padding: 20px; /* Espaciado interno */
-  font-family: 'Poppins', sans-serif; /* Fuente moderna */
-  display: flex; /* Flexbox para alinear contenido */
-  align-items: center; /* Centrar verticalmente */
-  gap: 12px; /* Espaciado entre icono y texto */
+  background: linear-gradient(135deg, #ef4444, #f87171);
+  color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 
+    0 20px 25px -5px rgba(239, 68, 68, 0.2),
+    0 10px 10px -5px rgba(239, 68, 68, 0.1);
+  padding: 1.25rem 1.5rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  transform: translateX(100%);
+  animation: slideInToast 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+  }
 }
 
 .error-toast-title {
-  font-size: 18px; /* Tamaño del título más grande */
-  font-weight: 600; /* Seminegrita */
-  margin-bottom: 4px; /* Espaciado inferior */
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
 }
 
 .error-toast-message {
-  font-size: 15px; /* Tamaño del mensaje */
-  line-height: 1.6; /* Altura de línea */
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.95;
+  font-weight: 400;
 }
 
-/* Iconos para los toasts */
+/* Modern Toast Icons */
 .toast-icon {
-  font-size: 24px; /* Tamaño del icono */
+  font-size: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  font-weight: 500;
 }
 
 .toast-icon.success {
-  color: #ffffff; /* Icono blanco */
-  background: #4caf50; /* Fondo verde */
-  border-radius: 50%; /* Forma circular */
-  width: 40px;
-  height: 40px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .toast-icon.error {
-  color: #ffffff; /* Icono blanco */
-  background: #e53935; /* Fondo rojo */
-  border-radius: 50%; /* Forma circular */
-  width: 40px;
-  height: 40px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Toast Animations */
+@keyframes slideInToast {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Info Toast Variant */
+.info-toast {
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+  
+  &::before {
+    background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+  }
+}
+
+/* Warning Toast Variant */
+.warning-toast {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  
+  &::before {
+    background: linear-gradient(90deg, #d97706, #f59e0b);
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .modern-toast,
+  .error-toast,
+  .info-toast,
+  .warning-toast {
+    box-shadow: 
+      0 20px 25px -5px rgba(0, 0, 0, 0.4),
+      0 10px 10px -5px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .toast-top-right {
+    top: 1rem !important;
+    right: 1rem !important;
+    left: 1rem !important;
+    max-width: none;
+  }
+  
+  .modern-toast,
+  .error-toast,
+  .info-toast,
+  .warning-toast {
+    padding: 1rem;
+    border-radius: 12px;
+    
+    .toast-icon {
+      width: 2rem;
+      height: 2rem;
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Mobile Admin Panel Responsive Styles */
+@media (max-width: 768px) {
+  /* Ensure body has proper spacing for mobile header ONLY in admin panel */
+  app-admin-main-panel {
+    padding-top: 60px !important;
+  }
+  
+  /* Adjust content margins for mobile ONLY in admin panel */
+  .admin-panel .content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 1rem !important;
+  }
+  
+  /* Ensure mobile toggle button is visible ONLY in admin panel */
+  .admin-panel .mobile-toggle-btn {
+    display: flex !important;
+    
+    .hamburger-line {
+      background-color: #ffffff !important;
+      opacity: 1 !important;
+      display: block !important;
+    }
+  }
+  
+  /* Mobile table responsiveness ONLY in admin panel */
+  .admin-panel .table-responsive {
+    border: none;
+    
+    .table {
+      margin-bottom: 0;
+    }
+  }
+  
+  /* Global mobile card styles for admin tables ONLY */
+  .admin-panel .table-responsive .table tbody tr {
+    display: block;
+    background: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1.5rem;
+    
+    td {
+      display: block;
+      border: none;
+      padding: 0.5rem 0;
+      text-align: left;
+      
+      &:before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #667eea;
+        display: inline-block;
+        width: 120px;
+        font-size: 0.9rem;
+      }
+    }
+  }
+  
+  .admin-panel .table-responsive .table thead {
+    display: none;
+  }
+}
+
+/* Small mobile adjustments ONLY for admin panel */
+@media (max-width: 480px) {
+  app-admin-main-panel {
+    padding-top: 60px !important;
+  }
+  
+  .admin-panel .content {
+    padding: 0.5rem !important;
+  }
 }
 

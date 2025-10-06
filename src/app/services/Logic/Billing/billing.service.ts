@@ -2,14 +2,15 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { BillingAddress } from 'src/app/interface/BillingAddress.interface';
+import { BillingAddress } from 'src/app/interface/Profile.interface';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class BillingService {
 
-  private apiUrl = 'http://localhost:8080/api/billing';
+  private apiUrl = `${environment.apiUrl}/billing`;
   
   private userId = localStorage.getItem('userId');
 
