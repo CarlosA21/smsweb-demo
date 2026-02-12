@@ -1,16 +1,10 @@
 {
-  "version": 2,
   "buildCommand": "npm run build:prod",
   "outputDirectory": "dist/smsweb",
-  "framework": null,
-  "installCommand": "npm install",
-  "devCommand": "npm run start",
-  "cleanUrls": true,
-  "trailingSlash": false,
-  "routes": [
+  "rewrites": [
     {
-      "src": "/(.*)",
-      "dest": "/index.html"
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
