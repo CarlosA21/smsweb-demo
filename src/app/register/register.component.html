@@ -1,443 +1,378 @@
-<!-- Hero Section with Split Design -->
+<!-- Modern Minimal Register -->
 <div class="register-container">
   <div class="register-hero">
     <div class="container-fluid h-100">
       <div class="row h-100 g-0">
-        <!-- Left Side - Branding & Info -->
-        <div class="col-lg-5 d-none d-lg-flex hero-left">
+        <!-- Left Side - Minimal Branding -->
+        <div class="col-lg-6 d-none d-lg-flex hero-left">
           <div class="hero-content">
-            <div class="brand-logo mb-4">
-              <i class="bi bi-chat-dots-fill brand-icon"></i>
-              <h2 class="brand-name">The <span class="text-primary">Global Messaging</span></h2>
+            <div class="brand-section">
+              <div class="brand-icon-wrapper">
+                <i class="bi bi-chat-dots-fill"></i>
+              </div>
+              <h1 class="brand-title">SMS Web</h1>
+              <p class="brand-tagline">Start your messaging journey</p>
             </div>
             
-            <div class="hero-text">
-              <h1 class="hero-title">
-                Join the best platform for
-                <span class="text-gradient">business messaging</span>
-              </h1>
-              <p class="hero-subtitle">
-                Connect with your customers instantly and effectively. 
-                Thousands of companies already trust us.
-              </p>
-            </div>
-
-            <div class="features-list">
+            <div class="features-minimal">
               <div class="feature-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Mass message sending</span>
+                <div class="feature-icon">
+                  <i class="bi bi-rocket-takeoff"></i>
+                </div>
+                <span>Quick Setup</span>
               </div>
               <div class="feature-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Advanced contact management</span>
+                <div class="feature-icon">
+                  <i class="bi bi-stars"></i>
+                </div>
+                <span>Premium Features</span>
               </div>
               <div class="feature-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span>Real-time detailed reports</span>
+                <div class="feature-icon">
+                  <i class="bi bi-headset"></i>
+                </div>
+                <span>24/7 Support</span>
               </div>
-              <div class="feature-item">
-                <i class="bi bi-check-circle-fill"></i>
-                <span>24/7 specialized support</span>
-              </div>
-            </div>
-
-            <div class="testimonial">
-              <blockquote>
-                "The best business communication tool we have ever used."
-              </blockquote>
-              <cite>- Maria González, CEO TechCorp</cite>
             </div>
           </div>
         </div>
 
-        <!-- Right Side - Registration Form -->
-        <div class="col-lg-7 hero-right">
+        <!-- Right Side - Register Form -->
+        <div class="col-lg-6 hero-right">
           <div class="form-container">
             <div class="form-header">
-              <h3 class="form-title">Create Account</h3>
-              <p class="form-subtitle">Complete your information to get started</p>
+              <h2 class="form-title">Create Account</h2>
+              <p class="form-subtitle">Fill in your details to get started</p>
             </div>
 
             <form (ngSubmit)="register()" #registerForm="ngForm" class="register-form">
               <!-- Step Indicator -->
               <div class="steps-indicator">
                 <div class="step" [class.active]="currentStep >= 1" [class.completed]="currentStep > 1">
-                  <div class="step-number">1</div>
-                  <div class="step-label">Account</div>
+                  <div class="step-circle">1</div>
+                  <span class="step-label">Account</span>
                 </div>
-                <div class="step-line" [class.completed]="currentStep > 1"></div>
+                <div class="step-divider" [class.completed]="currentStep > 1"></div>
                 <div class="step" [class.active]="currentStep >= 2" [class.completed]="currentStep > 2">
-                  <div class="step-number">2</div>
-                  <div class="step-label">Legal ID</div>
+                  <div class="step-circle">2</div>
+                  <span class="step-label">Legal ID</span>
                 </div>
-                <div class="step-line" [class.completed]="currentStep > 2"></div>
+                <div class="step-divider" [class.completed]="currentStep > 2"></div>
                 <div class="step" [class.active]="currentStep >= 3">
-                  <div class="step-number">3</div>
-                  <div class="step-label">Address</div>
+                  <div class="step-circle">3</div>
+                  <span class="step-label">Address</span>
                 </div>
               </div>
 
               <!-- Step 1: Account Info -->
               <div class="form-step" *ngIf="currentStep === 1">
-                <div class="row">
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-person me-2"></i>
-                        Username
-                      </label>
-                      <input 
-                        type="text" 
-                        class="form-control" 
-                        placeholder="Enter your username"
-                        [(ngModel)]="registerData.username" 
-                        name="username" 
-                        #username="ngModel"
-                        required 
-                        minlength="3"
-                        [class.is-invalid]="username.invalid && username.touched"
-                        [class.is-valid]="username.valid && username.touched">
-                      <div class="invalid-feedback" *ngIf="username.invalid && username.touched">
-                        <small *ngIf="username.errors?.['required']">Username is required</small>
-                        <small *ngIf="username.errors?.['minlength']">Must be at least 3 characters</small>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-envelope me-2"></i>
-                        Email Address
-                      </label>
-                      <input 
-                        type="email" 
-                        class="form-control" 
-                        placeholder="example@email.com"
-                        [(ngModel)]="registerData.email" 
-                        name="email" 
-                        #email="ngModel"
-                        required 
-                        email
-                        [class.is-invalid]="email.invalid && email.touched"
-                        [class.is-valid]="email.valid && email.touched">
-                      <div class="invalid-feedback" *ngIf="email.invalid && email.touched">
-                        <small *ngIf="email.errors?.['required']">Email is required</small>
-                        <small *ngIf="email.errors?.['email']">Please enter a valid email</small>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-lock me-2"></i>
-                        Password
-                      </label>
-                      <div class="password-input">
-                        <input 
-                          [type]="showPassword ? 'text' : 'password'" 
-                          class="form-control" 
-                          placeholder="Minimum 8 characters"
-                          [(ngModel)]="registerData.password" 
-                          name="password" 
-                          #password="ngModel"
-                          required 
-                          minlength="8"
-                          [class.is-invalid]="password.invalid && password.touched"
-                          [class.is-valid]="password.valid && password.touched">
-                        <button 
-                          type="button" 
-                          class="password-toggle"
-                          (click)="togglePassword()">
-                          <i class="bi" [class]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
-                        </button>
-                      </div>
-                      <div class="invalid-feedback" *ngIf="password.invalid && password.touched">
-                        <small *ngIf="password.errors?.['required']">Password is required</small>
-                        <small *ngIf="password.errors?.['minlength']">Must be at least 8 characters</small>
-                      </div>
-                      <div class="password-strength" *ngIf="registerData.password">
-                        <div class="strength-bar" [class]="getPasswordStrength()"></div>
-                        <small class="strength-text">{{ getPasswordStrengthText() }}</small>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 2: Legal ID Info (Optional) -->
-              <div class="form-step" *ngIf="currentStep === 2">
-                <div class="row">
-                  <div class="col-12 mb-3">
-                    <div class="alert alert-info">
-                      <i class="bi bi-info-circle me-2"></i>
-                      <strong>Optional:</strong> Providing legal identification helps verify your identity and may be required for certain features.
-                    </div>
-                  </div>
-
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-card-text me-2"></i>
-                        Legal ID Type
-                      </label>
-                      <select 
-                        class="form-select" 
-                        [(ngModel)]="registerData.legalIdType" 
-                        name="legalIdType"
-                        #legalIdType="ngModel">
-                        <option [ngValue]="undefined">Select ID type (optional)</option>
-                        <option *ngFor="let type of legalIdTypes" [ngValue]="type">
-                          {{ getLegalIdTypeLabel(type) }}
-                        </option>
-                      </select>
-                    </div>
-                  </div>
-
-                  <div class="col-12" *ngIf="registerData.legalIdType">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-123 me-2"></i>
-                        {{ getLegalIdTypeLabel(registerData.legalIdType) }} Number
-                      </label>
-                      <input 
-                        type="text" 
-                        class="form-control" 
-                        placeholder="Enter your ID number"
-                        [(ngModel)]="registerData.legalIdNumber" 
-                        name="legalIdNumber" 
-                        #legalIdNumber="ngModel"
-                        [required]="!!registerData.legalIdType"
-                        [class.is-invalid]="legalIdNumber.invalid && legalIdNumber.touched"
-                        [class.is-valid]="legalIdNumber.valid && legalIdNumber.touched">
-                      <div class="invalid-feedback" *ngIf="legalIdNumber.invalid && legalIdNumber.touched">
-                        <small *ngIf="legalIdNumber.errors?.['required']">ID number is required when ID type is selected</small>
-                      </div>
-                      <small class="form-text text-muted">
-                        <i class="bi bi-shield-lock me-1"></i>
-                        Your information is encrypted and securely stored
-                      </small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Step 3: Address Info -->
-              <div class="form-step" *ngIf="currentStep === 3">
-                <div class="row">
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-geo-alt me-2"></i>
-                        Primary Address
-                      </label>
-                      <input 
-                        type="text" 
-                        class="form-control" 
-                        placeholder="Street, number, neighborhood"
-                        [(ngModel)]="registerData.billingAddress.addressLine1" 
-                        name="addressLine1" 
-                        #addressLine1="ngModel"
-                        required
-                        [class.is-invalid]="addressLine1.invalid && addressLine1.touched"
-                        [class.is-valid]="addressLine1.valid && addressLine1.touched">
-                      <div class="invalid-feedback" *ngIf="addressLine1.invalid && addressLine1.touched">
-                        <small *ngIf="addressLine1.errors?.['required']">Address is required</small>
-                      </div>
-                    </div>
-
-                  <div class="col-12">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-geo me-2"></i>
-                        Secondary Address (Optional)
-                      </label>
-                      <input 
-                        type="text" 
-                        class="form-control" 
-                        placeholder="Apartment, suite, office"
-                        [(ngModel)]="registerData.billingAddress.addressLine2" 
-                        name="addressLine2">
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-building me-2"></i>
-                        City
-                      </label>
-                      <input 
-                        type="text" 
-                        class="form-control" 
-                        placeholder="Your city"
-                        [(ngModel)]="registerData.billingAddress.city" 
-                        name="city" 
-                        #city="ngModel"
-                        required
-                        [class.is-invalid]="city.invalid && city.touched"
-                        [class.is-valid]="city.valid && city.touched">
-                      <div class="invalid-feedback" *ngIf="city.invalid && city.touched">
-                        <small *ngIf="city.errors?.['required']">City is required</small>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-map me-2"></i>
-                        State/Province
-                      </label>
-                      <input 
-                        type="text" 
-                        class="form-control" 
-                        placeholder="Your state"
-                        [(ngModel)]="registerData.billingAddress.state" 
-                        name="state" 
-                        #state="ngModel"
-                        required
-                        [class.is-invalid]="state.invalid && state.touched"
-                        [class.is-valid]="state.valid && state.touched">
-                      <div class="invalid-feedback" *ngIf="state.invalid && state.touched">
-                        <small *ngIf="state.errors?.['required']">State is required</small>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-mailbox me-2"></i>
-                        Zip Code
-                      </label>
-                      <input 
-                        type="text" 
-                        class="form-control" 
-                        placeholder="12345"
-                        [(ngModel)]="registerData.billingAddress.zipCode" 
-                        name="zipCode" 
-                        #zipCode="ngModel"
-                        required
-                        [class.is-invalid]="zipCode.invalid && zipCode.touched"
-                        [class.is-valid]="zipCode.valid && zipCode.touched">
-                      <div class="invalid-feedback" *ngIf="zipCode.invalid && zipCode.touched">
-                        <small *ngIf="zipCode.errors?.['required']">Zip code is required</small>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="col-md-6">
-                    <div class="form-group">
-                      <label class="form-label">
-                        <i class="bi bi-flag me-2"></i>
-                        Country
-                      </label>
-                      <select 
-                        class="form-select" 
-                        [(ngModel)]="registerData.billingAddress.country" 
-                        name="country" 
-                        #country="ngModel"
-                        required
-                        [class.is-invalid]="country.invalid && country.touched"
-                        [class.is-valid]="country.valid && country.touched">
-                        <option value="">Select your country</option>
-                        <option value="Mexico">Mexico</option>
-                        <option value="United States">United States</option>
-                        <option value="Canada">Canada</option>
-                        <option value="Spain">Spain</option>
-                        <option value="Argentina">Argentina</option>
-                        <option value="Colombia">Colombia</option>
-                        <option value="Chile">Chile</option>
-                        <option value="Peru">Peru</option>
-                      </select>
-                      <div class="invalid-feedback" *ngIf="country.invalid && country.touched">
-                        <small *ngIf="country.errors?.['required']">Please select your country</small>
-                      </div>
-                    </div>
-                  </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms and Conditions -->
-                <div class="form-group">
-                  <div class="form-check">
+                <div class="input-group-modern">
+                  <label class="input-label">Username</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-person input-icon"></i>
                     <input 
-                      class="form-check-input" 
-                      type="checkbox" 
-                      [(ngModel)]="acceptTerms"
-                      name="acceptTerms"
-                      id="acceptTerms">
-                    <label class="form-check-label" for="acceptTerms">
-                      I accept the <a href="#" class="text-primary">terms and conditions</a> 
-                      and <a href="#" class="text-primary">privacy policy</a>
-                    </label>
+                      type="text" 
+                      class="input-field" 
+                      placeholder="Choose a username"
+                      [(ngModel)]="registerData.username" 
+                      name="username" 
+                      #username="ngModel"
+                      required 
+                      minlength="3"
+                      [class.error]="username.invalid && username.touched">
                   </div>
+                  <span class="input-error" *ngIf="username.invalid && username.touched">
+                    <span *ngIf="username.errors?.['required']">Username is required</span>
+                    <span *ngIf="username.errors?.['minlength']">Min 3 characters</span>
+                  </span>
                 </div>
-           <!-- Navigation Buttons -->
-              <div class="form-actions">
+
+                <div class="input-group-modern">
+                  <label class="input-label">Email</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-envelope input-icon"></i>
+                    <input 
+                      type="email" 
+                      class="input-field" 
+                      placeholder="your@email.com"
+                      [(ngModel)]="registerData.email" 
+                      name="email" 
+                      #email="ngModel"
+                      required 
+                      email
+                      [class.error]="email.invalid && email.touched">
+                  </div>
+                  <span class="input-error" *ngIf="email.invalid && email.touched">
+                    <span *ngIf="email.errors?.['required']">Email is required</span>
+                    <span *ngIf="email.errors?.['email']">Enter a valid email</span>
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">Password</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-lock input-icon"></i>
+                    <input 
+                      [type]="showPassword ? 'text' : 'password'" 
+                      class="input-field" 
+                      placeholder="••••••••"
+                      [(ngModel)]="registerData.password" 
+                      name="password" 
+                      #password="ngModel"
+                      required 
+                      minlength="6"
+                      [class.error]="password.invalid && password.touched">
+                    <button 
+                      type="button" 
+                      class="password-toggle-btn"
+                      (click)="togglePassword()">
+                      <i class="bi" [class]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                    </button>
+                  </div>
+                  <span class="input-error" *ngIf="password.invalid && password.touched">
+                    <span *ngIf="password.errors?.['required']">Password is required</span>
+                    <span *ngIf="password.errors?.['minlength']">Min 6 characters</span>
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">Confirm Password</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-lock-fill input-icon"></i>
+                    <input 
+                      [type]="showConfirmPassword ? 'text' : 'password'" 
+                      class="input-field" 
+                      placeholder="••••••••"
+                      [(ngModel)]="confirmPassword" 
+                      name="confirmPassword" 
+                      #confirmPasswordField="ngModel"
+                      required
+                      [class.error]="confirmPasswordField.touched && registerData.password !== confirmPassword">
+                    <button 
+                      type="button" 
+                      class="password-toggle-btn"
+                      (click)="toggleConfirmPassword()">
+                      <i class="bi" [class]="showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+                    </button>
+                  </div>
+                  <span class="input-error" *ngIf="confirmPasswordField.touched && registerData.password !== confirmPassword">
+                    Passwords do not match
+                  </span>
+                </div>
+              </div>
+
+              <!-- Step 2: Legal ID -->
+              <div class="form-step" *ngIf="currentStep === 2">
+                <div class="input-group-modern">
+                  <label class="input-label">ID Type</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-card-list input-icon"></i>
+                    <select 
+                      class="input-field" 
+                      [(ngModel)]="idType" 
+                      name="idType" 
+                      #idTypeField="ngModel"
+                      [class.error]="idTypeField.invalid && idTypeField.touched">
+                      <option value="">Select ID type</option>
+                      <option value="CC">Cédula de Ciudadanía</option>
+                      <option value="CE">Cédula de Extranjería</option>
+                      <option value="NIT">NIT</option>
+                      <option value="PP">Pasaporte</option>
+                    </select>
+                  </div>
+                  <span class="input-error" *ngIf="idTypeField.invalid && idTypeField.touched">
+                    Please select an ID type
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">ID Number</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-hash input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="input-field" 
+                      placeholder="Enter your ID number"
+                      [(ngModel)]="idNumber" 
+                      name="idNumber" 
+                      #idNumberField="ngModel"
+                      [class.error]="idNumberField.invalid && idNumberField.touched">
+                  </div>
+                  <span class="input-error" *ngIf="idNumberField.invalid && idNumberField.touched">
+                    ID number is required
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">Phone Number</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-telephone input-icon"></i>
+                    <input 
+                      type="tel" 
+                      class="input-field" 
+                      placeholder="+57 300 123 4567"
+                      [(ngModel)]="phoneNumber" 
+                      name="phoneNumber" 
+                      #phoneNumberField="ngModel"
+                      [class.error]="phoneNumberField.invalid && phoneNumberField.touched">
+                  </div>
+                  <span class="input-error" *ngIf="phoneNumberField.invalid && phoneNumberField.touched">
+                    Phone number is required
+                  </span>
+                </div>
+              </div>
+
+              <!-- Step 3: Address -->
+              <div class="form-step" *ngIf="currentStep === 3">
+                <div class="input-group-modern">
+                  <label class="input-label">Country</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-globe input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="input-field" 
+                      placeholder="Enter your country"
+                      [(ngModel)]="registerData.billingAddress.country" 
+                      name="country" 
+                      #country="ngModel"
+                      required
+                      [class.error]="country.invalid && country.touched">
+                  </div>
+                  <span class="input-error" *ngIf="country.invalid && country.touched">
+                    Country is required
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">State/Province</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-map input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="input-field" 
+                      placeholder="Enter your state"
+                      [(ngModel)]="registerData.billingAddress.state" 
+                      name="state" 
+                      #state="ngModel"
+                      required
+                      [class.error]="state.invalid && state.touched">
+                  </div>
+                  <span class="input-error" *ngIf="state.invalid && state.touched">
+                    State is required
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">City</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-building input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="input-field" 
+                      placeholder="Enter your city"
+                      [(ngModel)]="registerData.billingAddress.city" 
+                      name="city" 
+                      #city="ngModel"
+                      required
+                      [class.error]="city.invalid && city.touched">
+                  </div>
+                  <span class="input-error" *ngIf="city.invalid && city.touched">
+                    City is required
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">Address</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-geo-alt input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="input-field" 
+                      placeholder="Street address"
+                      [(ngModel)]="registerData.billingAddress.addressLine1" 
+                      name="address" 
+                      #address="ngModel"
+                      required
+                      [class.error]="address.invalid && address.touched">
+                  </div>
+                  <span class="input-error" *ngIf="address.invalid && address.touched">
+                    Address is required
+                  </span>
+                </div>
+
+                <div class="input-group-modern">
+                  <label class="input-label">Postal Code</label>
+                  <div class="input-wrapper">
+                    <i class="bi bi-mailbox input-icon"></i>
+                    <input 
+                      type="text" 
+                      class="input-field" 
+                      placeholder="Postal/ZIP code"
+                      [(ngModel)]="registerData.billingAddress.zipCode" 
+                      name="postalCode" 
+                      #postalCode="ngModel"
+                      required
+                      [class.error]="postalCode.invalid && postalCode.touched">
+                  </div>
+                  <span class="input-error" *ngIf="postalCode.invalid && postalCode.touched">
+                    Postal code is required
+                  </span>
+                </div>
+
+                <div class="terms-checkbox">
+                  <label class="checkbox-wrapper">
+                    <input 
+                      type="checkbox" 
+                      [(ngModel)]="acceptTerms" 
+                      name="acceptTerms" 
+                      #acceptTermsField="ngModel"
+                      required>
+                    <span class="checkbox-label">
+                      I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Navigation Buttons -->
+              <div class="form-navigation">
                 <button 
                   type="button" 
-                  class="btn btn-outline-secondary"
+                  class="btn-secondary" 
                   *ngIf="currentStep > 1"
                   (click)="previousStep()">
                   <i class="bi bi-arrow-left me-2"></i>
-                  Previous
+                  Back
                 </button>
-
+                
                 <button 
                   type="button" 
-                  class="btn btn-primary ms-auto"
+                  class="btn-primary" 
                   *ngIf="currentStep < 3"
                   (click)="nextStep()"
-                  [disabled]="!isCurrentStepValid()">
+                  [disabled]="!isStepValid()">
                   Next
                   <i class="bi bi-arrow-right ms-2"></i>
                 </button>
-
+                
                 <button 
                   type="submit" 
-                  class="btn btn-success ms-auto"
+                  class="btn-submit" 
                   *ngIf="currentStep === 3"
-                  [disabled]="!registerForm.form.valid || !acceptTerms || isLoading">
-                  <span *ngIf="!isLoading">
-                    <i class="bi bi-check-circle me-2"></i>
-                    Create Account
-                  </span>
-                  <span *ngIf="isLoading">
-                    <span class="spinner-border spinner-border-sm me-2"></span>
+                  [disabled]="registerForm.invalid || isRegistering">
+                  <span *ngIf="!isRegistering">Create Account</span>
+                  <span *ngIf="isRegistering" class="loading-state">
+                    <span class="spinner"></span>
                     Creating...
                   </span>
                 </button>
               </div>
             </form>
 
-            <!-- Social Registration -->
-            <div class="social-section">
-              <div class="divider">
-                <span>or continue with</span>
-              </div>
-
-              <div class="social-buttons">
-                <button type="button" class="btn btn-social btn-google" (click)="registerWithGoogle()">
-                  <i class="bi bi-google"></i>
-                  <span>Google</span>
-                </button>
-                
-                <button type="button" class="btn btn-social btn-microsoft" (click)="registerWithMicrosoft()">
-                  <i class="bi bi-microsoft"></i>
-                  <span>Microsoft</span>
-                </button>
-              </div>
-            </div>
-
             <!-- Login Link -->
             <div class="login-link">
-              <p>Already have an account? 
-                <a routerLink="/login" class="text-primary fw-semibold">Sign In</a>
-              </p>
+              Already have an account? 
+              <a routerLink="/login">Sign in</a>
             </div>
           </div>
         </div>

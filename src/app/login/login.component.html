@@ -1,171 +1,163 @@
-<!-- Hero Section with Split Design -->
+<!-- Modern Minimal Login -->
 <div class="login-container">
   <div class="login-hero">
     <div class="container-fluid h-100">
       <div class="row h-100 g-0">
-        <!-- Left Side - Branding & Info -->
-        <div class="col-lg-5 d-none d-lg-flex hero-left">
+        <!-- Left Side - Minimal Branding -->
+        <div class="col-lg-6 d-none d-lg-flex hero-left">
           <div class="hero-content">
-            <div class="brand-logo mb-4">
-              <i class="bi bi-chat-dots-fill brand-icon"></i>
-              <h2 class="brand-name">The global <span class="text-primary">Messaging</span></h2>
+            <div class="brand-section">
+              <div class="brand-icon-wrapper">
+                <i class="bi bi-chat-dots-fill"></i>
+              </div>
+              <h1 class="brand-title">SMS Web</h1>
+              <p class="brand-tagline">Professional messaging made simple</p>
             </div>
             
-            <div class="hero-text">
-              <h1 class="hero-title">
-                Welcome back to the best
-                <span class="text-gradient">messaging platform</span>
-              </h1>
-              <p class="hero-subtitle">
-                Sign in to continue managing your business communications
-                efficiently and professionally.
-              </p>
-            </div>
-
-            <div class="features-list">
+            <div class="features-minimal">
               <div class="feature-item">
-                <i class="bi bi-shield-check"></i>
-                <span>Secure authentication</span>
+                <div class="feature-icon">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <span>Secure & Private</span>
               </div>
               <div class="feature-item">
-                <i class="bi bi-lightning-charge"></i>
-                <span>Instant access to your dashboard</span>
+                <div class="feature-icon">
+                  <i class="bi bi-lightning-charge"></i>
+                </div>
+                <span>Lightning Fast</span>
               </div>
               <div class="feature-item">
-                <i class="bi bi-graph-up"></i>
-                <span>Real-time campaign analytics</span>
+                <div class="feature-icon">
+                  <i class="bi bi-graph-up"></i>
+                </div>
+                <span>Real-time Analytics</span>
               </div>
-              <div class="feature-item">
-                <i class="bi bi-headset"></i>
-                <span>24/7 customer support</span>
-              </div>
-            </div>
-
-            <div class="testimonial">
-              <blockquote>
-                "The global Messaging has transformed how we communicate with our customers."
-              </blockquote>
-              <cite>- Carlos Rodriguez, Marketing Director</cite>
             </div>
           </div>
         </div>
 
         <!-- Right Side - Login Form -->
-        <div class="col-lg-7 hero-right">
+        <div class="col-lg-6 hero-right">
           <div class="form-container">
             <div class="form-header">
-              <h3 class="form-title">Welcome Back</h3>
-              <p class="form-subtitle">Sign in to your account to continue</p>
+              <h2 class="form-title">Sign In</h2>
+              <p class="form-subtitle">Welcome back! Please enter your credentials</p>
             </div>
 
-            <!-- Social Login Section -->
-            <div class="social-section">
-              <div class="social-buttons">
-                <div id="google-signin-button" style="display: none;"></div>
-                <button 
-                  type="button" 
-                  class="btn social-btn google-btn w-100 mb-3" 
-                  (click)="loginWithGoogle()" 
-                  [disabled]="isLoading">
-                  
-                  <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
-                  <i *ngIf="!isLoading" class="bi bi-google me-2"></i>
-                  Continue with Google
-                </button>
-                
-                <button type="button" class="btn btn-social btn-microsoft" (click)="loginWithMicrosoft()">
-                  <i class="bi bi-microsoft"></i>
-                  <span>Continue with Microsoft</span>
-                </button>
+            <!-- Demo Credentials Card (only visible in demo mode) -->
+            <div class="demo-credentials-card" *ngIf="isDemoMode">
+              <div class="demo-header">
+                <i class="bi bi-info-circle"></i>
+                <span>Demo Credentials</span>
               </div>
-            </div>
-
-            <div class="divider">
-              <span>or sign in with email</span>
+              <div class="demo-body">
+                <div class="demo-item">
+                  <span class="demo-label">User:</span>
+                  <code>demo@usuario.com</code>
+                  <span class="demo-divider">/</span>
+                  <code>demo123</code>
+                </div>
+                <div class="demo-item">
+                  <span class="demo-label">Admin:</span>
+                  <code>admin@demo.com</code>
+                  <span class="demo-divider">/</span>
+                  <code>admin123</code>
+                </div>
+              </div>
             </div>
 
             <!-- Login Form -->
             <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form">
-              <div class="form-group">
-                <label class="form-label">
-                  <i class="bi bi-envelope me-2"></i>
-                  Email Address
-                </label>
-                <input 
-                  type="email" 
-                  class="form-control" 
-                  placeholder="example@email.com"
-                  formControlName="email"
-                  [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
-                  [class.is-valid]="loginForm.get('email')?.valid && loginForm.get('email')?.touched">
-                <div class="invalid-feedback" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
-                  <small *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</small>
-                  <small *ngIf="loginForm.get('email')?.errors?.['email']">Please enter a valid email</small>
+              <div class="input-group-modern">
+                <label class="input-label">Email</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-envelope input-icon"></i>
+                  <input 
+                    type="email" 
+                    class="input-field" 
+                    placeholder="your@email.com"
+                    formControlName="email"
+                    [class.error]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
                 </div>
+                <span class="input-error" *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+                  <span *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</span>
+                  <span *ngIf="loginForm.get('email')?.errors?.['email']">Enter a valid email</span>
+                </span>
               </div>
 
-              <div class="form-group">
-                <label class="form-label">
-                  <i class="bi bi-lock me-2"></i>
-                  Password
-                </label>
-                <div class="password-input">
+              <div class="input-group-modern">
+                <label class="input-label">Password</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-lock input-icon"></i>
                   <input 
                     [type]="showPassword ? 'text' : 'password'" 
-                    class="form-control" 
-                    placeholder="Enter your password"
+                    class="input-field" 
+                    placeholder="••••••••"
                     formControlName="password"
-                    [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
-                    [class.is-valid]="loginForm.get('password')?.valid && loginForm.get('password')?.touched">
+                    [class.error]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
                   <button 
                     type="button" 
-                    class="password-toggle"
+                    class="password-toggle-btn"
                     (click)="togglePassword()">
                     <i class="bi" [class]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
                   </button>
                 </div>
-                <div class="invalid-feedback" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
-                  <small *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</small>
-                  <small *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 6 characters</small>
-                </div>
+                <span class="input-error" *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                  <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+                  <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Min 6 characters</span>
+                </span>
               </div>
 
               <div class="form-options">
-                <div class="form-check">
+                <label class="checkbox-wrapper">
                   <input 
-                    class="form-check-input" 
                     type="checkbox" 
                     formControlName="rememberMe"
                     id="rememberMe">
-                  <label class="form-check-label" for="rememberMe">
-                    Remember me
-                  </label>
-                </div>
-                <a href="javascript:void(0)" class="forgot-password" (click)="openResetPasswordModal(resetPasswordModal)">
+                  <span class="checkbox-label">Remember me</span>
+                </label>
+                <a href="javascript:void(0)" class="forgot-link" (click)="openResetPasswordModal(resetPasswordModal)">
                   Forgot password?
                 </a>
               </div>
 
               <button 
                 type="submit" 
-                class="btn btn-primary btn-login"
+                class="btn-submit"
                 [disabled]="loginForm.invalid || isLoading">
-                <span *ngIf="!isLoading">
-                  <i class="bi bi-box-arrow-in-right me-2"></i>
-                  Sign In
-                </span>
-                <span *ngIf="isLoading">
-                  <span class="spinner-border spinner-border-sm me-2"></span>
+                <span *ngIf="!isLoading">Sign In</span>
+                <span *ngIf="isLoading" class="loading-state">
+                  <span class="spinner"></span>
                   Signing in...
                 </span>
               </button>
+
+              <div class="social-divider">
+                <span>Or continue with</span>
+              </div>
+
+              <div class="social-buttons">
+                <button 
+                  type="button" 
+                  class="social-btn"
+                  (click)="loginWithGoogle()" 
+                  [disabled]="isLoading">
+                  <i class="bi bi-google"></i>
+                </button>
+                <button 
+                  type="button" 
+                  class="social-btn" 
+                  (click)="loginWithMicrosoft()">
+                  <i class="bi bi-microsoft"></i>
+                </button>
+              </div>
             </form>
 
             <!-- Register Link -->
             <div class="register-link">
-              <p>Don't have an account? 
-                <a routerLink="/register" class="text-primary fw-semibold">Create Account</a>
-              </p>
+              Don't have an account? 
+              <a routerLink="/register">Create one</a>
             </div>
           </div>
         </div>

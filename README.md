@@ -2,6 +2,25 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.3.
 
+## 🎯 MODO DEMO DISPONIBLE
+
+**¿Quieres probar la aplicación sin backend?**
+
+Este proyecto incluye una **versión DEMO completamente funcional** lista para presentar a clientes.
+
+### Ejecutar Demo
+```bash
+npm run start:demo
+```
+
+**Credenciales:**
+- Usuario: `demo@usuario.com` / `demo123`
+- Admin: `admin@demo.com` / `admin123`
+
+📚 **[VER DOCUMENTACIÓN COMPLETA DE LA DEMO →](INDEX-DOCUMENTACION.md)**
+
+---
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.

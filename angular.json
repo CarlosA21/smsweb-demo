@@ -81,6 +81,28 @@
                 "rgbcolor",
                 "canvg"
               ]
+            },
+            "demo": {
+              "buildOptimizer": false,
+              "optimization": true,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": false,
+              "namedChunks": false,
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.demo.ts"
+                }
+              ],
+              "allowedCommonJsDependencies": [
+                "smsgate",
+                "html2canvas",
+                "raf",
+                "rgbcolor",
+                "canvg"
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -93,13 +115,12 @@
             },
             "development": {
               "browserTarget": "ConfigPractice:build:development"
+            },
+            "demo": {
+              "browserTarget": "ConfigPractice:build:demo"
             }
           },
-          "defaultConfiguration": "development",
-
-          "options":{
-            "proxyConfig": "../smsweb---Copy/proxy.conf.json"
-          }
+          "defaultConfiguration": "development"
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",

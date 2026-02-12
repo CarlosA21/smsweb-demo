@@ -27,6 +27,7 @@ export class LoginComponent implements OnInit {
   showPassword: boolean = false;
   isLoading: boolean = false;
   isVerifying: boolean = false;
+  isDemoMode: boolean = false;
 
   // Usar un solo Client ID consistente desde environment
   private readonly GOOGLE_CLIENT_ID = '790410421867-v8dtetqbt6tfk4eoip774ciojbmfoo5r.apps.googleusercontent.com'
@@ -41,6 +42,9 @@ export class LoginComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // Detectar si estamos en modo demo
+    this.isDemoMode = (environment as any).demo || false;
+
     // Initialize reactive form
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],

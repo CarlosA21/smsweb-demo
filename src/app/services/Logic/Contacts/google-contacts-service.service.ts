@@ -10,7 +10,7 @@ declare var google: any; // Declarar google para usar en TypeScript
 })
 export class GoogleContactsServiceService {
   private CLIENT_ID = environment.googleClientId;
-  private API_KEY = 'AIzaSyCWsP7ur_5HG4gam9Zg7gf5EGhaaLZ0Ce4';
+  private API_KEY = ''; // Configure via environment variables
   private SCOPES = 'https://www.googleapis.com/auth/contacts.readonly';
   private tokenClient: any;
   private accessToken: string | null = null;

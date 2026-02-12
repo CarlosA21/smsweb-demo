@@ -149,11 +149,19 @@ export class ProfileComponent {
       return;
     }
 
+    console.log('Starting validation image upload...');
+    console.log('File details:', {
+      name: this.selectedValidationFile.name,
+      size: this.selectedValidationFile.size,
+      type: this.selectedValidationFile.type
+    });
+
     this.isUploadingImage = true;
     this.uploadMessage = '';
 
     this.profiles.uploadValidationImage(this.selectedValidationFile).subscribe({
       next: (response: any) => {
+        console.log('Upload successful:', response);
         this.uploadMessage = response.message || 'Validation image uploaded successfully!';
         this.uploadSuccess = true;
         this.isUploadingImage = false;
@@ -185,18 +193,30 @@ export class ProfileComponent {
       },
       error: (error: any) => {
         console.error('Error uploading validation image:', error);
+        console.error('Full error object:', JSON.stringify(error, null, 2));
         
         let errorMessage = 'Failed to upload validation image. Please try again.';
         
         // Handle specific error cases
         if (error.status === 400) {
-          errorMessage = error.error?.error || error.error?.message || 'Invalid file or request.';
+          console.error('400 Bad Request error details:', error.error);
+          
+          // Check if it's a server configuration error
+          if (error.error?.error && error.error.error.includes('/app/uploads')) {
+            errorMessage = 'Server configuration error: Upload directory not accessible. Please contact support.';
+          } else if (error.error?.message && error.error.message.includes('/app/uploads')) {
+            errorMessage = 'Server configuration error: Upload directory not accessible. Please contact support.';
+          } else {
+            errorMessage = error.error?.error || error.error?.message || 'Invalid file or request.';
+          }
         } else if (error.status === 401) {
           errorMessage = 'Authentication required. Please log in again.';
         } else if (error.status === 413) {
           errorMessage = 'File is too large. Maximum size is 5MB.';
         } else if (error.status === 415) {
           errorMessage = 'Unsupported file type. Please use JPEG, JPG, PNG, or GIF.';
+        } else if (error.status === 500) {
+          errorMessage = 'Server error occurred. Please try again later or contact support.';
         } else if (error.error?.error) {
           errorMessage = error.error.error;
         } else if (error.error?.message) {

@@ -38,6 +38,8 @@ import { TransactionsComponent } from './ADMINPANEL/transactions/transactions.co
 import { ScheduledMessagesComponent } from './scheduled-messages/scheduled-messages.component';
 import { MobileHeaderComponent } from './ADMINPANEL/mobile-header/mobile-header.component';
 import { KycValidationComponent } from './ADMINPANEL/kyc-validation/kyc-validation.component';
+import { DemoBannerComponent } from './demo-banner/demo-banner.component';
+import { DemoInterceptor } from './services/demo.interceptor';
 
 @NgModule({
   declarations: [
@@ -65,6 +67,7 @@ import { KycValidationComponent } from './ADMINPANEL/kyc-validation/kyc-validati
     ScheduledMessagesComponent,
     MobileHeaderComponent,
     KycValidationComponent,
+    DemoBannerComponent,
   ],
   imports: [
     BrowserModule,
@@ -88,6 +91,9 @@ import { KycValidationComponent } from './ADMINPANEL/kyc-validation/kyc-validati
   providers: [
     { provide: HTTP_INTERCEPTORS, 
       useClass: AuthInterceptor, 
+      multi: true },
+    { provide: HTTP_INTERCEPTORS, 
+      useClass: DemoInterceptor, 
       multi: true }
   ],
   bootstrap: [AppComponent]

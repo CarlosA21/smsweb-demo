@@ -25,10 +25,21 @@ export class ProfilesService {
 
     // Upload validation image for user verification
     uploadValidationImage(file: File) {
+      console.log('ProfilesService: uploadValidationImage called');
+      console.log('File details:', {
+        name: file.name,
+        size: file.size,
+        type: file.type,
+        lastModified: file.lastModified
+      });
+      console.log('User ID:', this.userId);
+      
       const formData = new FormData();
       formData.append('file', file);
       
       const url = `${this.apiUrl}/upload-validation-image/${this.userId}`;
+      console.log('Upload URL:', url);
+      
       return this.http.post(url, formData);
     }
 

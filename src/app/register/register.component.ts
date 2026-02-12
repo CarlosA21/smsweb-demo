@@ -34,8 +34,14 @@ export class RegisterComponent implements OnInit {
   // Form state properties
   currentStep: number = 1;
   showPassword: boolean = false;
+  showConfirmPassword: boolean = false;
+  confirmPassword: string = '';
+  idType: string = '';
+  idNumber: string = '';
+  phoneNumber: string = '';
   acceptTerms: boolean = false;
   isLoading: boolean = false;
+  isRegistering: boolean = false;
 
   // Enum for template access
   legalIdTypeEnum = LegalIdType;
@@ -120,6 +126,14 @@ export class RegisterComponent implements OnInit {
   // Password methods
   togglePassword(): void {
     this.showPassword = !this.showPassword;
+  }
+
+  toggleConfirmPassword(): void {
+    this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  isStepValid(): boolean {
+    return this.isCurrentStepValid();
   }
 
   getPasswordStrength(): string {
